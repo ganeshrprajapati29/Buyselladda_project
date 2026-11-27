@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button { border-color: var(--color-slate-200, currentColor); }
+}
+
 @theme {
   --color-brand-50: #eef3ff;
   --color-brand-100: #d9e3ff;
