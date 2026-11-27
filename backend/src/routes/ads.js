@@ -110,7 +110,7 @@ router.get('/:id', optionalAuth, async (req, res) => {
     .sort({ isFeatured: -1, createdAt: -1 }).limit(8).populate('category', 'name slug').lean();
   const sellerAdCount = await Ad.countDocuments({ seller: ad.seller?._id, status: 'active' });
 
-  const obj = ad.toObject();
+  const obj = ad.toObject({ flattenMaps: true });
   obj.seller = sellerView(ad.seller, req.user);
   if (obj.seller) obj.seller.activeAds = sellerAdCount;
   obj.isFavorite = !!req.user?.favorites?.some((f) => String(f) === String(ad._id));

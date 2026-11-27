@@ -1,0 +1,78 @@
+import { useEffect } from 'react';
+import { Bike, BookOpen, Briefcase, Car, Dog, House, LayoutGrid, Loader2, Shirt, Smartphone, Sofa, Truck, Tv, Wrench, X } from 'lucide-react';
+import { imgFallback, imgUrl } from '../lib/format';
+
+export const Spinner = ({ className = 'h-5 w-5' }) => <Loader2 className={`animate-spin ${className}`} />;
+
+export const PageLoader = () => (
+  <div className="flex min-h-[50vh] items-center justify-center text-brand-900">
+    <Spinner className="h-8 w-8" />
+  </div>
+);
+
+export function Empty({ icon: Icon, title, text, action }) {
+  return (
+    <div className="flex flex-col items-center justify-center px-4 py-16 text-center">
+      {Icon && (
+        <div className="mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-brand-50 text-brand-900">
+          <Icon className="h-9 w-9" />
+        </div>
+      )}
+      <h3 className="text-lg font-bold text-slate-900">{title}</h3>
+      {text && <p className="mt-1 max-w-sm text-sm text-slate-500">{text}</p>}
+      {action && <div className="mt-5">{action}</div>}
+    </div>
+  );
+}
+
+export function Modal({ open, onClose, title, children, size = 'max-w-md' }) {
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => e.key === 'Escape' && onClose?.();
+    document.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+    };
+  }, [open, onClose]);
+  if (!open) return null;
+  return (
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 sm:items-center sm:p-4" onMouseDown={onClose}>
+      <div className={`max-h-[92vh] w-full ${size} overflow-y-auto rounded-t-2xl bg-white shadow-2xl sm:rounded-2xl`} onMouseDown={(e) => e.stopPropagation()}>
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-100 bg-white px-5 py-4">
+          <h3 className="text-lg font-bold text-slate-900">{title}</h3>
+          <button onClick={onClose} className="rounded-full p-1.5 hover:bg-slate-100" aria-label="Close">
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+        <div className="p-5">{children}</div>
+      </div>
+    </div>
+  );
+}
+
+export function Avatar({ user, size = 'h-10 w-10', className = '' }) {
+  if (user?.avatar) return <img onError={imgFallback} src={imgUrl(user.avatar)} alt={user.name} className={`${size} shrink-0 rounded-full object-cover ${className}`} />;
+  const initials = (user?.name || '?').split(' ').map((s) => s[0]).slice(0, 2).join('').toUpperCase();
+  return (
+    <div className={`${size} flex shrink-0 items-center justify-center rounded-full bg-brand-900 font-bold text-white ${className}`}>
+      {initials}
+    </div>
+  );
+}
+
+const ICONS = { car: Car, home: House, smartphone: Smartphone, briefcase: Briefcase, bike: Bike, tv: Tv, truck: Truck, sofa: Sofa, shirt: Shirt, book: BookOpen, dog: Dog, wrench: Wrench };
+
+export function CategoryIcon({ icon, className = 'h-6 w-6' }) {
+  const I = ICONS[icon] || LayoutGrid;
+  return <I className={className} />;
+}
+
+export function Logo({ light = false }) {
+  return (
+    <span className={`select-none text-2xl font-black tracking-tight ${light ? 'text-white' : 'text-brand-900'}`}>
+      buysell<span className="text-accent-500">adda</span>
+    </span>
+  );
+}
