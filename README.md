@@ -1,1 +1,76 @@
 # Buyselladda_project
+
+**Buyselladda** is a classifieds marketplace for buying and selling cars, bikes, mobiles, property, jobs, electronics, furniture and more.
+
+| Part | Folder | Tech |
+|------|--------|------|
+| Backend API | `backend/` | Node.js, Express 5, MongoDB (Mongoose), Socket.io, JWT |
+| Website | `web/` | React 19, Vite, Tailwind CSS 4 |
+| Admin panel | `admin/` | React 19, Vite, Tailwind CSS 4 (served at `/admin`) |
+| Mobile app | `mobile/` | Flutter (Android + iOS) |
+| Deployment | `deploy/` | nginx, PM2, Let's Encrypt |
+
+## Features
+
+**Users (website + app)**
+- Login with phone OTP or email/password, profile with photo, about and location
+- 12 categories with sub-categories and category-specific fields (brand, year, fuel, KM, BHK…)
+- Post ad: pick category, fill details, upload up to 12 photos (choose the cover photo), price, location
+- Search with filters: keyword, city, category, budget, condition, category fields; sort by date, price or views
+- Ad page: photo gallery, details, description, seller card, show number, share, favourite, report, related ads
+- Real-time chat between buyer and seller: quick replies, **make offer**, photos, typing indicator, read receipts
+- My Ads: active / under review / sold / inactive / rejected / expired; edit, mark sold, deactivate, republish, delete
+- **Sell faster**: feature an ad with a paid package (shown on top with a FEATURED badge)
+- Favourites, follow sellers, public seller profiles, notifications
+
+**Admin panel** (`/admin`)
+- Dashboard: users, ads, live, pending, reports, revenue, 14-day charts, ads by category
+- Ads moderation: approve, reject with reason, feature, delete
+- Users: search, ban/unban, verify, make admin, delete
+- Categories: create/edit sub-categories and custom form fields (text, number, options)
+- Reports: deactivate ad, ban user, dismiss
+- Featured packages, homepage banners, transactions
+- Settings: auto-approve ads, ad expiry days, max photos; broadcast notification to all users
+
+## Run locally
+
+```bash
+# 1. API (uses an in-memory MongoDB + demo data when USE_MEMORY_DB=true)
+cd backend && npm install
+USE_MEMORY_DB=true SEED_DEMO=true npm run dev      # http://localhost:5055
+
+# 2. Website
+cd web && npm install && npm run dev               # http://localhost:5173
+
+# 3. Admin
+cd admin && npm install && npm run dev             # http://localhost:5174/admin
+
+# 4. Mobile
+cd mobile && flutter pub get && flutter run --dart-define=API_URL=http://10.0.2.2:5055
+```
+
+Default admin (local): `admin@buyselladda.com` / `Admin@12345`. Demo seller: `demo@buyselladda.com` / `Demo@123`.
+
+## Deploy to a VPS (test.buyselladda.com)
+
+1. In your DNS add an **A record**: `test` → your VPS IP.
+2. On the VPS (as root):
+   ```bash
+   git clone https://github.com/ganeshrprajapati29/Buyselladda_project.git /var/www/buyselladda
+   cd /var/www/buyselladda
+   bash deploy/deploy.sh
+   ```
+   The script prints the admin password at the end.
+3. To update later: `bash /var/www/buyselladda/deploy/update.sh`
+
+The installer is made for servers that already run other sites. It:
+- keeps everything inside `/var/www/buyselladda`
+- uses its own MongoDB database (`buyselladda`) and reuses MongoDB if it is already installed
+- runs the API as a separate PM2 process `buyselladda-api` on port **5055** (stops if that port is busy; choose another with `PORT=5066 bash deploy/deploy.sh`)
+- adds one nginx file for `test.buyselladda.com` only, checks it with `nginx -t` and **reloads** nginx (never restarts it)
+- gets a free SSL certificate with certbot once DNS points to the server
+
+## Before going live
+- **OTP**: `OTP_DEV_MODE=true` shows the OTP inside the app, so anyone can log in to any number. This is fine for testing only. Connect an SMS provider in `backend/src/routes/auth.js` (`sendSms`) and set `OTP_DEV_MODE=false` in `backend/.env`.
+- **Payments**: "Sell faster" currently marks the package as paid immediately. Plug Razorpay/Paytm into `POST /api/ads/:id/boost` before charging real money.
+- **Mobile**: create a release keystore and build with `flutter build appbundle --dart-define=API_URL=https://test.buyselladda.com`.

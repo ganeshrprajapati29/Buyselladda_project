@@ -1,0 +1,6 @@
+
+# deployment
+public/
+public.old/
+public.new/
+.admin-password
