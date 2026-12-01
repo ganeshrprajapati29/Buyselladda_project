@@ -4,7 +4,7 @@ const connectDB = require('./config/db');
 const app = require('./app');
 const { initSocket } = require('./utils/socket');
 const { startJobs } = require('./utils/jobs');
-const { ensureBaseData, seedDemo } = require('./utils/seed');
+const { ensureBaseData } = require('./utils/seed');
 
 async function start() {
   if (env.NODE_ENV === 'production' && env.JWT_SECRET === 'dev_only_change_me') {
@@ -18,7 +18,7 @@ async function start() {
   }
   await connectDB(uri);
   await ensureBaseData();
-  if (process.env.SEED_DEMO === 'true') await seedDemo();
+  if (process.env.SEED_DEMO === 'true') await require('../seed/demo').run();
   const server = http.createServer(app);
   initSocket(server);
   startJobs();

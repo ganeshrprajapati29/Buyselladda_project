@@ -1,27 +1,30 @@
 import 'package:material_ui/material_ui.dart';
 
 class AppColors {
-  static const brand = Color(0xFF0B1F4B);
-  static const brandLight = Color(0xFF2147A8);
-  static const accent = Color(0xFFFF6A1A);
+  static const brand = Color(0xFF0057E0);
+  static const brandLight = Color(0xFF1F6FEB);
+  static const brandDark = Color(0xFF0047B8);
+  static const accent = Color(0xFFFF8201);
+  static const green = Color(0xFF0F9D32);
+  static const ink = Color(0xFF0B1B3F);
   static const bg = Color(0xFFF5F7FB);
   static const border = Color(0xFFE2E8F0);
   static const muted = Color(0xFF64748B);
 }
 
 ThemeData buildTheme() {
-  final scheme = ColorScheme.fromSeed(seedColor: AppColors.brand, primary: AppColors.brand, secondary: AppColors.accent, surface: Colors.white);
+  final scheme = ColorScheme.fromSeed(seedColor: AppColors.brand, primary: AppColors.brand, secondary: AppColors.accent, tertiary: AppColors.green, surface: Colors.white);
   return ThemeData(
     useMaterial3: true,
     colorScheme: scheme,
     scaffoldBackgroundColor: AppColors.bg,
     appBarTheme: const AppBarTheme(
       backgroundColor: Colors.white,
-      foregroundColor: AppColors.brand,
+      foregroundColor: AppColors.ink,
       elevation: 0,
       scrolledUnderElevation: 1,
       centerTitle: false,
-      titleTextStyle: TextStyle(color: AppColors.brand, fontSize: 18, fontWeight: FontWeight.w800),
+      titleTextStyle: TextStyle(color: AppColors.ink, fontSize: 18, fontWeight: FontWeight.w800),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,

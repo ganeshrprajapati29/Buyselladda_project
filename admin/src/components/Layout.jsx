@@ -17,11 +17,11 @@ const NAV = [
 export default function Layout({ me, onLogout }) {
   const [open, setOpen] = useState(false);
   const side = (
-    <aside className="flex h-full w-64 flex-col bg-brand-900 text-slate-200">
-      <div className="px-6 py-5 text-xl font-black text-white">buysell<span className="text-accent-500">adda</span><div className="text-xs font-semibold tracking-widest text-slate-400">ADMIN PANEL</div></div>
+    <aside className="flex h-full w-64 flex-col bg-ink text-slate-200">
+      <div className="flex items-center gap-2 px-5 py-5"><img src={`${import.meta.env.BASE_URL}logo-icon.png`} alt="" className="h-10 w-auto rounded-lg bg-white p-1" /><div><div className="text-lg font-black leading-tight text-white">Buy<span className="text-accent-400">Sell</span><span className="text-green-300">Adda</span></div><div className="text-[10px] font-semibold tracking-widest text-slate-400">ADMIN PANEL</div></div></div>
       <nav className="flex-1 space-y-1 overflow-y-auto px-3">
         {NAV.map(([to, I, label]) => (
-          <NavLink key={to} to={to} end={to === '/'} onClick={() => setOpen(false)} className={({ isActive }) => `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium ${isActive ? 'bg-white/15 text-white' : 'hover:bg-white/5'}`}>
+          <NavLink key={to} to={to} end={to === '/'} onClick={() => setOpen(false)} className={({ isActive }) => `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium ${isActive ? 'bg-brand-900 text-white' : 'hover:bg-white/5'}`}>
             <I className="h-5 w-5" />{label}
           </NavLink>
         ))}
@@ -41,7 +41,7 @@ export default function Layout({ me, onLogout }) {
       <div className="min-w-0 flex-1">
         <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b bg-white px-4 lg:hidden">
           <button onClick={() => setOpen(!open)} aria-label="Menu">{open ? <X /> : <Menu />}</button>
-          <span className="font-black">buysell<span className="text-accent-500">adda</span> admin</span>
+          <span className="flex items-center gap-1.5 font-black"><img src={`${import.meta.env.BASE_URL}logo-icon.png`} alt="" className="h-7" />Buy<span className="text-accent-500">Sell</span><span className="text-leaf-500">Adda</span> admin</span>
         </header>
         <main className="p-4 sm:p-6"><Outlet /></main>
       </div>

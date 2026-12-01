@@ -1,5 +1,5 @@
 const env = require('../config/env');
-const { User, Category, Package, Setting, Ad, Banner } = require('../models');
+const { User, Category, Package, Setting } = require('../models');
 
 const sel = (key, label, options, required = false) => ({ key, label, type: 'select', options, required });
 const num = (key, label, required = false) => ({ key, label, type: 'number', required });
@@ -98,47 +98,4 @@ async function ensureBaseData() {
   }
 }
 
-// Demo content: `npm run seed` (only adds sample data when there are no ads yet)
-async function seedDemo() {
-  if (await Ad.exists({})) return console.log('Ads already exist, skipping demo data');
-  const demo = await User.create({ name: 'Rahul Sharma', email: 'demo@buyselladda.com', phone: '9876543210', password: 'Demo@123', isVerified: true, location: { city: 'Mumbai', state: 'Maharashtra' } });
-  const get = (s) => Category.findOne({ slug: s });
-  const img = (k) => [`https://picsum.photos/seed/${k}1/800/600`, `https://picsum.photos/seed/${k}2/800/600`];
-  const items = [
-    ['cars', null, 'Maruti Suzuki Swift VXI 2019, single owner', 485000, 'Delhi', 'Delhi', { brand: 'Maruti Suzuki', model: 'Swift', year: '2019', fuel: 'Petrol', transmission: 'Manual', km_driven: '42000', owners: '1st' }],
-    ['cars', null, 'Hyundai Creta SX Diesel 2021', 1350000, 'Pune', 'Maharashtra', { brand: 'Hyundai', model: 'Creta', year: '2021', fuel: 'Diesel', transmission: 'Automatic', km_driven: '28000', owners: '1st' }],
-    ['mobiles', 'mobile-phones', 'iPhone 14 128GB Midnight with bill and box', 52000, 'Mumbai', 'Maharashtra', { brand: 'Apple' }],
-    ['mobiles', 'mobile-phones', 'Samsung Galaxy S23 Ultra 12/256 like new', 68000, 'Bengaluru', 'Karnataka', { brand: 'Samsung' }],
-    ['bikes', 'motorcycles', 'Royal Enfield Classic 350 2022 Gunmetal Grey', 165000, 'Jaipur', 'Rajasthan', { brand: 'Royal Enfield', year: '2022', km_driven: '9000' }],
-    ['properties', 'for-rent-houses-apartments', '2 BHK semi furnished flat for rent near metro', 18000, 'Noida', 'Uttar Pradesh', { type: 'Apartments', bedrooms: '2', bathrooms: '2', furnishing: 'Semi-Furnished', super_area: '1050', listed_by: 'Owner' }],
-    ['electronics-appliances', 'computers-and-laptops', 'MacBook Air M2 8/256 under warranty', 78000, 'Hyderabad', 'Telangana', {}],
-    ['furniture', 'sofa-and-dining', '5 seater wooden sofa set with cushions', 14500, 'Ahmedabad', 'Gujarat', {}],
-  ];
-  for (const [c, s, title, price, city, state, attributes] of items) {
-    const cat = await get(c);
-    const sub = s ? await get(s) : null;
-    await Ad.create({
-      title, price, attributes, category: cat._id, subcategory: sub?._id || null,
-      description: `${title}. Well maintained and in excellent condition. Genuine buyers please contact. Price slightly negotiable.`,
-      images: img(slug(title).slice(0, 12)), location: { city, state }, seller: demo._id,
-      status: 'active', condition: 'used', isFeatured: price > 100000,
-      featuredUntil: price > 100000 ? new Date(Date.now() + 7 * 864e5) : null,
-    });
-  }
-  console.log('Demo ads created (demo login: demo@buyselladda.com / Demo@123)');
-}
-
-module.exports = { ensureBaseData, seedDemo };
-
-if (require.main === module) {
-  (async () => {
-    const connectDB = require('../config/db');
-    await connectDB(env.MONGO_URI);
-    await ensureBaseData();
-    await seedDemo();
-    process.exit(0);
-  })().catch((e) => {
-    console.error(e);
-    process.exit(1);
-  });
-}
+module.exports = { ensureBaseData };

@@ -1,0 +1,13 @@
+Demo photos from Wikimedia Commons (free licenses). Attribution:
+
+nexon-1.jpg: "Tata Nexon 2023 Rear View 2.jpg" by Harshvyas1001, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Tata_Nexon_2023_Rear_View_2.jpg
+nexon-2.jpg: "2023 Tata Nexon XZA+ front view.jpg" by Dairokkan9, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2023_Tata_Nexon_XZA%2B_front_view.jpg
+iphone-1.jpg: "IPhone 14 Pro cameras.jpg" by DavidMCEddy, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:IPhone_14_Pro_cameras.jpg
+iphone-2.jpg: "IPhone 14 Pro Deep Purple.jpg" by iGeeksBlog, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:IPhone_14_Pro_Deep_Purple.jpg
+galaxy-1.jpg: "Samsung Galaxy S23 Series.jpg" by Wikiwater2020, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_S23_Series.jpg
+galaxy-2.jpg: "GALAXY S23.jpg" by IMG 4512, CC0, https://commons.wikimedia.org/wiki/File:GALAXY_S23.jpg
+ipad-1.jpg: "IPad and iPad Pro.jpg" by 彭家杰, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:IPad_and_iPad_Pro.jpg
+ipad-2.jpg: "Apple iPad.jpg" by 彭家杰, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Apple_iPad.jpg
+sofa-1.jpg: "Living room with 1960s objects.jpg" by Kotivalo, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Living_room_with_1960s_objects.jpg
+sofa-2.jpg: "Laptop in the living room (Unsplash).jpg" by Oliur Rahman ultralinx, CC0, https://commons.wikimedia.org/wiki/File:Laptop_in_the_living_room_(Unsplash).jpg
+

@@ -137,10 +137,37 @@ class _HomeScreenState extends State<HomeScreen> {
                 ]),
               ),
             ),
+            if (banners.isEmpty)
+              SliverToBoxAdapter(
+                child: Container(
+                  margin: const EdgeInsets.fromLTRB(16, 14, 16, 0),
+                  padding: const EdgeInsets.all(18),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(16),
+                    gradient: const LinearGradient(colors: [AppColors.brandDark, AppColors.brand, Color(0xFF2F80ED)]),
+                  ),
+                  child: Row(children: [
+                    Expanded(
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        const Text('BUY • SELL • CONNECT', style: TextStyle(color: Colors.white70, fontSize: 11, fontWeight: FontWeight.w800, letterSpacing: 1.5)),
+                        const SizedBox(height: 6),
+                        const Text('Har Deal, Ek Nayi Shuruaat', style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w900)),
+                        const SizedBox(height: 4),
+                        const Text('Post your ad for free in 2 minutes', style: TextStyle(color: Colors.white70, fontSize: 13)),
+                      ]),
+                    ),
+                    Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14)),
+                      child: Image.asset('assets/brand/logo_icon.png', height: 56),
+                    ),
+                  ]),
+                ),
+              ),
             if (banners.isNotEmpty)
               SliverToBoxAdapter(
                 child: SizedBox(
-                  height: 140,
+                  height: MediaQuery.of(context).size.width * 0.92 / 4 + 12,
                   child: PageView(
                     controller: PageController(viewportFraction: 0.92),
                     children: [

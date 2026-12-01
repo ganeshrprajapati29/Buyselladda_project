@@ -34,7 +34,7 @@ class AccountScreen extends StatelessWidget {
           padding: const EdgeInsets.all(20),
           child: u == null
               ? Column(children: [
-                  const Logo(size: 28),
+                  const FullLogo(height: 100),
                   const SizedBox(height: 10),
                   const Text('Login to buy and sell, chat with sellers and manage your ads.', textAlign: TextAlign.center, style: TextStyle(color: AppColors.muted)),
                   const SizedBox(height: 16),
@@ -89,7 +89,7 @@ class AccountScreen extends StatelessWidget {
           ),
         ],
         const SizedBox(height: 30),
-        const Center(child: Text('Buyselladda v1.0.0', style: TextStyle(color: AppColors.muted, fontSize: 12))),
+        const Center(child: Text('BuySellAdda v1.0.0 · Har Deal, Ek Nayi Shuruaat', style: TextStyle(color: AppColors.muted, fontSize: 12))),
         const SizedBox(height: 90),
       ]),
     );

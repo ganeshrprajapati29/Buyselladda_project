@@ -25,9 +25,9 @@ export default function Login({ onLogin }) {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-brand-900 to-brand-500 p-4">
+    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-brand-700 via-brand-900 to-leaf-600 p-4">
       <form onSubmit={submit} className="w-full max-w-sm rounded-2xl bg-white p-8 shadow-2xl">
-        <div className="mb-1 text-center text-3xl font-black text-brand-900">buysell<span className="text-accent-500">adda</span></div>
+        <img src={`${import.meta.env.BASE_URL}logo-full.png`} alt="BuySellAdda" className="mx-auto mb-2 h-24 w-auto" />
         <p className="mb-6 text-center text-sm text-slate-500">Admin panel login</p>
         <label className="label">Email</label>
         <input required autoFocus value={form.identifier} onChange={(e) => setForm({ ...form, identifier: e.target.value })} className="input mb-3" />

@@ -19,11 +19,14 @@ function Banners() {
 
   if (!banners.length) {
     return (
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-brand-900 via-brand-700 to-brand-500 px-6 py-10 text-white sm:px-10 sm:py-14">
-        <div className="absolute -right-10 -top-10 h-56 w-56 rounded-full bg-accent-500/30 blur-2xl" />
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-brand-700 via-brand-900 to-brand-500 px-6 py-10 text-white sm:px-10 sm:py-14">
+        <div className="absolute -right-10 -top-10 h-56 w-56 rounded-full bg-accent-500/40 blur-2xl" />
+        <div className="absolute -bottom-16 right-40 h-48 w-48 rounded-full bg-leaf-500/40 blur-2xl" />
+        <div className="absolute right-10 top-1/2 hidden -translate-y-1/2 rotate-3 rounded-3xl bg-white p-5 shadow-2xl md:block"><img src="/logo-icon.png" alt="" className="h-32 w-auto lg:h-40" /></div>
         <div className="relative max-w-xl">
-          <h1 className="text-3xl font-black leading-tight sm:text-4xl">Buy & sell anything,<br />right in your neighbourhood</h1>
-          <p className="mt-3 text-sm text-slate-200 sm:text-base">Cars, mobiles, bikes, properties, jobs and more. Post your ad for free in under 2 minutes.</p>
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-widest">Buy <span className="text-accent-400">•</span> Sell <span className="text-green-300">•</span> Connect</div>
+          <h1 className="text-3xl font-black leading-tight sm:text-4xl">Har Deal, Ek Nayi Shuruaat</h1>
+          <p className="mt-3 text-sm text-blue-50 sm:text-base">Buy & sell cars, mobiles, bikes, properties, jobs and more right in your neighbourhood. Post your ad for free in under 2 minutes.</p>
           <Link to="/post" className="btn-accent mt-6 px-6 py-3">Start selling</Link>
         </div>
       </div>

@@ -69,10 +69,15 @@ export function CategoryIcon({ icon, className = 'h-6 w-6' }) {
   return <I className={className} />;
 }
 
-export function Logo({ light = false }) {
+export function Logo({ light = false, size = 'text-2xl', icon = 'h-9' }) {
   return (
-    <span className={`select-none text-2xl font-black tracking-tight ${light ? 'text-white' : 'text-brand-900'}`}>
-      buysell<span className="text-accent-500">adda</span>
+    <span className="flex select-none items-center gap-1.5">
+      <img src="/logo-icon.png" alt="" className={`${icon} w-auto`} />
+      <span className={`${size} font-black tracking-tight`}>
+        <span className={light ? 'text-white' : 'text-brand-900'}>Buy</span>
+        <span className="text-accent-500">Sell</span>
+        <span className={light ? 'text-green-400' : 'text-leaf-500'}>Adda</span>
+      </span>
     </span>
   );
 }

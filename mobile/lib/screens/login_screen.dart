@@ -88,8 +88,8 @@ class _LoginScreenState extends State<LoginScreen> {
             child: switch (mode) {
               _Mode.home => Column(children: [
                   const SizedBox(height: 30),
-                  const Logo(size: 34),
-                  const SizedBox(height: 12),
+                  const FullLogo(height: 130),
+                  const SizedBox(height: 16),
                   const Text('Help us become one of the safest places to buy and sell', textAlign: TextAlign.center, style: TextStyle(color: AppColors.muted)),
                   const SizedBox(height: 40),
                   OutlinedButton.icon(onPressed: () => setState(() => mode = _Mode.phone), icon: const Icon(Icons.phone_android), label: const Text('Continue with Phone')),

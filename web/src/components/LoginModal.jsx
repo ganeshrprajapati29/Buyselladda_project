@@ -72,7 +72,7 @@ export default function LoginModal() {
     <Modal open={loginOpen} onClose={() => setLoginOpen(false)} title="">
       {mode === 'home' && (
         <div className="text-center">
-          <div className="mb-2"><Logo /></div>
+          <img src="/logo-full.png" alt="BuySellAdda" className="mx-auto mb-3 h-24 w-auto" />
           <p className="mb-6 text-sm text-slate-600">Help us become one of the safest places to buy and sell</p>
           <button onClick={() => setMode('phone')} className="btn-outline mb-3 w-full py-3"><Phone className="h-5 w-5" />Continue with phone</button>
           <button onClick={() => setMode('email')} className="btn-outline w-full py-3"><Mail className="h-5 w-5" />Continue with email</button>
@@ -113,7 +113,7 @@ export default function LoginModal() {
           <label className="label">Password</label>
           <input required type="password" value={form.password} onChange={set('password')} className="input" placeholder="Password" />
           <button disabled={busy} className="btn-primary mt-5 w-full py-3">{busy ? <Spinner /> : 'Login'}</button>
-          <p className="mt-4 text-center text-sm text-slate-600">New to Buyselladda? <button type="button" onClick={() => setMode('register')} className="font-bold text-brand-500 hover:underline">Create account</button></p>
+          <p className="mt-4 text-center text-sm text-slate-600">New to BuySellAdda? <button type="button" onClick={() => setMode('register')} className="font-bold text-brand-500 hover:underline">Create account</button></p>
         </form>
       )}
 

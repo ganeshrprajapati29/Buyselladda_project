@@ -42,7 +42,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 bg-white shadow-sm">
       <div className="container-x flex flex-wrap items-center gap-3 py-2.5 md:flex-nowrap">
-        <Link to="/" className="shrink-0" aria-label="Buyselladda home"><Logo /></Link>
+        <Link to="/" className="shrink-0" aria-label="BuySellAdda home"><Logo /></Link>
 
         <button onClick={() => setLocOpen(true)} className="hidden h-11 w-56 shrink-0 items-center gap-2 rounded-lg border-2 border-slate-300 px-3 text-left text-sm hover:border-brand-500 lg:flex">
           <MapPin className="h-4 w-4 text-slate-500" />

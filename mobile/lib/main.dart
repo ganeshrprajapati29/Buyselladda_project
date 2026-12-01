@@ -27,7 +27,7 @@ class BuysellApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Buyselladda',
+      title: 'BuySellAdda',
       debugShowCheckedModeBanner: false,
       theme: buildTheme(),
       home: Consumer<AuthProvider>(
@@ -41,7 +41,7 @@ class _Splash extends StatelessWidget {
   const _Splash();
   @override
   Widget build(BuildContext context) => const Scaffold(
-        backgroundColor: AppColors.brand,
-        body: Center(child: Logo(size: 36, light: true)),
+        backgroundColor: Colors.white,
+        body: Center(child: Padding(padding: EdgeInsets.all(32), child: FullLogo(height: 150))),
       );
 }

@@ -1,6 +1,6 @@
 # Buyselladda_project
 
-**Buyselladda** is a classifieds marketplace for buying and selling cars, bikes, mobiles, property, jobs, electronics, furniture and more.
+**BuySellAdda** (Buy • Sell • Connect — *Har Deal, Ek Nayi Shuruaat*) is a classifieds marketplace for buying and selling cars, bikes, mobiles, property, jobs, electronics, furniture and more.
 
 | Part | Folder | Tech |
 |------|--------|------|
@@ -61,6 +61,8 @@ Default admin (local): `admin@buyselladda.com` / `Admin@12345`. Demo seller: `de
    bash deploy/deploy.sh
    ```
    The script prints the admin password at the end.
+   Add demo content (7 sellers, 48 ads, banners, chats) with `cd backend && npm run seed`.
+   It only touches the demo accounts (`demo@buyselladda.com`, `*@demo.buyselladda.com`, password `Demo@123`), so it is safe to re-run.
 3. To update later: `bash /var/www/buyselladda/deploy/update.sh`
 
 The installer is made for servers that already run other sites. It:
@@ -73,4 +75,7 @@ The installer is made for servers that already run other sites. It:
 ## Before going live
 - **OTP**: `OTP_DEV_MODE=true` shows the OTP inside the app, so anyone can log in to any number. This is fine for testing only. Connect an SMS provider in `backend/src/routes/auth.js` (`sendSms`) and set `OTP_DEV_MODE=false` in `backend/.env`.
 - **Payments**: "Sell faster" currently marks the package as paid immediately. Plug Razorpay/Paytm into `POST /api/ads/:id/boost` before charging real money.
-- **Mobile**: create a release keystore and build with `flutter build appbundle --dart-define=API_URL=https://test.buyselladda.com`.
+- **Mobile**: the release keystore (`mobile/android/app/buyselladda-release.jks` + `mobile/android/key.properties`) is not in git. Keep a safe backup; Play Store updates must be signed with the same key. Build with `flutter build appbundle --dart-define=API_URL=https://test.buyselladda.com`.
+
+## Credits
+Demo photos in `backend/seed/images` come from Wikimedia Commons under free licenses; see `backend/seed/images/CREDITS.txt`.

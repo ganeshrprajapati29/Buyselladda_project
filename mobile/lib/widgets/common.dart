@@ -71,13 +71,26 @@ class Logo extends StatelessWidget {
   final bool light;
   const Logo({super.key, this.size = 24, this.light = false});
   @override
-  Widget build(BuildContext context) => Text.rich(
-        TextSpan(children: [
-          TextSpan(text: 'buysell', style: TextStyle(color: light ? Colors.white : AppColors.brand)),
-          const TextSpan(text: 'adda', style: TextStyle(color: AppColors.accent)),
-        ]),
-        style: TextStyle(fontSize: size, fontWeight: FontWeight.w900, letterSpacing: -0.5),
-      );
+  Widget build(BuildContext context) => Row(mainAxisSize: MainAxisSize.min, children: [
+        Image.asset('assets/brand/logo_icon.png', height: size * 1.45),
+        const SizedBox(width: 6),
+        Text.rich(
+          TextSpan(children: [
+            TextSpan(text: 'Buy', style: TextStyle(color: light ? Colors.white : AppColors.brand)),
+            const TextSpan(text: 'Sell', style: TextStyle(color: AppColors.accent)),
+            TextSpan(text: 'Adda', style: TextStyle(color: light ? const Color(0xFF6EE7A0) : AppColors.green)),
+          ]),
+          style: TextStyle(fontSize: size, fontWeight: FontWeight.w900, letterSpacing: -0.5),
+        ),
+      ]);
+}
+
+/// Full logo with tagline (login, splash, account)
+class FullLogo extends StatelessWidget {
+  final double height;
+  const FullLogo({super.key, this.height = 110});
+  @override
+  Widget build(BuildContext context) => Image.asset('assets/brand/logo_full.png', height: height);
 }
 
 const _icons = <String, IconData>{

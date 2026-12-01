@@ -24,7 +24,7 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h4 className="mb-3 text-sm font-bold uppercase text-slate-900">Buyselladda</h4>
+            <h4 className="mb-3 text-sm font-bold uppercase text-slate-900">BuySellAdda</h4>
             <ul className="space-y-1.5 text-sm text-slate-600">
               <li><Link to="/page/about" className="hover:text-brand-500">About us</Link></li>
               <li><Link to="/page/safety" className="hover:text-brand-500">Safety tips</Link></li>
@@ -41,10 +41,10 @@ export default function Footer() {
           </div>
         </div>
       </div>
-      <div className="bg-brand-900">
+      <div className="bg-ink">
         <div className="container-x flex flex-col items-center justify-between gap-2 py-4 text-sm text-slate-300 sm:flex-row">
           <Logo light />
-          <span>© {new Date().getFullYear()} Buyselladda. All rights reserved.</span>
+          <span className="text-center">Buy • Sell • Connect — Har Deal, Ek Nayi Shuruaat · © {new Date().getFullYear()} BuySellAdda</span>
         </div>
       </div>
     </footer>

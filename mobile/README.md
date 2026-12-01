@@ -1,4 +1,4 @@
-# Buyselladda mobile app (Flutter)
+# BuySellAdda mobile app (Flutter)
 
 Android + iOS app for Buyselladda.
 
