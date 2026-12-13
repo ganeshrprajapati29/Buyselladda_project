@@ -15,6 +15,8 @@ router.put('/me', protect, async (req, res) => {
   if (b.avatar !== undefined) u.avatar = String(b.avatar);
   if (b.showPhone !== undefined) u.showPhone = !!b.showPhone;
   if (b.location) u.location = { city: b.location.city || '', state: b.location.state || '' };
+  if (b.accountType && ['individual', 'business'].includes(b.accountType)) u.accountType = b.accountType;
+  if (b.businessName !== undefined) u.businessName = String(b.businessName).slice(0, 80);
   if (b.email !== undefined && b.email !== u.email) u.email = b.email ? String(b.email).toLowerCase() : undefined;
   if (b.phone !== undefined && b.phone !== u.phone) {
     const ph = String(b.phone).replace(/\D/g, '').slice(-10);
@@ -60,9 +62,22 @@ router.post('/:id/follow', protect, async (req, res) => {
   res.json({ following: !following });
 });
 
+router.get('/me/blocked', protect, async (req, res) => {
+  const u = await User.findById(req.user._id).populate('blockedUsers', 'name avatar');
+  res.json({ users: u.blockedUsers });
+});
+
+router.post('/:id/block', protect, async (req, res) => {
+  if (String(req.params.id) === String(req.user._id)) throw new HttpError(400, 'You cannot block yourself');
+  if (!(await User.exists({ _id: req.params.id }))) throw new HttpError(404, 'User not found');
+  const blocked = req.user.blockedUsers.some((b) => String(b) === String(req.params.id));
+  await User.updateOne({ _id: req.user._id }, { [blocked ? '$pull' : '$addToSet']: { blockedUsers: req.params.id } });
+  res.json({ blocked: !blocked });
+});
+
 // Public seller profile
 router.get('/:id', optionalAuth, async (req, res) => {
-  const user = await User.findById(req.params.id).select('name avatar about location isVerified createdAt followers following lastSeen');
+  const user = await User.findById(req.params.id).select('name avatar about location isVerified createdAt followers following lastSeen accountType businessName');
   if (!user) throw new HttpError(404, 'User not found');
   const ads = await Ad.find({ seller: user._id, status: 'active' })
     .sort({ isFeatured: -1, createdAt: -1 }).populate('category', 'name slug').lean();
@@ -73,6 +88,7 @@ router.get('/:id', optionalAuth, async (req, res) => {
       followers: o.followers.length,
       following: o.following.length,
       isFollowing: !!req.user && o.followers.some((f) => String(f) === String(req.user._id)),
+      isBlocked: !!req.user?.blockedUsers?.some((b) => String(b) === String(user._id)),
       online: isOnline(user._id),
     },
     ads,

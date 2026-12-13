@@ -14,6 +14,11 @@ const userSchema = new mongoose.Schema(
       state: { type: String, default: '' },
     },
     role: { type: String, enum: ['user', 'admin'], default: 'user' },
+    adminRole: { type: mongoose.Schema.Types.ObjectId, ref: 'AdminRole', default: null }, // null admin = super admin
+    accountType: { type: String, enum: ['individual', 'business'], default: 'individual' },
+    businessName: { type: String, default: '' },
+    blockedUsers: [{ type: mongoose.Schema.Types.ObjectId, ref: 'User' }],
+    lastLoginAt: { type: Date, default: null },
     isBanned: { type: Boolean, default: false },
     isVerified: { type: Boolean, default: false },
     showPhone: { type: Boolean, default: true },

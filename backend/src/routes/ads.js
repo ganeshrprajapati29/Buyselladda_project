@@ -1,6 +1,7 @@
 const router = require('express').Router();
 const mongoose = require('mongoose');
-const { Ad, Category, Setting, Package, Transaction, User, Conversation } = require('../models');
+const { Ad, Category, Setting, User, Conversation } = require('../models');
+const { checkAdLimit } = require('../utils/premium');
 const { protect, optionalAuth } = require('../middleware/auth');
 const { HttpError, pagination, escapeRegex } = require('../utils/http');
 const notify = require('../utils/notify');
@@ -38,6 +39,11 @@ async function buildFilter(q) {
   if (q.state) filter['location.state'] = new RegExp(`^${escapeRegex(q.state)}$`, 'i');
   if (q.condition) filter.condition = q.condition;
   if (q.featured === 'true') filter.isFeatured = true;
+  if (q.withPhotos === 'true') filter['images.0'] = { $exists: true };
+  if (q.postedWithin) {
+    const d = parseInt(q.postedWithin, 10);
+    if (d > 0) filter.createdAt = { $gte: new Date(Date.now() - d * 864e5) };
+  }
   if (q.seller && mongoose.isValidObjectId(q.seller)) filter.seller = q.seller;
   const min = Number(q.minPrice), max = Number(q.maxPrice);
   if (!Number.isNaN(min) && q.minPrice !== undefined && q.minPrice !== '') filter.price = { ...filter.price, $gte: min };
@@ -49,7 +55,8 @@ async function buildFilter(q) {
 }
 
 const SORTS = {
-  newest: { isFeatured: -1, createdAt: -1 },
+  newest: { isFeatured: -1, bumpedAt: -1, createdAt: -1 },
+  latest: { bumpedAt: -1, createdAt: -1 },
   oldest: { createdAt: 1 },
   price_asc: { price: 1, createdAt: -1 },
   price_desc: { price: -1, createdAt: -1 },
@@ -69,6 +76,24 @@ router.get('/', optionalAuth, async (req, res) => {
   res.json({ ads, total, page, pages: Math.ceil(total / limit) });
 });
 
+// Search autocomplete: matching titles + categories
+router.get('/meta/suggest', async (req, res) => {
+  const q = String(req.query.q || '').trim();
+  if (q.length < 2) return res.json({ suggestions: [], categories: [] });
+  const rx = new RegExp(escapeRegex(q), 'i');
+  const [ads, cats] = await Promise.all([
+    Ad.find({ status: 'active', title: rx }).select('title').sort({ views: -1 }).limit(8).lean(),
+    Category.find({ isActive: true, name: rx }).select('name slug parent').limit(4).lean(),
+  ]);
+  const seen = new Set();
+  const suggestions = [];
+  for (const a of ads) {
+    const t = a.title.split(/[-,|(]/)[0].trim();
+    if (!seen.has(t.toLowerCase())) { seen.add(t.toLowerCase()); suggestions.push(t); }
+  }
+  res.json({ suggestions: suggestions.slice(0, 6), categories: cats });
+});
+
 // Distinct cities with active ads (for location picker suggestions)
 router.get('/meta/cities', async (_req, res) => {
   const rows = await Ad.aggregate([
@@ -83,6 +108,7 @@ router.get('/meta/cities', async (_req, res) => {
 router.get('/mine/list', protect, async (req, res) => {
   const filter = { seller: req.user._id };
   if (req.query.status) filter.status = req.query.status;
+  if (req.query.active === 'true') filter.status = 'active';
   const ads = await Ad.find(filter).sort({ createdAt: -1 }).populate('category', 'name slug').lean();
   const ids = ads.map((a) => a._id);
   const chats = await Conversation.aggregate([
@@ -183,10 +209,13 @@ router.post('/', protect, async (req, res) => {
     if (body[k] === undefined || body[k] === '') throw new HttpError(400, `${k} is required`);
   }
   const { data, settings } = await validateAdInput(body);
+  await checkAdLimit(req.user._id, data.category, { consume: true });
+  const flagged = hasBlockedWords(settings, `${data.title} ${data.description}`);
   const ad = await Ad.create({
     ...data,
     seller: req.user._id,
-    status: settings.autoApproveAds ? 'active' : 'pending',
+    status: settings.autoApproveAds && !flagged ? 'active' : 'pending',
+    bumpedAt: new Date(),
     expiresAt: new Date(Date.now() + settings.adExpiryDays * 24 * 3600 * 1000),
   });
   notify(
@@ -197,6 +226,11 @@ router.post('/', protect, async (req, res) => {
   );
   res.status(201).json({ ad });
 });
+
+function hasBlockedWords(settings, text) {
+  const t = String(text).toLowerCase();
+  return (settings.blockedKeywords || []).some((w) => w && t.includes(String(w).toLowerCase()));
+}
 
 async function ownAd(req) {
   const ad = await Ad.findById(req.params.id);
@@ -209,7 +243,7 @@ router.put('/:id', protect, async (req, res) => {
   const ad = await ownAd(req);
   const { data, settings } = await validateAdInput(req.body || {}, ad);
   Object.assign(ad, data);
-  if (!settings.autoApproveAds && ad.status === 'active') ad.status = 'pending';
+  if ((!settings.autoApproveAds || hasBlockedWords(settings, `${ad.title} ${ad.description}`)) && ad.status === 'active') ad.status = 'pending';
   if (ad.status === 'rejected') ad.status = settings.autoApproveAds ? 'active' : 'pending';
   await ad.save();
   res.json({ ad });
@@ -225,6 +259,7 @@ router.patch('/:id/status', protect, async (req, res) => {
     const settings = await Setting.get();
     ad.status = settings.autoApproveAds ? 'active' : 'pending';
     ad.expiresAt = new Date(Date.now() + settings.adExpiryDays * 24 * 3600 * 1000);
+    ad.bumpedAt = new Date();
   } else {
     if (['pending', 'rejected'].includes(ad.status) && status === 'sold') throw new HttpError(400, 'Ad is not live yet');
     ad.status = status;
@@ -240,25 +275,6 @@ router.delete('/:id', protect, async (req, res) => {
     User.updateMany({ favorites: ad._id }, { $pull: { favorites: ad._id } }),
   ]);
   res.json({ message: 'Ad deleted' });
-});
-
-// Boost an ad with a featured package. Payment is recorded as paid directly;
-// plug a payment gateway (e.g. Razorpay) in here before taking real money.
-router.post('/:id/boost', protect, async (req, res) => {
-  const ad = await ownAd(req);
-  if (ad.status !== 'active') throw new HttpError(400, 'Only live ads can be featured');
-  const pkg = await Package.findOne({ _id: req.body?.packageId, isActive: true });
-  if (!pkg) throw new HttpError(400, 'Please choose a valid package');
-  const tx = await Transaction.create({
-    user: req.user._id, ad: ad._id, package: pkg._id, amount: pkg.price,
-    status: 'paid', paymentRef: `BSA${Date.now()}`,
-  });
-  const base = ad.featuredUntil && ad.featuredUntil > new Date() ? ad.featuredUntil : new Date();
-  ad.isFeatured = true;
-  ad.featuredUntil = new Date(base.getTime() + pkg.durationDays * 24 * 3600 * 1000);
-  await ad.save();
-  notify(req.user._id, 'Your ad is now featured', `${ad.title} - ${pkg.name}`, `/item/${ad._id}`);
-  res.json({ ad, transaction: tx });
 });
 
 module.exports = router;

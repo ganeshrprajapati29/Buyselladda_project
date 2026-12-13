@@ -45,13 +45,12 @@ router.post('/login', async (req, res) => {
   const user = await User.findOne(query).select('+password');
   if (!user || !(await user.matchPassword(password))) throw new HttpError(401, 'Invalid credentials');
   if (user.isBanned) throw new HttpError(403, 'Your account has been suspended');
+  user.lastLoginAt = new Date();
+  await user.save();
   authResponse(res, user);
 });
 
-// OTP login: sends a 6 digit code. Connect an SMS provider in sendSms() for production.
-async function sendSms(phone, code) {
-  console.log(`[OTP] ${phone}: ${code}`);
-}
+const { sendOtpSms } = require('../utils/sms');
 
 router.post('/otp/send', async (req, res) => {
   const phone = normalizePhone(req.body?.phone);
@@ -62,8 +61,8 @@ router.post('/otp/send', async (req, res) => {
   if (!user) user = new User({ name: `User ${phone.slice(-4)}`, phone });
   user.otp = { code, expires: new Date(Date.now() + 5 * 60 * 1000) };
   await user.save();
-  await sendSms(phone, code);
-  res.json({ message: 'OTP sent', ...(OTP_DEV_MODE ? { devOtp: code } : {}) });
+  const sent = await sendOtpSms(phone, code);
+  res.json({ message: 'OTP sent', ...(!sent && OTP_DEV_MODE ? { devOtp: code } : {}) });
 });
 
 router.post('/otp/verify', async (req, res) => {
@@ -75,6 +74,7 @@ router.post('/otp/verify', async (req, res) => {
   }
   user.otp = { code: undefined, expires: undefined };
   user.isVerified = true;
+  user.lastLoginAt = new Date();
   await user.save();
   authResponse(res, user);
 });

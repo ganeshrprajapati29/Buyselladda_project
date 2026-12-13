@@ -22,6 +22,8 @@ const categorySchema = new mongoose.Schema(
     parent: { type: mongoose.Schema.Types.ObjectId, ref: 'Category', default: null },
     fields: [fieldSchema],
     order: { type: Number, default: 0 },
+    freeAdLimit: { type: Number, default: null }, // overrides the global free ads per 30 days
+    color: { type: String, default: '' },
     isActive: { type: Boolean, default: true },
   },
   { timestamps: true }

@@ -11,3 +11,5 @@ ipad-2.jpg: "Apple iPad.jpg" by 彭家杰, CC BY-SA 4.0, https://commons.wikimed
 sofa-1.jpg: "Living room with 1960s objects.jpg" by Kotivalo, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Living_room_with_1960s_objects.jpg
 sofa-2.jpg: "Laptop in the living room (Unsplash).jpg" by Oliur Rahman ultralinx, CC0, https://commons.wikimedia.org/wiki/File:Laptop_in_the_living_room_(Unsplash).jpg
 
+swift-1.jpg: "2018 Suzuki Swift SZ5 Boosterjet SHVS 1.0 Front.jpg" by Vauxford, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2018_Suzuki_Swift_SZ5_Boosterjet_SHVS_1.0_Front.jpg
+swift-2.jpg: "2018 Suzuki Swift SZ5 Boosterjet SHVS 1.0 Rear.jpg" by Vauxford, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2018_Suzuki_Swift_SZ5_Boosterjet_SHVS_1.0_Rear.jpg

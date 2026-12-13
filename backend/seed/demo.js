@@ -6,7 +6,7 @@
 const fs = require('fs');
 const path = require('path');
 const env = require('../src/config/env');
-const { User, Category, Ad, Banner, Conversation, Message, Report, Package, Transaction } = require('../src/models');
+const { User, Category, Ad, Banner, Conversation, Message, Report, Package, Order } = require('../src/models');
 const { ensureBaseData } = require('../src/utils/seed');
 const { UPLOAD_DIR } = require('../src/middleware/upload');
 
@@ -23,67 +23,10 @@ const SELLERS = [
   { name: 'Mohit Gupta', email: 'mohit@demo.buyselladda.com', phone: '9839098390', city: 'Lucknow', state: 'Uttar Pradesh', about: 'Hiring and services in Lucknow.' },
 ];
 
-// [seller#, category, subcategory, image key, title, price, condition, attributes, featured, description]
-const ADS = [
-  [0, 'cars', null, 'swift', 'Maruti Suzuki Swift VXI 2019 - single owner, 42,000 km', 485000, 'used', { brand: 'Maruti Suzuki', model: 'Swift VXI', year: '2019', fuel: 'Petrol', transmission: 'Manual', km_driven: '42000', owners: '1st' }, true],
-  [5, 'cars', null, 'creta', 'Hyundai Creta SX Diesel 2021 - sunroof, full service history', 1350000, 'used', { brand: 'Hyundai', model: 'Creta SX', year: '2021', fuel: 'Diesel', transmission: 'Automatic', km_driven: '28000', owners: '1st' }, true],
-  [4, 'cars', null, 'innova', 'Toyota Innova Crysta 2.4 GX 7 seater 2020', 1890000, 'used', { brand: 'Toyota', model: 'Innova Crysta', year: '2020', fuel: 'Diesel', transmission: 'Manual', km_driven: '61000', owners: '1st' }, false],
-  [1, 'cars', null, 'nexon', 'Tata Nexon XZ+ 2022 - 5 star safety, top model', 985000, 'used', { brand: 'Tata', model: 'Nexon XZ+', year: '2022', fuel: 'Petrol', transmission: 'Manual', km_driven: '18500', owners: '1st' }, false],
-  [6, 'cars', null, 'city', 'Honda City ZX CVT 2018 - well maintained', 875000, 'used', { brand: 'Honda', model: 'City ZX', year: '2018', fuel: 'Petrol', transmission: 'Automatic', km_driven: '54000', owners: '2nd' }, false],
-  [2, 'cars', null, 'thar', 'Mahindra Thar LX 4x4 2023 hard top', 1625000, 'used', { brand: 'Mahindra', model: 'Thar LX', year: '2023', fuel: 'Diesel', transmission: 'Manual', km_driven: '9000', owners: '1st' }, true],
+// Listings live in seed/products.json (key = image prefix in seed/images)
+const PRODUCTS = require('./products.json');
 
-  [1, 'mobiles', 'mobile-phones', 'iphone', 'iPhone 14 128GB Midnight with bill & box', 52000, 'used', { brand: 'Apple' }, true],
-  [5, 'mobiles', 'mobile-phones', 'galaxy', 'Samsung Galaxy S23 Ultra 12/256 - like new', 68000, 'used', { brand: 'Samsung' }, false],
-  [2, 'mobiles', 'mobile-phones', 'oneplus', 'OnePlus 12 16/512 Flowy Emerald, 6 months old', 45000, 'used', { brand: 'OnePlus' }, false],
-  [3, 'mobiles', 'tablets', 'ipad', 'iPad Air 5th Gen 64GB WiFi with Apple Pencil', 38500, 'used', { brand: 'Apple' }, false],
-  [1, 'mobiles', 'mobile-accessories', 'airpods', 'AirPods Pro 2nd Gen - sealed pack', 18999, 'new', { type: 'Mobile' }, false],
-
-  [2, 'bikes', 'motorcycles', 'enfield', 'Royal Enfield Classic 350 2022 Gunmetal Grey', 165000, 'used', { brand: 'Royal Enfield', year: '2022', km_driven: '9000' }, true],
-  [6, 'bikes', 'scooters', 'activa', 'Honda Activa 6G 2023 - only 4,000 km', 68000, 'used', { brand: 'Honda', year: '2023', km_driven: '4000' }, false],
-  [2, 'bikes', 'motorcycles', 'pulsar', 'Bajaj Pulsar NS200 2021 black', 98000, 'used', { brand: 'Bajaj', year: '2021', km_driven: '22000' }, false],
-  [5, 'bikes', 'motorcycles', 'ktm', 'KTM Duke 390 2020 - modified exhaust', 185000, 'used', { brand: 'KTM', year: '2020', km_driven: '26000' }, false],
-  [3, 'bikes', 'bicycles', 'cycle', 'Hero Sprint 21 gear mountain cycle', 7500, 'used', { brand: 'Hero' }, false],
-
-  [4, 'properties', 'for-sale-houses-apartments', 'flat', '3 BHK flat for sale in Malviya Nagar, ready to move', 7800000, '', { type: 'Apartments', bedrooms: '3', bathrooms: '3', furnishing: 'Semi-Furnished', super_area: '1650', listed_by: 'Dealer' }, true],
-  [0, 'properties', 'for-rent-houses-apartments', 'flat', '2 BHK semi furnished flat for rent near metro', 28000, '', { type: 'Apartments', bedrooms: '2', bathrooms: '2', furnishing: 'Semi-Furnished', super_area: '1050', listed_by: 'Owner' }, false],
-  [4, 'properties', 'for-sale-houses-apartments', 'house', '4 BHK independent villa with garden', 18500000, '', { type: 'Houses & Villas', bedrooms: '4', bathrooms: '4', furnishing: 'Furnished', super_area: '3200', listed_by: 'Owner' }, false],
-  [4, 'properties', 'lands-plots', 'plot', '200 sq yard residential plot, JDA approved', 3600000, '', { plot_area: '1800', listed_by: 'Owner' }, false],
-  [6, 'properties', 'for-rent-shops-offices', 'shop', 'Ground floor shop for rent on main road', 35000, '', { furnishing: 'Unfurnished', super_area: '450', listed_by: 'Owner' }, false],
-
-  [5, 'electronics-appliances', 'computers-and-laptops', 'laptop', 'MacBook Air M2 8/256 - under Apple warranty', 78000, 'used', {}, true],
-  [1, 'electronics-appliances', 'tvs-video-audio', 'tv', 'Sony Bravia 55" 4K Smart LED TV', 42000, 'used', {}, false],
-  [3, 'electronics-appliances', 'fridges', 'fridge', 'LG 260L double door frost free fridge', 16500, 'used', {}, false],
-  [6, 'electronics-appliances', 'acs', 'ac', 'Daikin 1.5 ton 5 star inverter split AC', 27000, 'used', {}, false],
-  [5, 'electronics-appliances', 'cameras-and-lenses', 'camera', 'Canon EOS 200D with 18-55mm lens', 34000, 'used', {}, false],
-  [3, 'electronics-appliances', 'washing-machines', 'washing', 'Samsung 7kg front load washing machine', 14000, 'used', {}, false],
-  [2, 'electronics-appliances', 'games-and-entertainment', 'ps5', 'PS5 disc edition + 2 controllers + 3 games', 44000, 'used', {}, false],
-
-  [3, 'furniture', 'sofa-and-dining', 'sofa', '5 seater L-shape sofa with cushions', 21500, 'used', {}, true],
-  [3, 'furniture', 'beds-and-wardrobes', 'bed', 'King size sheesham wood bed with storage', 32000, 'used', {}, false],
-  [0, 'furniture', 'sofa-and-dining', 'dining', '6 seater dining table set - solid wood', 18000, 'used', {}, false],
-  [5, 'furniture', 'beds-and-wardrobes', 'wardrobe', '3 door wooden wardrobe with mirror', 12500, 'used', {}, false],
-
-  [2, 'books-sports-hobbies', 'musical-instruments', 'guitar', 'Yamaha F310 acoustic guitar with bag', 7200, 'used', {}, false],
-  [6, 'books-sports-hobbies', 'books', 'books', 'UPSC complete book set (35 books)', 4500, 'used', {}, false],
-  [1, 'books-sports-hobbies', 'gym-and-fitness', 'treadmill', 'Motorised treadmill 2HP with incline', 23000, 'used', {}, false],
-  [4, 'books-sports-hobbies', 'sports-equipment', 'cricket', 'English willow cricket bat - SS Ton', 5500, 'new', {}, false],
-
-  [2, 'pets', 'dogs', 'dog', 'Labrador puppies, 45 days, vaccinated', 15000, '', {}, false],
-  [3, 'pets', 'fishes-and-aquarium', 'aquarium', '3 ft aquarium with filter, light and fishes', 6500, 'used', {}, false],
-
-  [4, 'commercial-vehicles-spares', 'commercial-other-vehicles', 'truck', 'Tata 1109 truck 2018 - permit ready', 1150000, 'used', { year: '2018', km_driven: '180000' }, false],
-  [6, 'commercial-vehicles-spares', 'commercial-other-vehicles', 'tractor', 'Mahindra 575 DI tractor 2019', 520000, 'used', { year: '2019', km_driven: '3000' }, false],
-
-  [1, 'fashion', 'fashion-men', 'jacket', 'Genuine leather biker jacket, size L', 3500, 'used', {}, false],
-  [3, 'fashion', 'fashion-women', 'saree', 'Kanjivaram silk saree - wedding wear', 9500, 'new', {}, false],
-  [5, 'fashion', 'fashion-men', 'sneakers', 'Nike Air Max sneakers UK 9', 4200, 'used', {}, false],
-
-  [6, 'jobs', 'driver', 'jobdriver', 'Delivery driver needed - own bike, Lucknow', 22000, '', { salary_period: 'Monthly', position_type: 'Full-time' }, false],
-  [5, 'jobs', 'it-engineer-and-developer', 'jobdev', 'React / Node.js developer - 2+ years', 75000, '', { salary_period: 'Monthly', position_type: 'Full-time' }, true],
-  [6, 'jobs', 'sales-and-marketing', 'jobsales', 'Field sales executive - incentives extra', 18000, '', { salary_period: 'Monthly', position_type: 'Full-time' }, false],
-  [6, 'services', 'packers-and-movers', 'svcmovers', 'Packers & movers - home shifting all India', 5000, '', {}, false],
-  [1, 'services', 'education-and-classes', 'svctuition', 'Maths & science home tuition (Class 6-12)', 3000, '', {}, false],
-];
+const LOCALITY = { Mumbai: 'Andheri West', Delhi: 'Laxmi Nagar', Hyderabad: 'Gachibowli', Ahmedabad: 'Satellite', Jaipur: 'Malviya Nagar', Bengaluru: 'Koramangala', Lucknow: 'Gomti Nagar' };
 
 const DESC = {
   cars: 'Well maintained, all services done at authorised service centre. Insurance valid, no accident history. Genuine buyers can call or chat for a test drive.',
@@ -153,7 +96,7 @@ async function run() {
     Message.deleteMany({ conversation: { $in: oldConvs.map((c) => c._id) } }),
     Conversation.deleteMany({ _id: { $in: oldConvs.map((c) => c._id) } }),
     Report.deleteMany({ ad: { $in: oldAds.map((a) => a._id) } }),
-    Transaction.deleteMany({ ad: { $in: oldAds.map((a) => a._id) } }),
+    Order.deleteMany({ ad: { $in: oldAds.map((a) => a._id) }, note: 'demo' }),
     User.updateMany({}, { $pull: { favorites: { $in: oldAds.map((a) => a._id) } } }),
   ]);
   await Ad.deleteMany({ seller: { $in: ids } });
@@ -162,24 +105,25 @@ async function run() {
   const bySlug = Object.fromEntries(cats.map((c) => [c.slug, c]));
   const created = [];
   let n = 0;
-  for (const [si, cSlug, sSlug, key, title, price, condition, attributes, featured] of ADS) {
+  for (const pr of PRODUCTS) {
+    const { s: si, c: cSlug, sub: sSlug, key, t: title, p: price, cond: condition = '', a: attributes = {}, f: featured = false } = pr;
     const cat = bySlug[cSlug];
     const sub = sSlug ? bySlug[sSlug] : null;
     if (!cat || (sSlug && !sub)) { console.warn('skip (category missing):', title); continue; }
     const seller = users[si];
     let images = copyImages(key);
     if (!images.length) images = [svgCover(`seed-cover-${n}.svg`, title, cSlug)];
-    const age = (n * 7) % 20;
+    const age = (n * 7) % 25;
     const createdAt = new Date(Date.now() - age * DAY - n * 3600e3);
     const ad = await Ad.create({
       title, price, condition, attributes, images,
-      description: `${title}.\n\n${DESC[cSlug] || 'Contact for more details.'}`,
+      description: pr.d || `${title}.\n\n${DESC[cSlug] || 'Contact for more details.'}`,
       category: cat._id, subcategory: sub?._id || null,
-      location: { city: SELLERS[si].city, state: SELLERS[si].state, locality: '' },
-      seller: seller._id, status: 'active', negotiable: true,
+      location: { city: SELLERS[si].city, state: SELLERS[si].state, locality: LOCALITY[SELLERS[si].city] || '' },
+      seller: seller._id, status: 'active', negotiable: true, isUrgent: n % 9 === 4,
       isFeatured: featured, featuredUntil: featured ? new Date(Date.now() + 15 * DAY) : null,
       views: 20 + ((n * 37) % 400), favoritesCount: (n * 3) % 17,
-      createdAt, updatedAt: createdAt, expiresAt: new Date(createdAt.getTime() + 60 * DAY),
+      createdAt, updatedAt: createdAt, bumpedAt: createdAt, expiresAt: new Date(createdAt.getTime() + 60 * DAY),
     });
     created.push(ad);
     n++;
@@ -203,9 +147,14 @@ async function run() {
   if (find('5 seater L-shape')) await say(find('5 seater L-shape'), users[0], [[true, 'Can you share more photos?'], [false, 'Sure, sending on chat.']]);
 
   if (find('Labrador')) await Report.create({ ad: find('Labrador')._id, reporter: users[1]._id, reason: 'other', comment: 'Please verify the seller (demo report)' });
-  const pkg = await Package.findOne({ isActive: true }).sort({ price: 1 });
-  if (pkg) for (const ad of created.filter((a) => a.isFeatured).slice(0, 3)) {
-    await Transaction.create({ user: ad.seller, ad: ad._id, package: pkg._id, amount: pkg.price, status: 'paid', paymentRef: `BSADEMO${String(ad._id).slice(-6).toUpperCase()}` });
+  const pkg = await Package.findOne({ isActive: true, type: 'featured' }).sort({ price: 1 });
+  if (pkg) for (const ad of created.filter((a) => a.isFeatured).slice(0, 4)) {
+    const tax = Math.round(pkg.price * 0.18);
+    await Order.create({
+      user: ad.seller, package: pkg._id, ad: ad._id, category: ad.category, amount: pkg.price, tax, total: pkg.price + tax,
+      packageSnapshot: { name: pkg.name, type: pkg.type, durationDays: pkg.durationDays }, status: 'paid', gateway: 'test',
+      paymentId: `DEMO${String(ad._id).slice(-6).toUpperCase()}`, paidAt: new Date(), applied: true, note: 'demo',
+    });
   }
 
   // Homepage banners (replaces only banners created by this seed)
@@ -219,7 +168,7 @@ async function run() {
     ].filter((b) => b.image));
   }
 
-  console.log(`Demo data ready: ${users.length} sellers, ${created.length} ads, 3 chats, banners.`);
+  console.log(`Demo data ready: ${users.length} sellers, ${created.length} ads, chats, orders, banners.`);
   console.log(`Demo login: ${SELLERS[0].email} / Demo@123  (other sellers use the same password)`);
   console.log(`Admin login: ${env.ADMIN_EMAIL}`);
 }

@@ -54,8 +54,14 @@ router.post('/', async (req, res) => {
   const ad = await Ad.findById(req.body?.adId);
   if (!ad) throw new HttpError(404, 'Ad not found');
   if (String(ad.seller) === String(req.user._id)) throw new HttpError(400, 'This is your own ad');
+  const seller = await require('../models').User.findById(ad.seller).select('blockedUsers');
+  if (seller?.blockedUsers?.some((b) => String(b) === String(req.user._id))) throw new HttpError(403, 'You cannot message this seller');
+  if (req.user.blockedUsers?.some((b) => String(b) === String(ad.seller))) throw new HttpError(403, 'You have blocked this seller. Unblock to chat.');
   let conv = await Conversation.findOne({ ad: ad._id, buyer: req.user._id });
-  if (!conv) conv = await Conversation.create({ ad: ad._id, buyer: req.user._id, seller: ad.seller });
+  if (!conv) {
+    conv = await Conversation.create({ ad: ad._id, buyer: req.user._id, seller: ad.seller });
+    await Ad.updateOne({ _id: ad._id }, { $inc: { chatCount: 1 } });
+  }
   else if (conv.deletedFor.length) {
     conv.deletedFor = [];
     await conv.save();
@@ -99,6 +105,11 @@ router.post('/:id/messages', async (req, res) => {
   if (type === 'offer' && !(Number(offerAmount) > 0)) throw new HttpError(400, 'Enter a valid offer amount');
   if (type === 'image' && !image) throw new HttpError(400, 'Image is required');
 
+  const otherR = role === 'buyer' ? 'seller' : 'buyer';
+  const otherUser = await require('../models').User.findById(conv[otherR]._id).select('blockedUsers');
+  if (otherUser?.blockedUsers?.some((b) => String(b) === String(req.user._id)) || req.user.blockedUsers?.some((b) => String(b) === String(conv[otherR]._id))) {
+    throw new HttpError(403, 'Messaging is blocked between you and this user');
+  }
   const msg = await Message.create({
     conversation: conv._id, sender: req.user._id, type,
     text: String(text).trim().slice(0, 2000),

@@ -25,6 +25,10 @@ const adSchema = new mongoose.Schema(
     rejectReason: { type: String, default: '' },
     isFeatured: { type: Boolean, default: false },
     featuredUntil: { type: Date, default: null },
+    bumpedAt: { type: Date, default: Date.now, index: true }, // "Boost to top" moves this to now
+    boost: { remaining: { type: Number, default: 0 }, everyDays: { type: Number, default: 1 }, nextAt: { type: Date, default: null } },
+    isUrgent: { type: Boolean, default: false },
+    chatCount: { type: Number, default: 0 },
     views: { type: Number, default: 0 },
     favoritesCount: { type: Number, default: 0 },
     expiresAt: { type: Date, default: () => new Date(Date.now() + 30 * 24 * 3600 * 1000) },
@@ -34,6 +38,7 @@ const adSchema = new mongoose.Schema(
 
 adSchema.index({ title: 'text', description: 'text' });
 adSchema.index({ status: 1, createdAt: -1 });
+adSchema.index({ status: 1, isFeatured: -1, bumpedAt: -1 });
 adSchema.index({ category: 1, status: 1 });
 adSchema.index({ 'location.city': 1 });
 adSchema.index({ seller: 1 });

@@ -1,0 +1,73 @@
+[
+ {"key":"swift","s":0,"c":"cars","t":"Maruti Suzuki Swift VXI 2019 - single owner, 42,000 km","p":485000,"cond":"used","a":{"brand":"Maruti Suzuki","model":"Swift VXI","year":"2019","fuel":"Petrol","transmission":"Manual","km_driven":"42000","owners":"1st"},"f":true,"q":"Suzuki Swift 2018 hatchback"},
+ {"key":"creta","s":5,"c":"cars","t":"Hyundai Creta SX Diesel 2021 - sunroof, full service history","p":1350000,"cond":"used","a":{"brand":"Hyundai","model":"Creta SX","year":"2021","fuel":"Diesel","transmission":"Automatic","km_driven":"28000","owners":"1st"},"f":true,"q":"Hyundai Creta"},
+ {"key":"innova","s":4,"c":"cars","t":"Toyota Innova Crysta 2.4 GX 7 seater 2020","p":1890000,"cond":"used","a":{"brand":"Toyota","model":"Innova Crysta","year":"2020","fuel":"Diesel","transmission":"Manual","km_driven":"61000","owners":"1st"},"q":"Toyota Innova Crysta"},
+ {"key":"nexon","s":1,"c":"cars","t":"Tata Nexon XZ+ 2022 - 5 star safety, top model","p":985000,"cond":"used","a":{"brand":"Tata","model":"Nexon XZ+","year":"2022","fuel":"Petrol","transmission":"Manual","km_driven":"18500","owners":"1st"},"q":"Tata Nexon"},
+ {"key":"hcity","s":6,"c":"cars","t":"Honda City ZX CVT 2018 - well maintained","p":875000,"cond":"used","a":{"brand":"Honda","model":"City ZX","year":"2018","fuel":"Petrol","transmission":"Automatic","km_driven":"54000","owners":"2nd"},"q":"Honda City sedan 2017"},
+ {"key":"thar","s":2,"c":"cars","t":"Mahindra Thar LX 4x4 2023 hard top","p":1625000,"cond":"used","a":{"brand":"Mahindra","model":"Thar LX","year":"2023","fuel":"Diesel","transmission":"Manual","km_driven":"9000","owners":"1st"},"f":true,"q":"Mahindra Thar 2020"},
+ {"key":"baleno","s":3,"c":"cars","t":"Maruti Baleno Alpha 2020 - CNG fitted, company","p":690000,"cond":"used","a":{"brand":"Maruti Suzuki","model":"Baleno Alpha","year":"2020","fuel":"CNG & Hybrids","transmission":"Manual","km_driven":"47000","owners":"1st"},"q":"Suzuki Baleno"},
+ {"key":"fortuner","s":4,"c":"cars","t":"Toyota Fortuner 4x2 AT 2019 - pearl white","p":2950000,"cond":"used","a":{"brand":"Toyota","model":"Fortuner","year":"2019","fuel":"Diesel","transmission":"Automatic","km_driven":"72000","owners":"1st"},"q":"Toyota Fortuner"},
+
+ {"key":"iphone","s":1,"c":"mobiles","sub":"mobile-phones","t":"iPhone 14 128GB Midnight with bill & box","p":52000,"cond":"used","a":{"brand":"Apple"},"f":true,"q":"iPhone 14"},
+ {"key":"iphone13","s":6,"c":"mobiles","sub":"mobile-phones","t":"iPhone 13 256GB Blue - battery 88%","p":41000,"cond":"used","a":{"brand":"Apple"},"q":"iPhone 13"},
+ {"key":"galaxy","s":5,"c":"mobiles","sub":"mobile-phones","t":"Samsung Galaxy S23 Ultra 12/256 - like new","p":68000,"cond":"used","a":{"brand":"Samsung"},"q":"Samsung Galaxy S23"},
+ {"key":"pixel","s":2,"c":"mobiles","sub":"mobile-phones","t":"Google Pixel 7 128GB Obsidian - warranty left","p":28500,"cond":"used","a":{"brand":"Google"},"q":"Google Pixel 7"},
+ {"key":"redmi","s":0,"c":"mobiles","sub":"mobile-phones","t":"Redmi Note 12 Pro 8/256 - 1 year old","p":13500,"cond":"used","a":{"brand":"Xiaomi"},"q":"Xiaomi Redmi Note smartphone"},
+ {"key":"ipad","s":3,"c":"mobiles","sub":"tablets","t":"iPad Air 5th Gen 64GB WiFi with Apple Pencil","p":38500,"cond":"used","a":{"brand":"Apple"},"q":"iPad Air"},
+ {"key":"watch","s":1,"c":"mobiles","sub":"mobile-accessories","t":"Apple Watch Series 8 45mm GPS - box pack","p":26000,"cond":"new","a":{"type":"Mobile"},"q":"Apple Watch"},
+
+ {"key":"enfield","s":2,"c":"bikes","sub":"motorcycles","t":"Royal Enfield Classic 350 2022 Gunmetal Grey","p":165000,"cond":"used","a":{"brand":"Royal Enfield","year":"2022","km_driven":"9000"},"f":true,"q":"Royal Enfield Classic 350"},
+ {"key":"activa","s":6,"c":"bikes","sub":"scooters","t":"Honda Activa 6G 2023 - only 4,000 km","p":68000,"cond":"used","a":{"brand":"Honda","year":"2023","km_driven":"4000"},"q":"Honda Activa"},
+ {"key":"pulsar","s":2,"c":"bikes","sub":"motorcycles","t":"Bajaj Pulsar NS200 2021 black","p":98000,"cond":"used","a":{"brand":"Bajaj","year":"2021","km_driven":"22000"},"q":"Bajaj Pulsar"},
+ {"key":"ktm","s":5,"c":"bikes","sub":"motorcycles","t":"KTM Duke 390 2020 - single owner","p":185000,"cond":"used","a":{"brand":"KTM","year":"2020","km_driven":"26000"},"q":"KTM 390 Duke"},
+ {"key":"splendor","s":0,"c":"bikes","sub":"motorcycles","t":"Hero Splendor Plus 2021 - 65 kmpl, papers clear","p":52000,"cond":"used","a":{"brand":"Hero","year":"2021","km_driven":"19000"},"q":"Hero Splendor motorcycle"},
+ {"key":"ather","s":5,"c":"bikes","sub":"scooters","t":"Ather 450X Gen 3 electric scooter 2023","p":118000,"cond":"used","a":{"brand":"Ather","year":"2023","km_driven":"6000"},"q":"Ather 450X electric scooter"},
+ {"key":"cycle","s":3,"c":"bikes","sub":"bicycles","t":"Firefox 21 gear mountain cycle, 26 inch","p":9500,"cond":"used","a":{"brand":"Firefox"},"q":"mountain bike bicycle"},
+
+ {"key":"flat","s":4,"c":"properties","sub":"for-sale-houses-apartments","t":"3 BHK flat for sale in Malviya Nagar, ready to move","p":7800000,"cond":"","a":{"type":"Apartments","bedrooms":"3","bathrooms":"3","furnishing":"Semi-Furnished","super_area":"1650","listed_by":"Dealer"},"f":true,"q":"apartment building India residential"},
+ {"key":"rent2bhk","s":0,"c":"properties","sub":"for-rent-houses-apartments","t":"2 BHK semi furnished flat for rent near metro","p":28000,"cond":"","a":{"type":"Apartments","bedrooms":"2","bathrooms":"2","furnishing":"Semi-Furnished","super_area":"1050","listed_by":"Owner"},"q":"apartment living room interior"},
+ {"key":"villa","s":4,"c":"properties","sub":"for-sale-houses-apartments","t":"4 BHK independent villa with garden","p":18500000,"cond":"","a":{"type":"Houses & Villas","bedrooms":"4","bathrooms":"4","furnishing":"Furnished","super_area":"3200","listed_by":"Owner"},"q":"villa house garden India"},
+ {"key":"plot","s":4,"c":"properties","sub":"lands-plots","t":"200 sq yard residential plot, JDA approved","p":3600000,"cond":"","a":{"plot_area":"1800","listed_by":"Owner"},"q":"vacant land plot"},
+ {"key":"shop","s":6,"c":"properties","sub":"for-rent-shops-offices","t":"Ground floor shop for rent on main road","p":35000,"cond":"","a":{"furnishing":"Unfurnished","super_area":"450","listed_by":"Owner"},"q":"shop front street India"},
+ {"key":"pg","s":1,"c":"properties","sub":"pg-guest-houses","t":"Furnished PG for working girls with food, Laxmi Nagar","p":9000,"cond":"","a":{"furnishing":"Furnished","listed_by":"Owner"},"q":"hostel room bunk beds"},
+
+ {"key":"macbook","s":5,"c":"electronics-appliances","sub":"computers-and-laptops","t":"MacBook Air M2 8/256 - under Apple warranty","p":78000,"cond":"used","a":{},"f":true,"q":"MacBook Air"},
+ {"key":"thinkpad","s":2,"c":"electronics-appliances","sub":"computers-and-laptops","t":"Lenovo ThinkPad T14 i5 11th gen 16GB RAM","p":42000,"cond":"used","a":{},"q":"Lenovo ThinkPad laptop"},
+ {"key":"tv","s":1,"c":"electronics-appliances","sub":"tvs-video-audio","t":"Sony Bravia 55 inch 4K Smart LED TV","p":42000,"cond":"used","a":{},"q":"flat screen television living room"},
+ {"key":"fridge","s":3,"c":"electronics-appliances","sub":"fridges","t":"LG 260L double door frost free fridge","p":16500,"cond":"used","a":{},"q":"refrigerator kitchen"},
+ {"key":"ac","s":6,"c":"electronics-appliances","sub":"acs","t":"Daikin 1.5 ton 5 star inverter split AC","p":27000,"cond":"used","a":{},"q":"split air conditioner indoor unit"},
+ {"key":"camera","s":5,"c":"electronics-appliances","sub":"cameras-and-lenses","t":"Canon EOS 200D with 18-55mm lens","p":34000,"cond":"used","a":{},"q":"Canon EOS DSLR camera"},
+ {"key":"washing","s":3,"c":"electronics-appliances","sub":"washing-machines","t":"Samsung 7kg front load washing machine","p":14000,"cond":"used","a":{},"q":"front load washing machine"},
+ {"key":"ps5","s":2,"c":"electronics-appliances","sub":"games-and-entertainment","t":"PS5 disc edition + 2 controllers + 3 games","p":44000,"cond":"used","a":{},"q":"PlayStation 5 console"},
+ {"key":"speaker","s":0,"c":"electronics-appliances","sub":"tvs-video-audio","t":"JBL PartyBox 310 bluetooth speaker","p":29000,"cond":"used","a":{},"q":"portable bluetooth speaker"},
+
+ {"key":"sofa","s":3,"c":"furniture","sub":"sofa-and-dining","t":"5 seater L-shape sofa with cushions","p":21500,"cond":"used","a":{},"f":true,"q":"sofa living room"},
+ {"key":"bed","s":3,"c":"furniture","sub":"beds-and-wardrobes","t":"King size sheesham wood bed with storage","p":32000,"cond":"used","a":{},"q":"wooden double bed bedroom"},
+ {"key":"dining","s":0,"c":"furniture","sub":"sofa-and-dining","t":"6 seater dining table set - solid wood","p":18000,"cond":"used","a":{},"q":"wooden dining table chairs"},
+ {"key":"wardrobe","s":5,"c":"furniture","sub":"beds-and-wardrobes","t":"3 door wooden wardrobe with mirror","p":12500,"cond":"used","a":{},"q":"wardrobe furniture"},
+ {"key":"chair","s":1,"c":"furniture","sub":"other-household-items","t":"Ergonomic office chair with headrest","p":6500,"cond":"used","a":{},"q":"office chair ergonomic"},
+
+ {"key":"guitar","s":2,"c":"books-sports-hobbies","sub":"musical-instruments","t":"Yamaha F310 acoustic guitar with bag","p":7200,"cond":"used","a":{},"q":"acoustic guitar"},
+ {"key":"books","s":6,"c":"books-sports-hobbies","sub":"books","t":"UPSC complete book set (35 books)","p":4500,"cond":"used","a":{},"q":"stack of books"},
+ {"key":"treadmill","s":1,"c":"books-sports-hobbies","sub":"gym-and-fitness","t":"Motorised treadmill 2HP with incline","p":23000,"cond":"used","a":{},"q":"treadmill gym"},
+ {"key":"cricket","s":4,"c":"books-sports-hobbies","sub":"sports-equipment","t":"English willow cricket bat - full size","p":5500,"cond":"new","a":{},"q":"cricket bat"},
+ {"key":"keyboard","s":5,"c":"books-sports-hobbies","sub":"musical-instruments","t":"Casio CT-S300 61 key keyboard with stand","p":8500,"cond":"used","a":{},"q":"electronic keyboard piano"},
+
+ {"key":"labrador","s":2,"c":"pets","sub":"dogs","t":"Labrador puppies, 45 days, vaccinated","p":15000,"cond":"","a":{},"q":"Labrador retriever puppy"},
+ {"key":"aquarium","s":3,"c":"pets","sub":"fishes-and-aquarium","t":"3 ft aquarium with filter, light and fishes","p":6500,"cond":"used","a":{},"q":"home aquarium fish tank"},
+ {"key":"persian","s":1,"c":"pets","sub":"other-pets","t":"Persian kitten, 2 months, litter trained","p":12000,"cond":"","a":{},"q":"Persian cat kitten"},
+
+ {"key":"truck","s":4,"c":"commercial-vehicles-spares","sub":"commercial-other-vehicles","t":"Tata 1109 truck 2018 - permit ready","p":1150000,"cond":"used","a":{"year":"2018","km_driven":"180000"},"q":"Tata truck"},
+ {"key":"tractor","s":6,"c":"commercial-vehicles-spares","sub":"commercial-other-vehicles","t":"Mahindra 575 DI tractor 2019","p":520000,"cond":"used","a":{"year":"2019","km_driven":"3000"},"q":"Mahindra tractor"},
+ {"key":"autorickshaw","s":0,"c":"commercial-vehicles-spares","sub":"commercial-other-vehicles","t":"Bajaj RE auto rickshaw CNG 2020","p":175000,"cond":"used","a":{"year":"2020","km_driven":"65000"},"q":"auto rickshaw India"},
+
+ {"key":"jacket","s":1,"c":"fashion","sub":"fashion-men","t":"Genuine leather biker jacket, size L","p":3500,"cond":"used","a":{},"q":"leather jacket"},
+ {"key":"saree","s":3,"c":"fashion","sub":"fashion-women","t":"Kanjivaram silk saree - wedding wear","p":9500,"cond":"new","a":{},"q":"silk saree"},
+ {"key":"sneakers","s":5,"c":"fashion","sub":"fashion-men","t":"Nike Air Max sneakers UK 9","p":4200,"cond":"used","a":{},"q":"sneakers shoes"},
+
+ {"key":"jobdriver","s":6,"c":"jobs","sub":"driver","t":"Delivery driver needed - own bike, Lucknow","p":22000,"cond":"","a":{"salary_period":"Monthly","position_type":"Full-time"}},
+ {"key":"jobdev","s":5,"c":"jobs","sub":"it-engineer-and-developer","t":"React / Node.js developer - 2+ years","p":75000,"cond":"","a":{"salary_period":"Monthly","position_type":"Full-time"},"f":true},
+ {"key":"jobsales","s":6,"c":"jobs","sub":"sales-and-marketing","t":"Field sales executive - incentives extra","p":18000,"cond":"","a":{"salary_period":"Monthly","position_type":"Full-time"}},
+ {"key":"svcmovers","s":6,"c":"services","sub":"packers-and-movers","t":"Packers & movers - home shifting all India","p":5000,"cond":"","a":{}},
+ {"key":"svctuition","s":1,"c":"services","sub":"education-and-classes","t":"Maths & science home tuition (Class 6-12)","p":3000,"cond":"","a":{}}
+]

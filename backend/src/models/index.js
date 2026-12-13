@@ -7,7 +7,16 @@ module.exports = {
   Report: require('./Report'),
   Notification: require('./Notification'),
   Package: require('./Package'),
-  Transaction: require('./Transaction'),
+  Order: require('./Order'),
+  Entitlement: require('./Entitlement'),
+  Transaction: require('./Transaction'), // legacy (v1 demo data)
   Banner: require('./Banner'),
   Setting: require('./Setting'),
+  Ticket: require('./Ticket'),
+  Page: require('./Page'),
+  Faq: require('./Faq'),
+  Location: require('./Location'),
+  AdminRole: require('./AdminRole'),
+  ActivityLog: require('./ActivityLog'),
+  SavedSearch: require('./SavedSearch'),
 };
