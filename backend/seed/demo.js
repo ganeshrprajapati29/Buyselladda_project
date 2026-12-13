@@ -6,8 +6,9 @@
 const fs = require('fs');
 const path = require('path');
 const env = require('../src/config/env');
-const { User, Category, Ad, Banner, Conversation, Message, Report, Package, Order } = require('../src/models');
+const { User, Category, Ad, Banner, Conversation, Message, Report, Package, Order, Page } = require('../src/models');
 const { ensureBaseData } = require('../src/utils/seed');
+const { fetchPhotos } = require('./photos');
 const { UPLOAD_DIR } = require('../src/middleware/upload');
 
 const IMG_DIR = path.join(__dirname, 'images');
@@ -65,18 +66,45 @@ function svgCover(file, title, cat) {
   return `/uploads/${file}`;
 }
 
+const localImages = (key) => (fs.existsSync(IMG_DIR) ? fs.readdirSync(IMG_DIR).filter((f) => f.startsWith(`${key}-`) && f.endsWith('.jpg')).sort() : []);
+
+// Photo priority: bundled real photo > photo downloaded on this server > branded cover
 function copyImages(key) {
-  if (!key || !fs.existsSync(IMG_DIR)) return [];
-  return fs.readdirSync(IMG_DIR).filter((f) => f.startsWith(`${key}-`) && f.endsWith('.jpg')).sort().map((f) => {
-    const dest = `seed-${f}`;
-    fs.copyFileSync(path.join(IMG_DIR, f), path.join(UPLOAD_DIR, dest));
-    return `/uploads/${dest}`;
-  });
+  if (!key) return [];
+  const local = localImages(key);
+  if (local.length) {
+    return local.map((f) => {
+      const dest = `seed-${f}`;
+      fs.copyFileSync(path.join(IMG_DIR, f), path.join(UPLOAD_DIR, dest));
+      return `/uploads/${dest}`;
+    });
+  }
+  const web = fs.readdirSync(UPLOAD_DIR).filter((f) => f.startsWith(`seed-web-${key}-`)).sort();
+  if (web.length) return web.map((f) => `/uploads/${f}`);
+  const cover = path.join(IMG_DIR, 'covers', `${key}.jpg`);
+  if (fs.existsSync(cover)) {
+    fs.copyFileSync(cover, path.join(UPLOAD_DIR, `seed-cover-${key}.jpg`));
+    return [`/uploads/seed-cover-${key}.jpg`];
+  }
+  return [];
+}
+
+async function updateCredits(newCredits) {
+  const file = path.join(UPLOAD_DIR, 'seed-credits.txt');
+  const old = fs.existsSync(file) ? fs.readFileSync(file, 'utf8').split('\n').filter(Boolean) : [];
+  const bundled = fs.existsSync(path.join(IMG_DIR, 'CREDITS.txt')) ? fs.readFileSync(path.join(IMG_DIR, 'CREDITS.txt'), 'utf8').split('\n').filter((l) => /\.jpg:/.test(l)) : [];
+  const all = [...new Set([...old, ...newCredits])];
+  fs.writeFileSync(file, all.join('\n') + '\n');
+  const lines = [...bundled.map((l) => `seed-${l}`), ...all];
+  const content = 'Demo listing photos are from Wikimedia Commons and are used under their free licences. Thank you to the photographers:\n\n' + lines.map((l) => l.replace(/^[^:]+:\s*/, '')).join('\n\n');
+  await Page.findOneAndUpdate({ slug: 'photo-credits' }, { slug: 'photo-credits', title: 'Photo credits', content, showInFooter: false, isPublished: true }, { upsert: true });
 }
 
 async function run() {
   await ensureBaseData();
   fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+  const credits = process.env.SEED_NO_DOWNLOAD === 'true' ? [] : await fetchPhotos(PRODUCTS, UPLOAD_DIR, (k) => localImages(k).length > 0);
+  await updateCredits(credits);
 
   const users = [];
   for (const s of SELLERS) {
