@@ -222,7 +222,8 @@ router.post('/', protect, async (req, res) => {
     req.user._id,
     ad.status === 'active' ? 'Your ad is live!' : 'Ad submitted for review',
     ad.title,
-    `/item/${ad._id}`
+    `/item/${ad._id}`,
+    { email: { event: 'adStatus', subject: ad.status === 'active' ? 'Your ad is live on BuySellAdda' : 'Your ad is under review', html: ad.status === 'active' ? `<p>Your ad <b>${ad.title}</b> is now live. Buyers can chat with you right away.</p>` : `<p>Thanks for posting <b>${ad.title}</b>. Our team will review it shortly.</p>`, cta: { href: `/item/${ad._id}`, label: 'View your ad' } } }
   );
   res.status(201).json({ ad });
 });

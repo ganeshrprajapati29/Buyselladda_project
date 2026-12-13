@@ -98,3 +98,9 @@ guitar-2.jpg: "Yamaha guitars, NAMM 2011.jpg" by Christopher Schirner, CC BY-SA 
 books-1.jpg: "Library stacks of books and bookshelf.jpg" by Shixart1985, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Library_stacks_of_books_and_bookshelf.jpg
 labrador-1.jpg: "Labrador Retriever Chocolate puppy 04.jpg" by Jacek Proszyk, CC0, https://commons.wikimedia.org/wiki/File:Labrador_Retriever_Chocolate_puppy_04.jpg
 labrador-2.jpg: "Labrador Retriever Chocolate puppy 03.jpg" by Jacek Proszyk, CC0, https://commons.wikimedia.org/wiki/File:Labrador_Retriever_Chocolate_puppy_03.jpg
+catjobs-1.jpg: "Engineer Working From Desk At Mozilla Taiwan Office (72739483).jpeg" by Oliver Propst, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Engineer_Working_From_Desk_At_Mozilla_Taiwan_Office_(72739483).jpeg
+catjobs-2.jpg: "Bookmark-inside-office.jpg" by Bookmark Content, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Bookmark-inside-office.jpg
+catservices-1.jpg: "Electrician repairing a fun.jpg" by Kwamitsey, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Electrician_repairing_a_fun.jpg
+catservices-2.jpg: "Electrician repairing a fun 4.jpg" by Kwamitsey, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Electrician_repairing_a_fun_4.jpg
+catfashion-1.jpg: "Interior sports clothing store Cala Millor.jpg" by Steffen Mokosch, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Interior_sports_clothing_store_Cala_Millor.jpg
+catfashion-2.jpg: "Clothing store interior Son Moro Cala Millor.jpg" by Steffen Mokosch, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Clothing_store_interior_Son_Moro_Cala_Millor.jpg

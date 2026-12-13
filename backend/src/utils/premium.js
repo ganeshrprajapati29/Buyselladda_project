@@ -24,7 +24,7 @@ async function applyOrder(orderId) {
         ad.boost = { remaining: (ad.boost?.remaining || 0) + extra, everyDays: ad.boost?.everyDays || 1, nextAt: extra ? new Date(now.getTime() + DAY) : ad.boost?.nextAt };
       }
       await ad.save();
-      notify(order.user, p.type === 'boost' ? 'Your ad was boosted to the top' : 'Your ad is now featured', ad.title, `/item/${ad._id}`);
+      notify(order.user, p.type === 'boost' ? 'Your ad was boosted to the top' : 'Your ad is now featured', ad.title, `/item/${ad._id}`, { email: invoiceMail(order, p) });
     }
   }
   if (p.type === 'ad_slots') {
@@ -32,9 +32,17 @@ async function applyOrder(orderId) {
       user: order.user, order: order._id, name: p.name, categories: order.category ? [order.category] : [],
       total: p.adSlots || 0, remaining: p.adSlots || 0, expiresAt: new Date(now.getTime() + (p.durationDays || 30) * DAY),
     });
-    notify(order.user, 'Ad package activated', `${p.adSlots} extra ads - ${p.name}`, '/orders');
+    notify(order.user, 'Ad package activated', `${p.adSlots} extra ads - ${p.name}`, '/orders', { email: invoiceMail(order, p) });
   }
   return order;
+}
+
+function invoiceMail(order, p) {
+  return {
+    event: 'orders', subject: `Payment received - Order #${order.orderNo}`, title: 'Thank you for your purchase',
+    html: `<p>We received your payment. <b>${p.name}</b> is now active.</p><table style="width:100%;border-collapse:collapse;font-size:14px"><tr><td>Order</td><td align="right">#${order.orderNo}</td></tr><tr><td>Price</td><td align="right">₹${order.amount}</td></tr><tr><td>GST</td><td align="right">₹${order.tax}</td></tr><tr><td><b>Total</b></td><td align="right"><b>₹${order.total}</b></td></tr></table>`,
+    cta: { href: `/orders/${order._id}`, label: 'View invoice' },
+  };
 }
 
 async function markPaid(order, paymentId) {

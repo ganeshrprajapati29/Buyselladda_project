@@ -26,8 +26,19 @@ router.patch('/notifications/read-all', protect, async (req, res) => {
   res.json({ ok: true });
 });
 
-router.get('/banners', async (_req, res) => {
-  res.json({ banners: await Banner.find({ isActive: true }).sort({ order: 1 }).lean() });
+// Banners & sponsored slots. ?placement=home_hero&platform=web|app
+router.get('/banners', async (req, res) => {
+  const now = new Date();
+  const f = { isActive: true, $and: [{ $or: [{ startAt: null }, { startAt: { $lte: now } }] }, { $or: [{ endAt: null }, { endAt: { $gte: now } }] }] };
+  if (req.query.placement) f.placement = { $in: String(req.query.placement).split(',') };
+  if (req.query.platform === 'web' || req.query.platform === 'app') f.platform = { $in: ['both', req.query.platform] };
+  const banners = await Banner.find(f).sort({ order: 1, createdAt: -1 }).select('-clicks -impressions').lean();
+  if (banners.length) Banner.updateMany({ _id: { $in: banners.map((b) => b._id) } }, { $inc: { impressions: 1 } }).catch(() => {});
+  res.json({ banners });
+});
+router.post('/banners/:id/click', async (req, res) => {
+  await Banner.updateOne({ _id: req.params.id }, { $inc: { clicks: 1 } }).catch(() => {});
+  res.json({ ok: true });
 });
 
 router.get('/settings/public', async (_req, res) => {

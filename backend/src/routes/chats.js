@@ -127,7 +127,7 @@ router.post('/:id/messages', async (req, res) => {
 
   emitToUser(otherId, 'message:new', { conversationId: conv._id, message: msg });
   emitToUser(req.user._id, 'message:new', { conversationId: conv._id, message: msg });
-  if (!isOnline(otherId)) notify(otherId, `New message from ${req.user.name}`, preview, `/chat/${conv._id}`);
+  if (!isOnline(otherId)) notify(otherId, `New message from ${req.user.name}`, preview, `/chat/${conv._id}`, { email: { event: 'chat', subject: `New message about ${conv.ad?.title || 'your ad'}`, html: `<p><b>${req.user.name}</b> sent you a message:</p><p style="background:#f1f5f9;padding:10px 14px;border-radius:10px">${String(preview).replace(/</g, '&lt;')}</p>`, cta: { href: `/chat/${conv._id}`, label: 'Reply now' } } });
   res.status(201).json({ message: msg });
 });
 

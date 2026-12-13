@@ -1,6 +1,8 @@
 const env = require('../config/env');
 const { User, Category, Package, Setting, Ad, Location, Page, Faq, AdminRole } = require('../models');
 const { STATES, POPULAR } = require('./locationsData');
+const fs = require('fs');
+const path = require('path');
 
 const sel = (key, label, options, required = false) => ({ key, label, type: 'select', options, required });
 const num = (key, label, required = false) => ({ key, label, type: 'number', required });
@@ -151,8 +153,30 @@ async function ensureContent() {
       { name: 'Content Manager', description: 'Banners, pages, FAQs, categories', permissions: ['dashboard', 'banners', 'pages', 'faqs', 'categories', 'locations'] },
     ]);
   }
+  await ensureCategoryImages();
   // migration: ads created before "Boost to top" existed
   await Ad.updateMany({ bumpedAt: { $exists: false } }, [{ $set: { bumpedAt: '$createdAt' } }], { updatePipeline: true });
+}
+
+const CATEGORY_IMAGES = {
+  cars: 'swift', properties: 'flat', mobiles: 'iphone', jobs: 'catjobs', bikes: 'enfield', 'electronics-appliances': 'macbook',
+  'commercial-vehicles-spares': 'truck', furniture: 'sofa', fashion: 'catfashion', 'books-sports-hobbies': 'books', pets: 'labrador', services: 'catservices',
+};
+
+// Real photos for the main categories (only when admin has not set one)
+async function ensureCategoryImages() {
+  const src = path.join(__dirname, '..', '..', 'seed', 'images');
+  const dest = path.join(__dirname, '..', '..', 'uploads');
+  for (const [slug, key] of Object.entries(CATEGORY_IMAGES)) {
+    const file = path.join(src, `${key}-1.jpg`);
+    if (!fs.existsSync(file)) continue;
+    const cat = await Category.findOne({ slug, parent: null });
+    if (!cat || cat.image) continue;
+    fs.mkdirSync(dest, { recursive: true });
+    fs.copyFileSync(file, path.join(dest, `cat-${slug}.jpg`));
+    cat.image = `/uploads/cat-${slug}.jpg`;
+    await cat.save();
+  }
 }
 
 module.exports = { ensureBaseData, PACKAGES };

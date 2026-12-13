@@ -265,8 +265,8 @@ async function applyAdAction(req, ad, body) {
   if (bump) ad.bumpedAt = new Date();
   await ad.save();
   if (status && status !== prev) {
-    if (status === 'active') notify(ad.seller, 'Your ad has been approved', ad.title, `/item/${ad._id}`);
-    if (status === 'rejected') notify(ad.seller, 'Your ad was rejected', `${ad.title}: ${ad.rejectReason}`, '/my-ads');
+    if (status === 'active') notify(ad.seller, 'Your ad has been approved', ad.title, `/item/${ad._id}`, { email: { event: 'adStatus', subject: 'Your ad is live on BuySellAdda', html: `<p>Good news! Your ad <b>${ad.title}</b> has been approved and is now live.</p><p>Tip: Feature your ad to reach up to 10x more buyers.</p>`, cta: { href: `/item/${ad._id}`, label: 'View your ad' } } });
+    if (status === 'rejected') notify(ad.seller, 'Your ad was rejected', `${ad.title}: ${ad.rejectReason}`, '/my-ads', { email: { event: 'adStatus', subject: 'Your ad needs changes', html: `<p>Your ad <b>${ad.title}</b> was not approved.</p><p><b>Reason:</b> ${ad.rejectReason}</p><p>Please edit the ad and submit it again.</p>`, cta: { href: '/my-ads', label: 'Edit my ad' } } });
   }
 }
 router.patch('/ads/:id', can('ads'), async (req, res) => {
@@ -435,7 +435,7 @@ router.post('/tickets/:id/reply', can('tickets'), async (req, res) => {
   t.status = req.body?.status || (text ? 'pending' : t.status);
   t.lastReplyAt = new Date();
   await t.save();
-  if (text) notify(t.user, `Support replied: ${t.subject}`, text.slice(0, 120), `/support/${t._id}`);
+  if (text) notify(t.user, `Support replied: ${t.subject}`, text.slice(0, 120), `/support/${t._id}`, { email: { event: 'tickets', purpose: 'support', subject: `Re: ${t.subject} [#${t.ticketNo}]`, html: `<p>Our support team replied to your ticket <b>#${t.ticketNo}</b>:</p><blockquote style="border-left:4px solid #0057e0;margin:0;padding:8px 14px;background:#f1f5f9">${text.replace(/</g, '&lt;').replace(/\n/g, '<br>')}</blockquote>`, cta: { href: `/support/${t._id}`, label: 'View ticket' } } });
   audit(req, 'tickets.reply', t._id, t.status);
   res.json({ ticket: t });
 });
@@ -461,7 +461,7 @@ function crud(path, Model, fields, perm, sort = { createdAt: -1 }) {
   });
 }
 crud('packages', Package, ['name', 'description', 'type', 'price', 'mrp', 'durationDays', 'boostCount', 'boostEveryDays', 'adSlots', 'categories', 'features', 'badge', 'isPopular', 'order', 'isActive'], 'packages', { order: 1, price: 1 });
-crud('banners', Banner, ['title', 'image', 'link', 'order', 'isActive'], 'banners', { order: 1 });
+crud('banners', Banner, ['title', 'subtitle', 'buttonText', 'image', 'mobileImage', 'link', 'placement', 'platform', 'animation', 'isSponsored', 'startAt', 'endAt', 'order', 'isActive'], 'banners', { placement: 1, order: 1 });
 crud('pages', Page, ['slug', 'title', 'content', 'showInFooter', 'isPublished'], 'pages', { title: 1 });
 crud('faqs', Faq, ['question', 'answer', 'group', 'order', 'isActive'], 'faqs', { group: 1, order: 1 });
 
@@ -543,8 +543,9 @@ router.post('/notify', can('notifications'), async (req, res) => {
   const users = await User.find(f).select('_id').lean();
   if (users.length) await Notification.insertMany(users.map((u) => ({ user: u._id, title, body, link })));
   users.forEach((u) => emitToUser(u._id, 'notification', { title, body, link }));
+  const push = await require('./adminIntegrations').pushAll(f, { title, body, link, image: req.body?.image || '' }).catch(() => ({ sent: 0 }));
   audit(req, 'notifications.broadcast', '', `${title} -> ${users.length}`);
-  res.json({ message: `Sent to ${users.length} users` });
+  res.json({ message: `Sent to ${users.length} users (${push.sent} push notifications delivered)` });
 });
 router.get('/notifications/history', can('notifications'), async (_req, res) => {
   const rows = await ActivityLog.find({ action: 'notifications.broadcast' }).sort({ createdAt: -1 }).limit(30).populate('admin', 'name').lean();

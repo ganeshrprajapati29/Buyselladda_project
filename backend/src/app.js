@@ -38,6 +38,7 @@ app.use('/api/categories', require('./routes/categories'));
 app.use('/api/ads', require('./routes/ads'));
 app.use('/api/users', require('./routes/users'));
 app.use('/api/chats', require('./routes/chats'));
+app.use('/api/admin', require('./routes/adminIntegrations'));
 app.use('/api/admin', require('./routes/admin'));
 app.use('/api', require('./routes/payments'));
 app.use('/api', require('./routes/misc'));
