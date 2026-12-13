@@ -46,7 +46,6 @@ function Protected({ children }) {
 export default function App() {
   const { pathname } = useLocation();
   const isChat = pathname.startsWith('/chat');
-  const isPost = pathname.startsWith('/post') || pathname.startsWith('/edit');
   const isPay = pathname.startsWith('/pay/');
   const { maintenance } = useApp();
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
@@ -63,7 +62,7 @@ export default function App() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      {!isPost && !isPay && <Header />}
+      {!isPay && <Header />}
       <main className="flex-1">
         <Suspense fallback={<PageLoader />}>
           <Routes>
@@ -95,7 +94,7 @@ export default function App() {
           </Routes>
         </Suspense>
       </main>
-      {!isChat && !isPost && !isPay && <Footer />}
+      {!isChat && !isPay && <Footer />}
       <LoginModal />
       {!isPay && <><FestivalOverlay /><BannerPopup /><PushPrompt /></>}
     </div>
