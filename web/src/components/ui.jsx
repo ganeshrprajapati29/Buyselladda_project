@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Bike, BookOpen, Briefcase, Car, Dog, House, LayoutGrid, Loader2, Shirt, Smartphone, Sofa, Truck, Tv, Wrench, X } from 'lucide-react';
 import { imgFallback, imgUrl } from '../lib/format';
+import { useApp } from '../context/AppContext';
 
 export const Spinner = ({ className = 'h-5 w-5' }) => <Loader2 className={`animate-spin ${className}`} />;
 
@@ -80,6 +81,8 @@ export const CATEGORY_TONES = {
 };
 
 export function Logo({ light = false, size = 'text-2xl', icon = 'h-9' }) {
+  const custom = useApp()?.settings?.branding?.logo;
+  if (custom && !light) return <img src={imgUrl(custom)} alt="BuySellAdda" className={`${icon} w-auto max-w-[220px] object-contain`} />;
   return (
     <span className="flex select-none items-center gap-1.5">
       <img src="/logo-icon.png" alt="" className={`${icon} w-auto`} />

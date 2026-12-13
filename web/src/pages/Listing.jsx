@@ -3,6 +3,7 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { BookmarkPlus, ChevronRight, LayoutGrid, List, SearchX, SlidersHorizontal, X } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
+import BannerCarousel from '../components/BannerCarousel';
 import api from '../lib/api';
 import { useApp } from '../context/AppContext';
 import AdCard, { AdCardSkeleton } from '../components/AdCard';
@@ -160,6 +161,7 @@ export default function Listing() {
         <span className="ml-2 text-sm font-normal text-slate-500">({data.total.toLocaleString('en-IN')} ads)</span>
       </h1>
 
+      <BannerCarousel placement="listing_top" className="mb-5" rounded="rounded-2xl" aspect="aspect-[4/1] sm:aspect-[6/1]" />
       <div className="flex gap-6">
         <aside className="hidden w-64 shrink-0 lg:block"><div className="card sticky top-32 p-4">{filters}</div></aside>
 

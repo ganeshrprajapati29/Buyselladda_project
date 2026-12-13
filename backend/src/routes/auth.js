@@ -81,7 +81,11 @@ async function issueOtp(user, { phone, email, purpose }) {
 
   if (email) {
     const r = await sendMail({ to: email, purpose: 'otp', event: 'passwordReset', subject: `${code} is your BuySellAdda code`, title: 'Your verification code', html: `<p>Use this code to reset your password:</p><p style="font-size:32px;font-weight:bold;letter-spacing:8px;color:#0057e0">${code}</p><p>It expires in ${minutes} minutes. Never share this code with anyone.</p>` });
-    if (!r.sent) throw new HttpError(502, `Failed to send email: ${r.error}`);
+    if (!r.sent) {
+      const noAccount = !(s.mail?.accounts || []).length;
+      if (noAccount && OTP_DEV_MODE) return { message: 'OTP sent', expiresIn: minutes * 60, devOtp: code };
+      throw new HttpError(502, noAccount ? 'Email is not set up yet. Please use your registered mobile number instead.' : `Failed to send email: ${r.error}`);
+    }
     return { message: 'OTP sent to your email', expiresIn: minutes * 60 };
   }
   const r = await sendOtpSms(phone, code, s);

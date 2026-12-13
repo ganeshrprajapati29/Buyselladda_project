@@ -3,6 +3,9 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import LoginModal from './components/LoginModal';
+import { FestivalOverlay } from './components/Festival';
+import { BannerPopup } from './components/BannerCarousel';
+import PushPrompt from './components/PushPrompt';
 import { PageLoader } from './components/ui';
 import { useAuth } from './context/AuthContext';
 import { useApp } from './context/AppContext';
@@ -94,6 +97,7 @@ export default function App() {
       </main>
       {!isChat && !isPost && !isPay && <Footer />}
       <LoginModal />
+      {!isPay && <><FestivalOverlay /><BannerPopup /><PushPrompt /></>}
     </div>
   );
 }

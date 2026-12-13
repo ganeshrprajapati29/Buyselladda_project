@@ -8,6 +8,7 @@ import { useAuth } from '../context/AuthContext';
 import { useApp } from '../context/AppContext';
 import AdCard from '../components/AdCard';
 import ReportModal from '../components/ReportModal';
+import BannerCarousel from '../components/BannerCarousel';
 import { Avatar, Empty, PageLoader, Spinner } from '../components/ui';
 
 function Gallery({ images, title }) {
@@ -62,7 +63,7 @@ export default function AdDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { user, setUser, requireAuth } = useAuth();
-  const { addRecent } = useApp();
+  const { addRecent, settings } = useApp();
   const [ad, setAd] = useState(null);
   const [related, setRelated] = useState([]);
   const [error, setError] = useState('');
@@ -221,6 +222,15 @@ export default function AdDetail() {
             </div>
           )}
 
+          {settings?.maps?.enabled && settings.maps.apiKey && (
+            <div className="card overflow-hidden">
+              <div className="flex items-center gap-2 p-4 pb-3 font-bold"><MapPin className="h-5 w-5 text-brand-900" />Posted in</div>
+              <iframe title="Map" loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-56 w-full border-0"
+                src={`https://www.google.com/maps/embed/v1/place?key=${encodeURIComponent(settings.maps.apiKey)}&q=${encodeURIComponent(locationText(ad.location) + ', India')}&zoom=13`} />
+              <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(locationText(ad.location) + ', India')}`} target="_blank" rel="noreferrer" className="block p-3 text-center text-sm font-semibold text-brand-900 hover:bg-brand-50">Open in Google Maps</a>
+            </div>
+          )}
+          <BannerCarousel placement="ad_detail" rounded="rounded-2xl" aspect="aspect-[16/9]" />
           <div className="card p-5">
             <h3 className="mb-2 flex items-center gap-2 font-bold"><ShieldCheck className="h-5 w-5 text-green-600" />Stay safe</h3>
             <ul className="list-disc space-y-1 pl-5 text-xs text-slate-600">

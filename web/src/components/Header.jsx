@@ -7,6 +7,7 @@ import { Avatar, Logo } from './ui';
 import LocationPicker from './LocationPicker';
 import CategoryBar from './CategoryBar';
 import SearchBox from './SearchBox';
+import { FestivalStrip } from './Festival';
 
 export default function Header() {
   const { user, logout, setLoginOpen, unreadChats, unreadNotifs, requireAuth } = useAuth();
@@ -40,6 +41,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-white/95 backdrop-blur">
+      <FestivalStrip />
       <div className="container-x flex flex-wrap items-center gap-3 py-3 md:flex-nowrap">
         <Link to="/" className="shrink-0" aria-label="BuySellAdda home"><Logo /></Link>
 

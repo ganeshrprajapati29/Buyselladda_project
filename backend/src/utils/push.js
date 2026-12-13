@@ -45,7 +45,7 @@ async function sendToTokens(tokens, { title, body = '', link = '', image = '' },
       tokens: batch,
       notification: { title, body, ...(image ? { imageUrl: image } : {}) },
       data: { link: String(link || ''), title: String(title), body: String(body) },
-      android: { priority: 'high', notification: { channelId: 'bsa_default', sound: 'default' } },
+      android: { priority: 'high', notification: { sound: 'default' } },
       webpush: { fcmOptions: link ? { link } : undefined, notification: { icon: '/icon-192.png' } },
     });
     sent += res.successCount;

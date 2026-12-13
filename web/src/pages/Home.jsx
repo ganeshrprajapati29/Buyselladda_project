@@ -3,49 +3,23 @@ import { Link, useNavigate } from 'react-router-dom';
 import { BadgeCheck, ChevronLeft, ChevronRight, Crown, MessageCircle, ShieldCheck, Smartphone, Sparkles, Zap } from 'lucide-react';
 import api from '../lib/api';
 import { imgFallback, imgUrl } from '../lib/format';
+import BannerCarousel from '../components/BannerCarousel';
 import { useApp } from '../context/AppContext';
 import { useAuth } from '../context/AuthContext';
 import AdCard, { AdCardSkeleton } from '../components/AdCard';
 import { CATEGORY_TONES, CategoryIcon, Spinner } from '../components/ui';
 
-function Hero() {
-  const [banners, setBanners] = useState(null);
-  const [i, setI] = useState(0);
-  useEffect(() => { api.get('/banners').then(({ data }) => setBanners(data.banners)).catch(() => setBanners([])); }, []);
-  useEffect(() => {
-    if (!banners || banners.length < 2) return;
-    const t = setInterval(() => setI((x) => (x + 1) % banners.length), 5000);
-    return () => clearInterval(t);
-  }, [banners]);
-
-  if (banners === null) return <div className="aspect-[3/1] animate-pulse rounded-3xl bg-slate-200 sm:aspect-[4/1]" />;
-  if (!banners.length) {
-    return (
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-700 via-brand-900 to-brand-500 px-6 py-10 text-white sm:px-10 sm:py-14">
-        <div className="absolute -right-10 -top-10 h-56 w-56 rounded-full bg-accent-500/40 blur-2xl" />
-        <div className="absolute -bottom-16 right-40 h-48 w-48 rounded-full bg-leaf-500/40 blur-2xl" />
-        <div className="relative max-w-xl">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-widest">Buy <span className="text-accent-400">•</span> Sell <span className="text-green-300">•</span> Connect</div>
-          <h1 className="text-3xl font-black leading-tight sm:text-5xl">Har Deal, Ek Nayi Shuruaat</h1>
-          <p className="mt-3 text-sm text-blue-50 sm:text-base">Buy & sell cars, mobiles, bikes, property, jobs and more right in your neighbourhood.</p>
-          <Link to="/post" className="btn-accent mt-6 px-6 py-3">Start selling free</Link>
-        </div>
-      </div>
-    );
-  }
-  const b = banners[i];
+function StaticHero() {
   return (
-    <div className="group relative overflow-hidden rounded-3xl shadow-lg shadow-brand-900/10">
-      <Link to={b.link || '/'}><img src={imgUrl(b.image)} onError={imgFallback} alt={b.title} className="aspect-[3/1] w-full object-cover sm:aspect-[4/1]" /></Link>
-      {banners.length > 1 && (
-        <>
-          <button onClick={() => setI((i - 1 + banners.length) % banners.length)} className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-white/90 p-2 opacity-0 shadow transition group-hover:opacity-100" aria-label="Previous"><ChevronLeft className="h-5 w-5" /></button>
-          <button onClick={() => setI((i + 1) % banners.length)} className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-white/90 p-2 opacity-0 shadow transition group-hover:opacity-100" aria-label="Next"><ChevronRight className="h-5 w-5" /></button>
-          <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5">
-            {banners.map((x, k) => <button key={x._id} onClick={() => setI(k)} aria-label={`Banner ${k + 1}`} className={`h-1.5 rounded-full transition-all ${k === i ? 'w-6 bg-white' : 'w-1.5 bg-white/60'}`} />)}
-          </div>
-        </>
-      )}
+    <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-700 via-brand-900 to-brand-500 px-6 py-10 text-white sm:px-10 sm:py-14">
+      <div className="absolute -right-10 -top-10 h-56 w-56 rounded-full bg-accent-500/40 blur-2xl" />
+      <div className="absolute -bottom-16 right-40 h-48 w-48 rounded-full bg-leaf-500/40 blur-2xl" />
+      <div className="relative max-w-xl reveal">
+        <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-widest">Buy <span className="text-accent-400">•</span> Sell <span className="text-green-300">•</span> Connect</div>
+        <h1 className="text-3xl font-black leading-tight sm:text-5xl">Har Deal, Ek Nayi Shuruaat</h1>
+        <p className="mt-3 text-sm text-blue-50 sm:text-base">Buy & sell cars, mobiles, bikes, property, jobs and more right in your neighbourhood.</p>
+        <Link to="/post" className="btn-accent mt-6 px-6 py-3">Start selling free</Link>
+      </div>
     </div>
   );
 }
@@ -99,7 +73,7 @@ export default function Home() {
 
   return (
     <div className="container-x py-6">
-      <Hero />
+      <BannerCarousel placement="home_hero" fallback={<StaticHero />} />
 
       <section className="mt-10">
         <div className="mb-4 flex items-end justify-between">
@@ -107,17 +81,23 @@ export default function Home() {
           <span className="text-sm text-slate-500">{categories.reduce((n, c) => n + (c.adCount || 0), 0).toLocaleString('en-IN')} live ads</span>
         </div>
         <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">
-          {categories.map((c) => (
-            <Link key={c._id} to={`/category/${c.slug}`} className={`card-hover group flex flex-col items-center gap-2 rounded-2xl bg-gradient-to-br p-4 text-center ${CATEGORY_TONES[c.icon] || 'from-slate-50 to-slate-100 text-slate-700'}`}>
-              <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/80 shadow-sm transition group-hover:scale-110"><CategoryIcon icon={c.icon} className="h-7 w-7" /></span>
-              <span className="text-xs font-bold leading-tight text-ink sm:text-sm">{c.name}</span>
-              <span className="text-[11px] font-medium text-slate-500">{c.adCount || 0} ads</span>
+          {categories.map((c, k) => (
+            <Link key={c._id} to={`/category/${c.slug}`} style={{ animationDelay: `${k * 40}ms` }} className="reveal card-hover group relative flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-2xl bg-slate-200 sm:aspect-square">
+              {c.image ? <img src={imgUrl(c.image)} onError={imgFallback} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-110" /> : <div className={`absolute inset-0 bg-gradient-to-br ${CATEGORY_TONES[c.icon] || 'from-slate-100 to-slate-200'}`} />}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+              <span className="absolute left-2.5 top-2.5 flex h-9 w-9 items-center justify-center rounded-xl bg-white/90 text-brand-900 shadow-sm transition group-hover:scale-110"><CategoryIcon icon={c.icon} className="h-5 w-5" /></span>
+              <div className="relative p-3 text-white">
+                <div className="text-sm font-extrabold leading-tight sm:text-base">{c.name}</div>
+                <div className="text-[11px] font-medium text-white/80">{c.adCount || 0} ads</div>
+              </div>
             </Link>
           ))}
         </div>
       </section>
 
       <Rail title="Featured listings" icon={Sparkles} ads={featured} more="/ads?featured=true" />
+
+      <BannerCarousel placement="home_middle" className="mt-10" aspect="aspect-[3/1] sm:aspect-[5/1]" />
 
       <section className="mt-10 grid gap-4 md:grid-cols-3">
         <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-ink via-brand-700 to-brand-900 p-6 text-white md:col-span-2">
@@ -160,6 +140,8 @@ export default function Home() {
           </div>
         )}
       </section>
+
+      <BannerCarousel placement="home_bottom" className="mt-12" aspect="aspect-[3/1] sm:aspect-[5/1]" />
 
       <section className="mt-12 overflow-hidden rounded-3xl bg-gradient-to-r from-leaf-600 to-leaf-500 p-6 text-white sm:p-10">
         <div className="flex flex-col items-center justify-between gap-6 md:flex-row">

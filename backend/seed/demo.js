@@ -185,16 +185,17 @@ async function run() {
     });
   }
 
-  // Homepage banners (replaces only banners created by this seed)
-  await Banner.deleteMany({ image: /\/uploads\/seed-banner-/ });
-  if (!(await Banner.exists({}))) {
-    const [b1, b2, b3] = ['banner1', 'banner2', 'banner3'].map((k) => copyImages(k)[0]);
-    await Banner.insertMany([
-      { title: 'Har Deal, Ek Nayi Shuruaat', image: b1, link: '/post', order: 1 },
-      { title: 'Cars', image: b2, link: '/category/cars', order: 2 },
-      { title: 'Mobiles', image: b3, link: '/category/mobiles', order: 3 },
-    ].filter((b) => b.image));
-  }
+  // Banners & sponsored slots (replaces only banners created by this seed)
+  await Banner.deleteMany({ image: /\/uploads\/seed-banner/ });
+  const img = (k) => copyImages(k)[0];
+  const banners = [
+    { title: '', image: img('banner1'), link: '/post', placement: 'home_hero', animation: 'slide', order: 1 },
+    { title: '', image: img('banner2'), link: '/category/cars', placement: 'home_hero', animation: 'kenburns', order: 2 },
+    { title: '', image: img('banner3'), link: '/category/mobiles', placement: 'home_hero', animation: 'fade', order: 3 },
+    { title: '', image: img('banner4'), link: '/packages', placement: 'home_middle', animation: 'zoom', order: 1 },
+    { title: '', image: img('banner5'), link: '/post', placement: 'listing_top', animation: 'fade', isSponsored: true, order: 1 },
+  ].filter((b) => b.image);
+  if (banners.length) await Banner.insertMany(banners);
 
   console.log(`Demo data ready: ${users.length} sellers, ${created.length} ads, chats, orders, banners.`);
   console.log(`Demo login: ${SELLERS[0].email} / Demo@123  (other sellers use the same password)`);
