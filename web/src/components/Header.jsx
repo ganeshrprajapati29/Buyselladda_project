@@ -42,7 +42,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-white">
       <FestivalStrip />
-      <div className="container-x flex flex-wrap items-center gap-x-2 gap-y-3 py-3 sm:gap-x-3 md:flex-nowrap">
+      <div className="container-x relative z-30 flex flex-wrap items-center gap-x-2 gap-y-3 py-3 sm:gap-x-3 md:flex-nowrap">
         <Link to="/" className="shrink-0" aria-label="BuySellAdda home"><span className="hidden sm:block"><Logo icon="h-12" /></span><span className="sm:hidden"><Logo icon="h-9" /></span></Link>
 
         <LocationBox className="hidden w-64 shrink-0 lg:block" />
@@ -50,7 +50,7 @@ export default function Header() {
         <SearchBox className="order-last w-full basis-full md:order-none md:basis-0 md:flex-1" />
 
         <div className="ml-auto flex items-center gap-0.5 sm:gap-1 md:ml-0">
-          <button onClick={() => setLocOpen(true)} className="flex max-w-[7.5rem] items-center gap-1 rounded-full p-1.5 text-sm font-medium hover:bg-slate-100 sm:max-w-[10rem] sm:p-2 lg:hidden" aria-label="Location"><MapPin className="h-5 w-5 shrink-0 text-brand-500" /><span className="truncate">{location?.city || 'India'}</span></button>
+          <button onClick={() => setLocOpen(true)} className="flex max-w-[7.5rem] items-center gap-1 rounded-full p-1.5 text-sm font-medium hover:bg-slate-100 sm:max-w-[10rem] sm:p-2 lg:hidden" aria-label="Location"><MapPin className="h-5 w-5 shrink-0 text-brand-500" /><span className={`truncate ${user ? 'hidden min-[440px]:inline' : ''}`}>{location?.city || 'India'}</span></button>
           {user ? (
             <>
               <NavLink to="/chat" className="relative rounded-full p-1.5 hover:bg-slate-100 sm:p-2" aria-label="Chats"><MessageCircle className="h-6 w-6" />{badge(unreadChats)}</NavLink>
@@ -61,7 +61,7 @@ export default function Header() {
                   <ChevronDown className={`hidden h-4 w-4 transition sm:block ${menu ? 'rotate-180' : ''}`} />
                 </button>
                 {menu && (
-                  <div className="fade-up absolute right-0 mt-2 w-72 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl" onClick={() => setMenu(false)}>
+                  <div className="fade-up absolute right-0 z-[60] mt-2 w-72 max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl" onClick={() => setMenu(false)}>
                     <div className="flex items-center gap-3 bg-gradient-to-br from-brand-50 to-white p-4">
                       <Avatar user={user} size="h-12 w-12" />
                       <div className="min-w-0">
