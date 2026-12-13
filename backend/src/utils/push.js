@@ -9,12 +9,12 @@ async function getMessaging(settings) {
   const json = s.firebase?.serviceAccount;
   if (!json) return null;
   const key = crypto.createHash('sha1').update(json).digest('hex');
+  const { initializeApp, cert, deleteApp } = require('firebase-admin/app');
   if (cached.key !== key) {
-    const admin = require('firebase-admin');
-    if (cached.app) await cached.app.delete().catch(() => {});
-    cached = { key, app: admin.initializeApp({ credential: admin.credential.cert(JSON.parse(json)) }, `bsa-${key.slice(0, 8)}-${Date.now()}`) };
+    if (cached.app) await deleteApp(cached.app).catch(() => {});
+    cached = { key, app: initializeApp({ credential: cert(JSON.parse(json)) }, `bsa-${key.slice(0, 8)}-${Date.now()}`) };
   }
-  return require('firebase-admin').messaging(cached.app);
+  return require('firebase-admin/messaging').getMessaging(cached.app);
 }
 
 // Verifies the service account by fetching an OAuth token from Google
@@ -23,8 +23,8 @@ async function checkFirebase(settings) {
   if (!json) return { status: 'not_configured', message: 'Upload the service account JSON' };
   try {
     const sa = JSON.parse(json);
-    const admin = require('firebase-admin');
-    await admin.credential.cert(sa).getAccessToken();
+    const { cert } = require('firebase-admin/app');
+    await cert(sa).getAccessToken();
     return { status: 'connected', message: `Connected to project ${sa.project_id}` };
   } catch (e) {
     return { status: 'error', message: e.message.slice(0, 200) };

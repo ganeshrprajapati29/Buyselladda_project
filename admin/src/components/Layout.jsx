@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
-  Activity, Bell, ChevronsLeft, ChevronsRight, CreditCard, ExternalLink, FileText, Flag, FolderTree, HelpCircle, Image, LayoutDashboard,
+  Activity, Bell, Palette, Plug, MessageSquare, Mail, Map as MapIcon, ChevronsLeft, ChevronsRight, CreditCard, ExternalLink, FileText, Flag, FolderTree, HelpCircle, Image, LayoutDashboard,
   LifeBuoy, LogOut, MapPin, Menu, Package, Settings, ShieldCheck, ShoppingBag, Star, UserCheck, Users, X, Clock, AlertTriangle, Building2, Ban, Wallet,
 } from 'lucide-react';
 import api from '../api';
@@ -30,8 +30,15 @@ const NAV = [
   ['Engagement', [
     ['/reports', Flag, 'Reports', 'reports', 'openReports'],
     ['/tickets', LifeBuoy, 'Support tickets', 'tickets', 'openTickets'],
-    ['/notifications', Bell, 'Notifications', 'notifications'],
-    ['/banners', Image, 'Banners', 'banners'],
+    ['/notifications', Bell, 'Notifications & email', 'notifications'],
+    ['/banners', Image, 'Banners & ads', 'banners'],
+    ['/appearance', Palette, 'Logo, splash & festival', 'banners'],
+  ]],
+  ['Integrations', [
+    ['/integrations?tab=sms', MessageSquare, 'OTP / SMS', 'settings'],
+    ['/integrations?tab=firebase', Plug, 'Push (Firebase)', 'settings'],
+    ['/integrations?tab=maps', MapIcon, 'Google Maps', 'settings'],
+    ['/integrations?tab=email', Mail, 'Email accounts', 'settings'],
   ]],
   ['Content', [
     ['/pages', FileText, 'CMS pages', 'pages'],

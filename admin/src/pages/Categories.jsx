@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ChevronDown, ChevronRight, Pencil, Plus, Trash2 } from 'lucide-react';
 import toast from 'react-hot-toast';
-import api from '../api';
+import api, { imgUrl, upload } from '../api';
 import { Loader, Modal, PageHead } from '../components/ui';
 
 const ICONS = ['car', 'home', 'smartphone', 'briefcase', 'bike', 'tv', 'truck', 'sofa', 'shirt', 'book', 'dog', 'wrench'];
@@ -65,6 +65,7 @@ export default function Categories() {
   const row = (c, child) => (
     <div key={c._id} className={`flex items-center gap-3 px-4 py-3 ${child ? 'pl-12 bg-slate-50/60' : ''}`}>
       {!child && <button onClick={() => setOpen({ ...open, [c._id]: !open[c._id] })} className="text-slate-400">{open[c._id] ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}</button>}
+      {!child && (c.image ? <img src={imgUrl(c.image)} alt="" className="h-9 w-12 rounded-md object-cover" /> : <div className="h-9 w-12 rounded-md bg-slate-100" />)}
       <div className="flex-1">
         <span className={child ? 'text-sm' : 'font-semibold'}>{c.name}</span>
         <span className="ml-2 text-xs text-slate-400">/{c.slug}</span>
@@ -108,6 +109,11 @@ export default function Categories() {
                 <div><label className="label">Icon</label><select value={edit.icon} onChange={(e) => setEdit({ ...edit, icon: e.target.value })} className="input"><option value="">default</option>{ICONS.map((i) => <option key={i}>{i}</option>)}</select></div>
               )}
               <div><label className="label">Order</label><input type="number" value={edit.order} onChange={(e) => setEdit({ ...edit, order: e.target.value })} className="input" /></div>
+              {!edit.parent && <div className="sm:col-span-2"><label className="label">Category photo (shown on website & app)</label>
+                <div className="flex items-center gap-3">{edit.image && <img src={imgUrl(edit.image)} alt="" className="h-16 w-24 rounded-lg object-cover" />}
+                  <label className="btn-light cursor-pointer">Upload photo<input type="file" accept="image/*" hidden onChange={async (e) => { const f = e.target.files?.[0]; if (!f) return; try { setEdit({ ...edit, image: await upload(f) }); } catch (err) { toast.error(err.message); } }} /></label>
+                  {edit.image && <button type="button" onClick={() => setEdit({ ...edit, image: '' })} className="text-sm text-red-600">Remove</button>}
+                </div></div>}
               {!edit.parent && <div><label className="label">Free ads / 30 days (empty = global)</label><input type="number" min={0} value={edit.freeAdLimit ?? ''} onChange={(e) => setEdit({ ...edit, freeAdLimit: e.target.value })} className="input" /></div>}
               <label className="flex items-center gap-2 self-end pb-2 text-sm"><input type="checkbox" checked={edit.isActive} onChange={(e) => setEdit({ ...edit, isActive: e.target.checked })} />Visible on website</label>
             </div>

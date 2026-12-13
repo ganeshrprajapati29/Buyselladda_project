@@ -17,6 +17,8 @@ const Admins = lazy(() => import('./pages/Admins'));
 const Logs = lazy(() => import('./pages/Logs'));
 const Notifications = lazy(() => import('./pages/Notifications'));
 const Crud = lazy(() => import('./pages/Crud'));
+const Integrations = lazy(() => import('./pages/Integrations'));
+const Appearance = lazy(() => import('./pages/Appearance'));
 
 export default function App() {
   const [me, setMe] = useState(null);
@@ -62,6 +64,8 @@ export default function App() {
           <Route path="faqs" element={guard('faqs', <Crud kind="faqs" />)} />
           <Route path="admins" element={guard('admins', <Admins me={me.user} />)} />
           <Route path="logs" element={guard('logs', <Logs />)} />
+          <Route path="integrations" element={guard('settings', <Integrations />)} />
+          <Route path="appearance" element={guard('banners', <Appearance />)} />
           <Route path="settings" element={p.includes('settings') || p.includes('payments') ? <Settings perms={p} /> : guard('settings', null)} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />

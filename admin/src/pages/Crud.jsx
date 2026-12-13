@@ -26,10 +26,18 @@ const CONFIG = {
     columns: [['City', (l) => <span className="font-semibold">{l.city}</span>], ['State', (l) => l.state], ['Ads', (l) => l.adCount || 0], ['Popular', (l) => (l.isPopular ? <Badge s="featured">Popular</Badge> : '-')], ['Status', (l) => (l.isActive ? <Badge s="active">Active</Badge> : <Badge s="inactive">Hidden</Badge>)]],
   },
   banners: {
-    title: 'Homepage banners', subtitle: 'Recommended size 1600 × 400 px. Shown on website and app home.',
-    blank: { title: '', image: '', link: '', order: 0, isActive: true },
-    fields: [['image', 'Image', 'image', { required: true }], ['title', 'Title', 'text'], ['link', 'Link (e.g. /category/cars)', 'text'], ['order', 'Order', 'number'], ['isActive', 'Active', 'bool']],
-    columns: [['Banner', (b) => <img src={imgUrl(b.image)} alt="" className="h-14 w-56 rounded-lg object-cover" />], ['Title', (b) => b.title || '-'], ['Link', (b) => b.link || '-'], ['Order', (b) => b.order], ['Status', (b) => (b.isActive ? <Badge s="active">Active</Badge> : <Badge s="inactive">Hidden</Badge>)]],
+    title: 'Banners & ads', subtitle: 'Animated, clickable banners and sponsored ads for website and app. Each placement becomes a carousel.', search: true,
+    blank: { title: '', subtitle: '', buttonText: '', image: '', mobileImage: '', link: '', placement: 'home_hero', platform: 'both', animation: 'slide', isSponsored: false, startAt: '', endAt: '', order: 0, isActive: true },
+    fields: [
+      ['image', 'Banner image (wide, 1600 × 400)', 'image', { required: true }], ['mobileImage', 'Phone / app image (optional, 1200 × 600)', 'image'],
+      ['placement', 'Where to show', 'select', { options: [['home_hero', 'Home – top carousel'], ['home_middle', 'Home – middle'], ['home_bottom', 'Home – bottom'], ['listing_top', 'Search results – top'], ['ad_detail', 'Ad page'], ['popup', 'Popup when site/app opens']] }],
+      ['platform', 'Show on', 'select', { options: [['both', 'Website + App'], ['web', 'Website only'], ['app', 'App only']] }],
+      ['animation', 'Animation', 'select', { options: [['slide', 'Slide'], ['fade', 'Fade'], ['zoom', 'Zoom in'], ['kenburns', 'Ken Burns (slow pan)']] }],
+      ['link', 'Click link (/category/cars, /item/…, https://…)', 'text'], ['title', 'Title (optional overlay text)', 'text'], ['subtitle', 'Subtitle', 'text'], ['buttonText', 'Button text', 'text'],
+      ['startAt', 'Start (optional)', 'datetime'], ['endAt', 'End (optional)', 'datetime'], ['order', 'Order', 'number'],
+      ['isSponsored', 'Mark as "Sponsored" ad', 'bool'], ['isActive', 'Active', 'bool'],
+    ],
+    columns: [['Banner', (b) => <img src={imgUrl(b.image)} alt="" className="h-14 w-48 rounded-lg object-cover" />], ['Placement', (b) => <div><div className="font-semibold">{b.placement.replace('_', ' ')}</div><div className="text-xs text-slate-500">{b.platform === 'both' ? 'Web + App' : b.platform} · {b.animation}</div></div>], ['Title', (b) => <div>{b.title || '-'}{b.isSponsored && <span className="ml-1 rounded bg-amber-100 px-1.5 text-[10px] font-bold text-amber-700">SPONSORED</span>}</div>], ['Stats', (b) => <span className="text-xs">{b.impressions || 0} views · {b.clicks || 0} clicks{b.impressions ? ` · ${(((b.clicks || 0) / b.impressions) * 100).toFixed(1)}% CTR` : ''}</span>], ['Schedule', (b) => <span className="text-xs">{b.startAt ? new Date(b.startAt).toLocaleDateString('en-IN') : 'Now'} → {b.endAt ? new Date(b.endAt).toLocaleDateString('en-IN') : 'Always'}</span>], ['Status', (b) => (b.isActive ? <Badge s="active">Active</Badge> : <Badge s="inactive">Hidden</Badge>)]],
   },
   pages: {
     title: 'CMS pages', subtitle: 'About, Terms, Privacy and other pages. Leave a blank line between paragraphs.',
@@ -92,6 +100,7 @@ export default function Crud({ kind }) {
         <label className="label">{label}{opt.required && ' *'}</label>
         {t === 'textarea' ? <textarea required={opt.required} rows={opt.rows || 4} value={v || ''} onChange={(e) => set(k, e.target.value)} className="input font-[inherit]" />
           : t === 'select' ? <select value={v} onChange={(e) => set(k, e.target.value)} className="input">{opt.options.map(([a, b]) => <option key={a} value={a}>{b}</option>)}</select>
+          : t === 'datetime' ? <input type="datetime-local" value={v ? String(v).slice(0, 16) : ''} onChange={(e) => set(k, e.target.value || null)} className="input" />
           : t === 'list' ? <input value={(v || []).join(', ')} onChange={(e) => set(k, e.target.value.split(',').map((s) => s.trim()).filter(Boolean))} className="input" />
           : t === 'categories' ? (
             <div className="flex flex-wrap gap-1.5">

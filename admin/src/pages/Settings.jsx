@@ -9,7 +9,7 @@ function Field({ label, children, hint }) {
   return <div><label className="label">{label}</label>{children}{hint && <p className="mt-1 text-xs text-slate-500">{hint}</p>}</div>;
 }
 
-const TABS = [['general', 'General'], ['ads', 'Ad rules'], ['payments', 'Payment gateway'], ['sms', 'OTP / SMS'], ['seo', 'SEO & social'], ['keywords', 'Spam keywords'], ['maintenance', 'Maintenance']];
+const TABS = [['general', 'General'], ['ads', 'Ad rules'], ['payments', 'Payment gateway'], ['seo', 'SEO & social'], ['keywords', 'Spam keywords'], ['maintenance', 'Maintenance']];
 
 export default function Settings({ perms }) {
   const [params, setParams] = useSearchParams();
@@ -82,17 +82,6 @@ export default function Settings({ perms }) {
             {saveBtn({ payment: s.payment })}
             <button disabled={testing} onClick={async () => { setTesting(true); try { const { data } = await api.post('/admin/settings/test-razorpay'); toast.success(data.message); } catch (e) { toast.error(e.message); } finally { setTesting(false); } }} className="btn-light"><PlugZap className="h-4 w-4" />{testing ? 'Testing…' : 'Test connection'}</button>
           </div>
-        </>}
-
-        {tab === 'sms' && <>
-          <p className="text-sm text-slate-600">Login OTPs are sent by SMS. Without a provider the OTP is shown in the app (testing only, controlled by OTP_DEV_MODE on the server).</p>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Provider"><select value={s.sms.provider} onChange={(e) => setIn('sms', 'provider', e.target.value)} className="input"><option value="none">None (test mode)</option><option value="msg91">MSG91</option></select></Field>
-            <div />
-            <Field label="MSG91 Auth key"><input type="password" value={s.sms.msg91AuthKey} onFocus={(e) => e.target.value === '••••••••' && setIn('sms', 'msg91AuthKey', '')} onChange={(e) => setIn('sms', 'msg91AuthKey', e.target.value.trim())} className="input font-mono" /></Field>
-            <Field label="MSG91 OTP template ID" hint="DLT approved template with ##OTP## variable"><input value={s.sms.msg91TemplateId} onChange={(e) => setIn('sms', 'msg91TemplateId', e.target.value.trim())} className="input font-mono" /></Field>
-          </div>
-          {saveBtn({ sms: s.sms })}
         </>}
 
         {tab === 'seo' && <>
