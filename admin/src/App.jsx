@@ -1,32 +1,33 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Navigate, Route, Routes, useNavigate } from 'react-router-dom';
 import api, { getToken, setToken } from './api';
 import Layout from './components/Layout';
 import { Loader } from './components/ui';
 import Login from './pages/Login';
-import Dashboard from './pages/Dashboard';
-import Ads from './pages/Ads';
-import Users from './pages/Users';
-import Categories from './pages/Categories';
-import Reports from './pages/Reports';
-import { Packages, Banners } from './pages/Simple';
-import Transactions from './pages/Transactions';
-import Settings from './pages/Settings';
+
+const Dashboard = lazy(() => import('./pages/Dashboard'));
+const Ads = lazy(() => import('./pages/Ads'));
+const Users = lazy(() => import('./pages/Users'));
+const Categories = lazy(() => import('./pages/Categories'));
+const Reports = lazy(() => import('./pages/Reports'));
+const Orders = lazy(() => import('./pages/Orders'));
+const Tickets = lazy(() => import('./pages/Tickets'));
+const Settings = lazy(() => import('./pages/Settings'));
+const Admins = lazy(() => import('./pages/Admins'));
+const Logs = lazy(() => import('./pages/Logs'));
+const Notifications = lazy(() => import('./pages/Notifications'));
+const Crud = lazy(() => import('./pages/Crud'));
 
 export default function App() {
   const [me, setMe] = useState(null);
   const [loading, setLoading] = useState(!!getToken());
   const navigate = useNavigate();
 
+  const loadMe = () => api.get('/admin/me').then(({ data }) => setMe(data)).catch(() => { setToken(null); setMe(null); });
+
   useEffect(() => {
     if (!getToken()) return;
-    api.get('/auth/me')
-      .then(({ data }) => {
-        if (data.user.role !== 'admin') throw new Error();
-        setMe(data.user);
-      })
-      .catch(() => setToken(null))
-      .finally(() => setLoading(false));
+    loadMe().finally(() => setLoading(false));
   }, []);
 
   const logout = () => { setToken(null); setMe(null); navigate('/login'); };
@@ -35,25 +36,36 @@ export default function App() {
   if (!me) {
     return (
       <Routes>
-        <Route path="/login" element={<Login onLogin={setMe} />} />
+        <Route path="/login" element={<Login onLogin={() => loadMe().then(() => navigate('/'))} />} />
         <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
     );
   }
+  const p = me.permissions;
+  const guard = (perm, el) => (p.includes(perm) ? el : <div className="card p-10 text-center text-slate-500">You do not have access to this section.</div>);
   return (
-    <Routes>
-      <Route element={<Layout me={me} onLogout={logout} />}>
-        <Route index element={<Dashboard />} />
-        <Route path="ads" element={<Ads />} />
-        <Route path="users" element={<Users me={me} />} />
-        <Route path="categories" element={<Categories />} />
-        <Route path="reports" element={<Reports />} />
-        <Route path="packages" element={<Packages />} />
-        <Route path="banners" element={<Banners />} />
-        <Route path="transactions" element={<Transactions />} />
-        <Route path="settings" element={<Settings />} />
-      </Route>
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+    <Suspense fallback={<Loader />}>
+      <Routes>
+        <Route element={<Layout me={me.user} perms={p} roleName={me.roleName} onLogout={logout} />}>
+          <Route index element={p.includes('dashboard') ? <Dashboard /> : <div className="card p-10 text-center">Welcome, {me.user.name}</div>} />
+          <Route path="ads" element={guard('ads', <Ads />)} />
+          <Route path="users" element={guard('users', <Users />)} />
+          <Route path="categories" element={guard('categories', <Categories />)} />
+          <Route path="locations" element={guard('locations', <Crud kind="locations" />)} />
+          <Route path="packages" element={guard('packages', <Crud kind="packages" />)} />
+          <Route path="orders" element={guard('orders', <Orders />)} />
+          <Route path="reports" element={guard('reports', <Reports />)} />
+          <Route path="tickets" element={guard('tickets', <Tickets />)} />
+          <Route path="notifications" element={guard('notifications', <Notifications />)} />
+          <Route path="banners" element={guard('banners', <Crud kind="banners" />)} />
+          <Route path="pages" element={guard('pages', <Crud kind="pages" />)} />
+          <Route path="faqs" element={guard('faqs', <Crud kind="faqs" />)} />
+          <Route path="admins" element={guard('admins', <Admins me={me.user} />)} />
+          <Route path="logs" element={guard('logs', <Logs />)} />
+          <Route path="settings" element={p.includes('settings') || p.includes('payments') ? <Settings perms={p} /> : guard('settings', null)} />
+        </Route>
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </Suspense>
   );
 }

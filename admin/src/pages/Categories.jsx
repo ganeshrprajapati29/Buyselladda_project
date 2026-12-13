@@ -5,7 +5,7 @@ import api from '../api';
 import { Loader, Modal, PageHead } from '../components/ui';
 
 const ICONS = ['car', 'home', 'smartphone', 'briefcase', 'bike', 'tv', 'truck', 'sofa', 'shirt', 'book', 'dog', 'wrench'];
-const blank = { name: '', slug: '', icon: '', parent: '', order: 0, isActive: true, fields: [] };
+const blank = { name: '', slug: '', icon: '', parent: '', order: 0, isActive: true, fields: [], freeAdLimit: '' };
 
 function FieldsEditor({ fields, onChange }) {
   const set = (i, k, v) => onChange(fields.map((f, j) => (j === i ? { ...f, [k]: v } : f)));
@@ -45,7 +45,7 @@ export default function Categories() {
     const bad = edit.fields.find((f) => !f.key || !f.label);
     if (bad) return toast.error('Every field needs a label and key');
     setBusy(true);
-    const body = { ...edit, parent: edit.parent || null, order: Number(edit.order) || 0 };
+    const body = { ...edit, parent: edit.parent || null, order: Number(edit.order) || 0, freeAdLimit: edit.freeAdLimit === '' || edit.freeAdLimit == null ? null : Number(edit.freeAdLimit) };
     try {
       if (edit._id) await api.put(`/admin/categories/${edit._id}`, body);
       else await api.post('/admin/categories', body);
@@ -70,6 +70,8 @@ export default function Categories() {
         <span className="ml-2 text-xs text-slate-400">/{c.slug}</span>
         {!c.isActive && <span className="ml-2 rounded bg-slate-200 px-1.5 text-[10px] font-bold">HIDDEN</span>}
         {c.fields?.length > 0 && <span className="ml-2 text-xs text-brand-500">{c.fields.length} fields</span>}
+        <span className="ml-2 text-xs text-slate-400">{c.adCount || 0} ads</span>
+        {c.freeAdLimit != null && <span className="ml-2 rounded bg-amber-50 px-1.5 text-[10px] font-bold text-amber-700">{c.freeAdLimit} free/mo</span>}
       </div>
       {!child && <button onClick={() => setEdit({ ...blank, parent: c._id })} className="btn-light px-2 py-1 text-xs"><Plus className="h-3.5 w-3.5" />Sub</button>}
       <button onClick={() => setEdit({ ...blank, ...c, parent: c.parent || '' })} className="rounded-lg p-2 text-slate-500 hover:bg-slate-100" aria-label="Edit"><Pencil className="h-4 w-4" /></button>
@@ -79,7 +81,7 @@ export default function Categories() {
 
   return (
     <>
-      <PageHead title="Categories"><button onClick={() => setEdit({ ...blank })} className="btn-primary"><Plus className="h-4 w-4" />New category</button></PageHead>
+      <PageHead title="Categories & fields" subtitle="Categories, sub categories, custom form fields and free ad limits"><button onClick={() => setEdit({ ...blank })} className="btn-primary"><Plus className="h-4 w-4" />New category</button></PageHead>
       <div className="card divide-y">
         {roots.map((r) => (
           <div key={r._id}>
@@ -106,6 +108,7 @@ export default function Categories() {
                 <div><label className="label">Icon</label><select value={edit.icon} onChange={(e) => setEdit({ ...edit, icon: e.target.value })} className="input"><option value="">default</option>{ICONS.map((i) => <option key={i}>{i}</option>)}</select></div>
               )}
               <div><label className="label">Order</label><input type="number" value={edit.order} onChange={(e) => setEdit({ ...edit, order: e.target.value })} className="input" /></div>
+              {!edit.parent && <div><label className="label">Free ads / 30 days (empty = global)</label><input type="number" min={0} value={edit.freeAdLimit ?? ''} onChange={(e) => setEdit({ ...edit, freeAdLimit: e.target.value })} className="input" /></div>}
               <label className="flex items-center gap-2 self-end pb-2 text-sm"><input type="checkbox" checked={edit.isActive} onChange={(e) => setEdit({ ...edit, isActive: e.target.checked })} />Visible on website</label>
             </div>
             <div>

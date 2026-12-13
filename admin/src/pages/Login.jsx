@@ -1,12 +1,10 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import api, { setToken } from '../api';
 
 export default function Login({ onLogin }) {
   const [form, setForm] = useState({ identifier: '', password: '' });
   const [busy, setBusy] = useState(false);
-  const navigate = useNavigate();
 
   const submit = async (e) => {
     e.preventDefault();
@@ -15,8 +13,7 @@ export default function Login({ onLogin }) {
       const { data } = await api.post('/auth/login', form);
       if (data.user.role !== 'admin') throw new Error('This account is not an admin');
       setToken(data.token);
-      onLogin(data.user);
-      navigate('/');
+      await onLogin(data.user);
     } catch (err) {
       toast.error(err.message);
     } finally {
