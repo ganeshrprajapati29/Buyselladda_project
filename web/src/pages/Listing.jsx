@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { ChevronRight, LayoutGrid, List, SearchX, SlidersHorizontal, X } from 'lucide-react';
+import { BookmarkPlus, ChevronRight, LayoutGrid, List, SearchX, SlidersHorizontal, X } from 'lucide-react';
+import toast from 'react-hot-toast';
+import { useAuth } from '../context/AuthContext';
 import api from '../lib/api';
 import { useApp } from '../context/AppContext';
 import AdCard, { AdCardSkeleton } from '../components/AdCard';
@@ -11,12 +13,14 @@ const SORTS = [
   ['price_asc', 'Price: Low to High'],
   ['price_desc', 'Price: High to Low'],
   ['popular', 'Most viewed'],
+  ['latest', 'Recently boosted'],
 ];
 
 export default function Listing() {
   const { slug } = useParams();
   const [params, setParams] = useSearchParams();
   const { categories, findCategory, location } = useApp();
+  const { requireAuth } = useAuth();
   const [data, setData] = useState({ ads: [], total: 0, pages: 0 });
   const [loading, setLoading] = useState(true);
   const [view, setView] = useState('grid');
@@ -98,6 +102,15 @@ export default function Listing() {
         </div>
         <button className="btn-primary mt-2 w-full py-2">Apply</button>
       </form>
+      <div>
+        <h4 className="mb-2 text-sm font-bold uppercase text-slate-900">Posted</h4>
+        <div className="flex flex-wrap gap-2">
+          {[['', 'Any time'], ['1', '24 hours'], ['7', '7 days'], ['30', '30 days']].map(([v, l]) => (
+            <button key={v} onClick={() => update('postedWithin', v)} className={`chip ${(params.get('postedWithin') || '') === v ? 'border-brand-900 bg-brand-900 text-white' : ''}`}>{l}</button>
+          ))}
+        </div>
+        <label className="mt-3 flex items-center gap-2 text-sm"><input type="checkbox" checked={params.get('featured') === 'true'} onChange={(e) => update('featured', e.target.checked ? 'true' : '')} className="h-4 w-4 accent-brand-900" />Featured ads only</label>
+      </div>
       {(!root || root.slug !== 'jobs') && (
         <div>
           <h4 className="mb-2 text-sm font-bold uppercase text-slate-900">Condition</h4>
@@ -121,6 +134,16 @@ export default function Listing() {
       ))}
     </div>
   );
+
+  const saveSearch = () => requireAuth(async () => {
+    const p = Object.fromEntries(params.entries());
+    if (slug) p.category = slug;
+    if (city) p.city = city;
+    try {
+      await api.post('/saved-searches', { label: `${q || cat?.name || 'All ads'}${city ? ` in ${city}` : ''}`, params: p });
+      toast.success('Search saved. Find it under Saved searches.');
+    } catch (e) { toast.error(e.message); }
+  });
 
   const activeChips = [...params.entries()].filter(([k]) => !['page', 'sort', 'q'].includes(k));
 
@@ -149,6 +172,7 @@ export default function Listing() {
               </button>
             ))}
             <div className="ml-auto flex items-center gap-2">
+              <button onClick={saveSearch} className="chip font-semibold text-brand-900"><BookmarkPlus className="h-4 w-4" /><span className="hidden sm:inline">Save search</span></button>
               <select value={params.get('sort') || 'newest'} onChange={(e) => update('sort', e.target.value)} className="input w-auto py-2">
                 {SORTS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
               </select>

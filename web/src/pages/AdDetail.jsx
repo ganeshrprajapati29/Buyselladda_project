@@ -1,23 +1,42 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { BadgeCheck, ChevronLeft, ChevronRight, Eye, Flag, Heart, MapPin, MessageCircle, Phone, Share2, ShieldCheck, Zap } from 'lucide-react';
+import { Ban, BadgeCheck, ChevronLeft, ChevronRight, Eye, Flag, Heart, MapPin, Maximize2, MessageCircle, Phone, Share2, ShieldCheck, X, Zap } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../lib/api';
 import { formatDate, formatPrice, imgFallback, imgUrl, locationText, timeAgo } from '../lib/format';
 import { useAuth } from '../context/AuthContext';
+import { useApp } from '../context/AppContext';
 import AdCard from '../components/AdCard';
 import ReportModal from '../components/ReportModal';
-import BoostModal from '../components/BoostModal';
 import { Avatar, Empty, PageLoader, Spinner } from '../components/ui';
 
 function Gallery({ images, title }) {
   const [i, setI] = useState(0);
+  const [full, setFull] = useState(false);
   const imgs = images?.length ? images : [null];
   const go = (d) => setI((x) => (x + d + imgs.length) % imgs.length);
+  useEffect(() => {
+    if (!full) return;
+    const k = (e) => { if (e.key === 'Escape') setFull(false); if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); };
+    document.addEventListener('keydown', k);
+    return () => document.removeEventListener('keydown', k);
+  });
   return (
     <div className="card overflow-hidden">
+      {full && (
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/95" onClick={() => setFull(false)}>
+          <img src={imgUrl(imgs[i])} onError={imgFallback} alt={title} className="max-h-[90vh] max-w-[95vw] object-contain" onClick={(e) => e.stopPropagation()} />
+          <button onClick={() => setFull(false)} className="absolute right-4 top-4 rounded-full bg-white/10 p-2 text-white hover:bg-white/20" aria-label="Close"><X className="h-6 w-6" /></button>
+          {imgs.length > 1 && <>
+            <button onClick={(e) => { e.stopPropagation(); go(-1); }} className="absolute left-4 rounded-full bg-white/10 p-3 text-white hover:bg-white/20" aria-label="Previous"><ChevronLeft className="h-7 w-7" /></button>
+            <button onClick={(e) => { e.stopPropagation(); go(1); }} className="absolute right-4 rounded-full bg-white/10 p-3 text-white hover:bg-white/20" aria-label="Next"><ChevronRight className="h-7 w-7" /></button>
+            <span className="absolute bottom-5 text-sm text-white/80">{i + 1} / {imgs.length}</span>
+          </>}
+        </div>
+      )}
       <div className="relative flex aspect-[4/3] items-center justify-center bg-slate-900 sm:aspect-[16/10]">
-        <img onError={imgFallback} src={imgUrl(imgs[i])} alt={title} className="max-h-full max-w-full object-contain" />
+        <img onError={imgFallback} src={imgUrl(imgs[i])} alt={title} onClick={() => images?.length && setFull(true)} className="max-h-full max-w-full cursor-zoom-in object-contain" />
+        {images?.length > 0 && <button onClick={() => setFull(true)} className="absolute right-3 top-3 rounded-full bg-black/50 p-2 text-white hover:bg-black/70" aria-label="Full screen"><Maximize2 className="h-4 w-4" /></button>}
         {imgs.length > 1 && (
           <>
             <button onClick={() => go(-1)} className="absolute left-2 rounded-full bg-white/90 p-2 shadow hover:bg-white" aria-label="Previous photo"><ChevronLeft className="h-6 w-6" /></button>
@@ -43,19 +62,23 @@ export default function AdDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { user, setUser, requireAuth } = useAuth();
+  const { addRecent } = useApp();
   const [ad, setAd] = useState(null);
   const [related, setRelated] = useState([]);
   const [error, setError] = useState('');
   const [showPhone, setShowPhone] = useState(false);
   const [report, setReport] = useState(false);
-  const [boost, setBoost] = useState(false);
   const [chatBusy, setChatBusy] = useState(false);
 
   useEffect(() => {
     setAd(null);
     setError('');
-    api.get(`/ads/${id}`).then(({ data }) => { setAd(data.ad); setRelated(data.related); }).catch((e) => setError(e.message));
-  }, [id, user?._id]);
+    api.get(`/ads/${id}`).then(({ data }) => {
+      setAd(data.ad);
+      setRelated(data.related);
+      if (data.ad.status === 'active' && !data.ad.isOwner) addRecent(data.ad);
+    }).catch((e) => setError(e.message));
+  }, [id, user?._id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (error) return <Empty icon={Flag} title="Ad not available" text={error} action={<Link to="/" className="btn-primary">Go home</Link>} />;
   if (!ad) return <PageLoader />;
@@ -70,6 +93,17 @@ export default function AdDetail() {
       const { data } = await api.post(`/users/me/favorites/${ad._id}`);
       setAd({ ...ad, isFavorite: data.isFavorite });
       setUser((u) => ({ ...u, favorites: data.isFavorite ? [...(u.favorites || []), ad._id] : (u.favorites || []).filter((f) => String(f) !== String(ad._id)) }));
+    } catch (e) { toast.error(e.message); }
+  });
+
+  const whatsapp = () => window.open(`https://wa.me/?text=${encodeURIComponent(`${ad.title} - ${formatPrice(ad.price)}\n${window.location.href}`)}`, '_blank');
+
+  const block = () => requireAuth(async () => {
+    if (!window.confirm(`Block ${ad.seller?.name}? They won't be able to chat with you.`)) return;
+    try {
+      const { data } = await api.post(`/users/${ad.seller._id}/block`);
+      setUser((u) => ({ ...u, blockedUsers: data.blocked ? [...(u.blockedUsers || []), ad.seller._id] : (u.blockedUsers || []).filter((b) => b !== ad.seller._id) }));
+      toast.success(data.blocked ? 'Seller blocked' : 'Seller unblocked');
     } catch (e) { toast.error(e.message); }
   });
 
@@ -138,6 +172,7 @@ export default function AdDetail() {
             <div className="flex items-start justify-between gap-3">
               <div className="text-3xl font-black text-slate-900">{formatPrice(ad.price)}</div>
               <div className="flex gap-1">
+                <button onClick={whatsapp} className="rounded-full p-2 text-green-600 hover:bg-green-50" aria-label="Share on WhatsApp"><svg viewBox="0 0 24 24" className="h-5 w-5 fill-current"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" /></svg></button>
                 <button onClick={share} className="rounded-full p-2 hover:bg-slate-100" aria-label="Share"><Share2 className="h-5 w-5" /></button>
                 <button onClick={toggleFav} className="rounded-full p-2 hover:bg-slate-100" aria-label="Favourite"><Heart className={`h-5 w-5 ${ad.isFavorite ? 'fill-red-500 text-red-500' : ''}`} /></button>
               </div>
@@ -155,7 +190,7 @@ export default function AdDetail() {
             <div className="card space-y-3 p-5">
               <h3 className="font-bold">This is your ad</h3>
               <Link to={`/edit/${ad._id}`} className="btn-outline w-full">Edit ad</Link>
-              {ad.status === 'active' && <button onClick={() => setBoost(true)} className="btn-accent w-full"><Zap className="h-4 w-4" />{ad.isFeatured ? 'Extend featured' : 'Sell faster - Feature ad'}</button>}
+              {ad.status === 'active' && <Link to={`/sell-faster/${ad._id}`} className="btn-accent w-full"><Zap className="h-4 w-4" />{ad.isFeatured ? 'Extend featured / Boost' : 'Sell faster - Feature ad'}</Link>}
               <Link to="/my-ads" className="btn-ghost w-full">Manage in My Ads</Link>
             </div>
           ) : (
@@ -197,7 +232,12 @@ export default function AdDetail() {
 
           <div className="flex items-center justify-between text-xs text-slate-500">
             <span>AD ID {String(ad._id).slice(-8).toUpperCase()}</span>
-            {!ad.isOwner && <button onClick={() => requireAuth(() => setReport(true))} className="flex items-center gap-1 font-semibold uppercase text-slate-700 hover:text-red-600"><Flag className="h-3.5 w-3.5" />Report this ad</button>}
+            {!ad.isOwner && (
+              <span className="flex gap-3">
+                <button onClick={block} className="flex items-center gap-1 font-semibold uppercase text-slate-700 hover:text-red-600"><Ban className="h-3.5 w-3.5" />Block</button>
+                <button onClick={() => requireAuth(() => setReport(true))} className="flex items-center gap-1 font-semibold uppercase text-slate-700 hover:text-red-600"><Flag className="h-3.5 w-3.5" />Report</button>
+              </span>
+            )}
           </div>
         </div>
       </div>
@@ -210,7 +250,6 @@ export default function AdDetail() {
       )}
 
       <ReportModal open={report} onClose={() => setReport(false)} adId={ad._id} />
-      <BoostModal open={boost} onClose={() => setBoost(false)} ad={ad} onDone={(a) => setAd({ ...ad, isFeatured: a.isFeatured, featuredUntil: a.featuredUntil })} />
     </div>
   );
 }

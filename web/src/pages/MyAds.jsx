@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Eye, Heart, MessageCircle, MoreVertical, PackageOpen, Zap } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { Eye, Heart, MessageCircle, MoreVertical, PackageOpen, Rocket, Zap } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../lib/api';
-import { formatDate, formatPrice, imgFallback, imgUrl } from '../lib/format';
-import BoostModal from '../components/BoostModal';
+import { formatDate, formatPrice, timeAgo, imgFallback, imgUrl } from '../lib/format';
 import { Empty, PageLoader } from '../components/ui';
 
 const TABS = [['', 'All ads'], ['active', 'Active'], ['pending', 'Under review'], ['sold', 'Sold'], ['inactive', 'Inactive'], ['rejected', 'Rejected'], ['expired', 'Expired']];
@@ -17,7 +16,7 @@ export default function MyAds() {
   const [ads, setAds] = useState(null);
   const [tab, setTab] = useState('');
   const [menu, setMenu] = useState(null);
-  const [boost, setBoost] = useState(null);
+  const navigate = useNavigate();
 
   const load = () => api.get('/ads/mine/list').then(({ data }) => setAds(data.ads)).catch((e) => toast.error(e.message));
   useEffect(() => { load(); }, []);
@@ -74,6 +73,8 @@ export default function MyAds() {
                   <div className="text-sm font-bold">{formatPrice(ad.price)}</div>
                   <div className="text-xs text-slate-500">Posted {formatDate(ad.createdAt)} · {ad.category?.name}</div>
                   {ad.status === 'rejected' && ad.rejectReason && <div className="mt-1 text-xs text-red-600">Reason: {ad.rejectReason}</div>}
+                  {ad.isFeatured && ad.featuredUntil && <div className="mt-1 text-xs font-semibold text-accent-600">Featured till {formatDate(ad.featuredUntil)}</div>}
+                  {ad.boost?.remaining > 0 && <div className="mt-1 flex items-center gap-1 text-xs font-semibold text-brand-900"><Rocket className="h-3 w-3" />{ad.boost.remaining} auto boosts left · last boosted {timeAgo(ad.bumpedAt)}</div>}
                 </div>
               </Link>
               <div className="flex items-center gap-4 text-xs text-slate-600">
@@ -82,7 +83,7 @@ export default function MyAds() {
                 <span className="flex items-center gap-1"><MessageCircle className="h-4 w-4" />{ad.chatCount}</span>
               </div>
               <div className="flex items-center gap-2">
-                {ad.status === 'active' && <button onClick={() => setBoost(ad)} className="btn-accent px-3 py-2 text-xs"><Zap className="h-4 w-4" />Sell faster</button>}
+                {ad.status === 'active' && <button onClick={() => navigate(`/sell-faster/${ad._id}`)} className="btn-accent px-3 py-2 text-xs"><Zap className="h-4 w-4" />Sell faster</button>}
                 {ad.status === 'active' && <button onClick={() => setStatus(ad, 'sold')} className="btn-outline px-3 py-1.5 text-xs">Mark as sold</button>}
                 {['inactive', 'expired'].includes(ad.status) && <button onClick={() => setStatus(ad, 'active')} className="btn-primary px-3 py-2 text-xs">Republish</button>}
                 <div className="relative">
@@ -100,7 +101,6 @@ export default function MyAds() {
           ))}
         </div>
       )}
-      <BoostModal open={!!boost} onClose={() => setBoost(null)} ad={boost} onDone={(a) => setAds(ads.map((x) => (x._id === a._id ? { ...x, ...a } : x)))} />
     </div>
   );
 }

@@ -3,16 +3,15 @@ import { Crosshair, MapPin, Search } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { Modal } from './ui';
 import { useApp } from '../context/AppContext';
-import { ALL_CITIES, POPULAR } from '../lib/locations';
 
 export default function LocationPicker({ open, onClose }) {
-  const { setLocation } = useApp();
+  const { setLocation, allCities, popular } = useApp();
   const [q, setQ] = useState('');
   const results = useMemo(() => {
     const s = q.trim().toLowerCase();
-    if (!s) return ALL_CITIES.filter((c) => POPULAR.includes(c.city));
-    return ALL_CITIES.filter((c) => c.city.toLowerCase().includes(s) || c.state.toLowerCase().includes(s)).slice(0, 40);
-  }, [q]);
+    if (!s) return popular;
+    return allCities.filter((c) => c.city.toLowerCase().includes(s) || c.state.toLowerCase().includes(s)).slice(0, 40);
+  }, [q, allCities, popular]);
 
   const choose = (loc) => {
     setLocation(loc);

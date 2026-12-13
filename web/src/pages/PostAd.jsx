@@ -4,7 +4,6 @@ import { ArrowLeft, Camera, ChevronRight, CheckCircle2, Star, X } from 'lucide-r
 import toast from 'react-hot-toast';
 import api, { uploadImages } from '../lib/api';
 import { imgFallback, imgUrl } from '../lib/format';
-import { STATES } from '../lib/locations';
 import { useApp } from '../context/AppContext';
 import { useAuth } from '../context/AuthContext';
 import { Avatar, CategoryIcon, Logo, PageLoader, Spinner } from '../components/ui';
@@ -53,7 +52,8 @@ export default function PostAd() {
   const { id } = useParams();
   const editing = !!id;
   const navigate = useNavigate();
-  const { categories } = useApp();
+  const { categories, states: STATES } = useApp();
+  const [limitInfo, setLimitInfo] = useState(null);
   const { user } = useAuth();
   const fileRef = useRef(null);
 
@@ -123,7 +123,8 @@ export default function PostAd() {
       const { data } = editing ? await api.put(`/ads/${id}`, payload) : await api.post('/ads', payload);
       setDone(data.ad);
     } catch (err) {
-      toast.error(err.message);
+      if (err.response?.data?.code === 'AD_LIMIT') setLimitInfo({ message: err.message, category: cat._id });
+      else toast.error(err.message);
     } finally {
       setBusy(false);
     }
@@ -276,6 +277,20 @@ export default function PostAd() {
           </div>
         </div>
       </form>
+      {limitInfo && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={() => setLimitInfo(null)}>
+          <div className="w-full max-w-md rounded-3xl bg-white p-7 text-center shadow-2xl" onClick={(e) => e.stopPropagation()}>
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-accent-500/10 text-accent-500"><Star className="h-8 w-8" /></div>
+            <h3 className="mt-4 text-xl font-black text-ink">Free ad limit reached</h3>
+            <p className="mt-2 text-sm text-slate-600">{limitInfo.message}</p>
+            <p className="mt-1 text-xs text-slate-400">Your ad details are saved on this screen - buy a pack and come back to post.</p>
+            <div className="mt-6 flex flex-col gap-2">
+              <a href={`/packages?tab=ad_slots&category=${limitInfo.category}`} target="_blank" rel="noreferrer" className="btn-accent py-3">Buy extra ads</a>
+              <button onClick={() => setLimitInfo(null)} className="btn-ghost">Close</button>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }

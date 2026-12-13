@@ -1,16 +1,20 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Camera } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api, { uploadImages } from '../lib/api';
-import { STATES } from '../lib/locations';
+import { useApp } from '../context/AppContext';
 import { useAuth } from '../context/AuthContext';
 import { Avatar, Spinner } from '../components/ui';
 
 export default function EditProfile() {
   const { user, setUser } = useAuth();
+  const { states: STATES } = useApp();
+  const [blocked, setBlocked] = useState(null);
+  useEffect(() => { api.get('/users/me/blocked').then(({ data }) => setBlocked(data.users)).catch(() => setBlocked([])); }, []);
   const fileRef = useRef(null);
   const [form, setForm] = useState({
     name: user.name, about: user.about || '', email: user.email || '', phone: user.phone || '',
+    accountType: user.accountType || 'individual', businessName: user.businessName || '',
     showPhone: user.showPhone !== false, state: user.location?.state || '', city: user.location?.city || '',
   });
   const [pw, setPw] = useState({ currentPassword: '', newPassword: '' });
@@ -36,7 +40,7 @@ export default function EditProfile() {
     setBusy(true);
     try {
       const { data } = await api.put('/users/me', {
-        name: form.name, about: form.about, email: form.email, phone: form.phone, showPhone: form.showPhone,
+        name: form.name, about: form.about, email: form.email, phone: form.phone, showPhone: form.showPhone, accountType: form.accountType, businessName: form.businessName,
         location: { state: form.state, city: form.city },
       });
       setUser(data.user);
@@ -86,6 +90,12 @@ export default function EditProfile() {
             </select>
           </div>
         </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div><label className="label">Account type</label>
+            <select value={form.accountType} onChange={set('accountType')} className="input"><option value="individual">Individual</option><option value="business">Business / Dealer</option></select>
+          </div>
+          {form.accountType === 'business' && <div><label className="label">Business name</label><input value={form.businessName} onChange={set('businessName')} maxLength={80} className="input" /></div>}
+        </div>
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={form.showPhone} onChange={set('showPhone')} className="h-4 w-4 accent-brand-900" />Show my phone number on my ads</label>
         <button disabled={busy} className="btn-primary px-8">{busy ? <Spinner /> : 'Save changes'}</button>
       </form>
@@ -96,6 +106,19 @@ export default function EditProfile() {
         <div><label className="label">New password</label><input required minLength={6} type="password" value={pw.newPassword} onChange={(e) => setPw({ ...pw, newPassword: e.target.value })} className="input" /></div>
         <button disabled={pwBusy} className="btn-outline px-8">{pwBusy ? <Spinner /> : 'Update password'}</button>
       </form>
+      <div className="card mt-6 p-6">
+        <h2 className="text-lg font-bold">Blocked users</h2>
+        {blocked === null ? <Spinner /> : !blocked.length ? <p className="mt-2 text-sm text-slate-500">You haven't blocked anyone.</p> : (
+          <div className="mt-3 divide-y divide-slate-100">
+            {blocked.map((b) => (
+              <div key={b._id} className="flex items-center gap-3 py-2">
+                <Avatar user={b} size="h-9 w-9" /><span className="flex-1 font-medium">{b.name}</span>
+                <button onClick={async () => { try { await api.post(`/users/${b._id}/block`); setBlocked(blocked.filter((x) => x._id !== b._id)); toast.success('Unblocked'); } catch (e) { toast.error(e.message); } }} className="btn-outline px-3 py-1.5 text-xs">Unblock</button>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

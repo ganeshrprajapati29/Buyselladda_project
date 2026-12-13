@@ -69,6 +69,16 @@ export function CategoryIcon({ icon, className = 'h-6 w-6' }) {
   return <I className={className} />;
 }
 
+// Soft colour per category for premium tiles
+export const CATEGORY_TONES = {
+  car: 'from-sky-50 to-blue-100 text-blue-700', home: 'from-emerald-50 to-green-100 text-green-700',
+  smartphone: 'from-violet-50 to-purple-100 text-purple-700', briefcase: 'from-amber-50 to-orange-100 text-orange-700',
+  bike: 'from-rose-50 to-red-100 text-red-600', tv: 'from-cyan-50 to-sky-100 text-sky-700',
+  truck: 'from-slate-50 to-slate-200 text-slate-700', sofa: 'from-orange-50 to-amber-100 text-amber-700',
+  shirt: 'from-pink-50 to-rose-100 text-rose-600', book: 'from-indigo-50 to-indigo-100 text-indigo-700',
+  dog: 'from-lime-50 to-lime-100 text-lime-700', wrench: 'from-teal-50 to-teal-100 text-teal-700',
+};
+
 export function Logo({ light = false, size = 'text-2xl', icon = 'h-9' }) {
   return (
     <span className="flex select-none items-center gap-1.5">
