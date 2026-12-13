@@ -57,6 +57,11 @@ class AuthProvider extends ChangeNotifier {
       } else if (e.key == 'notification') {
         unreadNotifs++;
         notifyListeners();
+        // Without Firebase there is no push, so ring from the realtime event while the app is open
+        final n = e.value is Map ? e.value as Map : const {};
+        if (!push.ready && (n['title'] ?? '').toString().isNotEmpty) {
+          push.showLocal(n['title'].toString(), (n['body'] ?? '').toString(), link: n['link']?.toString());
+        }
       } else if (e.key == 'banned') {
         logout();
       }

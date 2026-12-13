@@ -48,6 +48,30 @@ class _LocationSheetState extends State<_LocationSheet> {
           ),
           Expanded(
             child: ListView(controller: ctrl, children: [
+              Builder(builder: (_) {
+                final app = context.watch<AppProvider>();
+                return ListTile(
+                  leading: app.detecting
+                      ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2.5))
+                      : const Icon(Icons.my_location, color: AppColors.brandLight),
+                  title: Text(app.detecting ? 'Detecting your location…' : 'Use current location', style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.brandLight)),
+                  subtitle: const Text('Allow location access to see ads near you'),
+                  onTap: app.detecting
+                      ? null
+                      : () async {
+                          final messenger = ScaffoldMessenger.of(context);
+                          final nav = Navigator.of(context);
+                          try {
+                            final l = await context.read<AppProvider>().detectLocation();
+                            nav.pop();
+                            messenger.showSnackBar(SnackBar(content: Text('Location set to ${l['city']}')));
+                          } catch (e) {
+                            messenger.showSnackBar(SnackBar(content: Text(e.toString())));
+                          }
+                        },
+                );
+              }),
+              const Divider(height: 1),
               ListTile(leading: const Icon(Icons.public, color: AppColors.brandLight), title: const Text('All India', style: TextStyle(fontWeight: FontWeight.w700)), onTap: () => choose(null)),
               Padding(padding: const EdgeInsets.fromLTRB(16, 8, 16, 4), child: Text(s.isEmpty ? 'POPULAR LOCATIONS' : 'RESULTS', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: AppColors.muted))),
               for (final c in list)

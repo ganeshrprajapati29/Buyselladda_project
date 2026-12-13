@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../core/api.dart';
 import '../core/locations.dart';
@@ -18,6 +19,35 @@ class AppProvider extends ChangeNotifier {
       } catch (_) {}
     }
     await Future.wait([loadCategories(), _loadLocations(), _loadSettings()]);
+    // First launch: ask for the current location once (like OLX)
+    if (location == null && !(p.getBool('bsa_geo_asked') ?? false)) {
+      await p.setBool('bsa_geo_asked', true);
+      try { await detectLocation(); } catch (_) {}
+    }
+  }
+
+  bool detecting = false;
+
+  /// Asks for location permission, reads GPS and maps it to a city on our list
+  Future<Map<String, String>> detectLocation() async {
+    detecting = true;
+    notifyListeners();
+    try {
+      if (!await Geolocator.isLocationServiceEnabled()) throw 'Please turn on location (GPS) and try again';
+      var perm = await Geolocator.checkPermission();
+      if (perm == LocationPermission.denied) perm = await Geolocator.requestPermission();
+      if (perm == LocationPermission.denied) throw 'Location permission denied';
+      if (perm == LocationPermission.deniedForever) throw 'Location permission is blocked. Allow it from app settings.';
+      final pos = await Geolocator.getCurrentPosition(locationSettings: const LocationSettings(accuracy: LocationAccuracy.low, timeLimit: Duration(seconds: 20)));
+      final d = await api.get('/locations/reverse', {'lat': pos.latitude.toStringAsFixed(5), 'lng': pos.longitude.toStringAsFixed(5)});
+      final l = Map<String, dynamic>.from(d['location']);
+      final loc = {'city': l['city'].toString(), 'state': (l['state'] ?? '').toString()};
+      await setLocation(loc);
+      return loc;
+    } finally {
+      detecting = false;
+      notifyListeners();
+    }
   }
 
   Map<String, dynamic> settings = {};

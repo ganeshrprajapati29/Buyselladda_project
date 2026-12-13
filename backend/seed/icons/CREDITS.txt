@@ -1,0 +1,3 @@
+Category icons: Microsoft Fluent UI Emoji (3D style)
+https://github.com/microsoft/fluentui-emoji
+Copyright (c) Microsoft Corporation. Licensed under the MIT License.

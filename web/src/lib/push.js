@@ -1,4 +1,5 @@
 import toast from 'react-hot-toast';
+import { playNotify } from './sound';
 import api from './api';
 
 const supported = () => typeof window !== 'undefined' && 'Notification' in window && 'serviceWorker' in navigator && window.isSecureContext;
@@ -20,7 +21,7 @@ export async function registerPush(cfg, { ask = false } = {}) {
     const token = await getToken(messaging, { vapidKey, serviceWorkerRegistration: reg });
     if (!token) return false;
     await api.post('/auth/push-token', { token, platform: 'web' });
-    onMessage(messaging, (p) => toast(p.notification?.title || 'New notification', { icon: '🔔' }));
+    onMessage(messaging, (p) => { playNotify(); toast(p.notification?.title || 'New notification', { icon: '🔔' }); });
     return true;
   } catch (e) {
     console.warn('Push registration failed', e?.message);

@@ -302,7 +302,7 @@ router.delete('/ads/:id', can('ads'), async (req, res) => {
 
 // ---------- Categories ----------
 const slugify = (s) => String(s).toLowerCase().trim().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-const CAT_FIELDS = ['name', 'icon', 'image', 'fields', 'order', 'isActive', 'freeAdLimit', 'color'];
+const CAT_FIELDS = ['name', 'icon', 'image', 'iconImage', 'fields', 'order', 'isActive', 'freeAdLimit', 'color'];
 router.get('/categories', can('categories'), async (_req, res) => {
   const [cats, counts] = await Promise.all([
     Category.find().sort({ order: 1, name: 1 }).lean(),

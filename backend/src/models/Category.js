@@ -19,6 +19,7 @@ const categorySchema = new mongoose.Schema(
     slug: { type: String, required: true, unique: true, lowercase: true },
     icon: { type: String, default: '' },
     image: { type: String, default: '' },
+    iconImage: { type: String, default: '' }, // 3D style icon (transparent PNG) for category tiles & menu
     parent: { type: mongoose.Schema.Types.ObjectId, ref: 'Category', default: null },
     fields: [fieldSchema],
     order: { type: Number, default: 0 },

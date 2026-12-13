@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:material_ui/material_ui.dart';
 import 'api.dart';
 import 'links.dart';
@@ -13,7 +15,65 @@ class PushService {
   static final navKey = GlobalKey<NavigatorState>();
   static final messengerKey = GlobalKey<ScaffoldMessengerState>();
 
+  // Notification channel with the BuySellAdda chime (android/app/src/main/res/raw/bsa_notify.ogg)
+  static const channel = AndroidNotificationChannel(
+    'bsa_alerts',
+    'Chats & alerts',
+    description: 'New messages, offers and updates on your ads',
+    importance: Importance.high,
+    playSound: true,
+    sound: RawResourceAndroidNotificationSound('bsa_notify'),
+    enableVibration: true,
+  );
+  final _local = FlutterLocalNotificationsPlugin();
+  bool _localReady = false;
+  int _nid = 0;
+
+  /// Creates the sound channel; safe to call before Firebase is configured
+  Future<void> initLocal() async {
+    if (_localReady || kIsWeb) return;
+    try {
+      await _local.initialize(
+        settings: const InitializationSettings(android: AndroidInitializationSettings('@mipmap/ic_launcher')),
+        onDidReceiveNotificationResponse: (r) => _open(r.payload),
+      );
+      final android = _local.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
+      await android?.createNotificationChannel(channel);
+      _localReady = true;
+    } catch (e) {
+      debugPrint('Local notifications init failed: $e');
+    }
+  }
+
+  /// Shows a system notification with sound (used while the app is open)
+  Future<void> showLocal(String title, String body, {String? link}) async {
+    await initLocal();
+    if (!_localReady) return;
+    try {
+      await _local.show(
+        id: _nid++,
+        title: title,
+        body: body,
+        payload: link,
+        notificationDetails: NotificationDetails(
+          android: AndroidNotificationDetails(channel.id, channel.name,
+              channelDescription: channel.description,
+              importance: Importance.high,
+              priority: Priority.high,
+              playSound: true,
+              sound: channel.sound,
+              color: const Color(0xFF0B5ED7),
+              styleInformation: BigTextStyleInformation(body)),
+        ),
+      );
+    } catch (e) {
+      debugPrint('Show notification failed: $e');
+    }
+  }
+
   bool _ready = false;
+  /// true when Firebase push is connected (then FCM brings its own notification)
+  bool get ready => _ready;
   String? token;
   StreamSubscription? _subA, _subB, _subC;
 
@@ -31,6 +91,7 @@ class PushService {
           ),
         );
       }
+      await initLocal();
       final m = FirebaseMessaging.instance;
       await m.requestPermission(alert: true, badge: true, sound: true);
       // ignore: deprecated_member_use
@@ -40,6 +101,8 @@ class PushService {
       _subB = FirebaseMessaging.onMessage.listen((msg) {
         final title = msg.notification?.title ?? msg.data['title'] ?? 'BuySellAdda';
         final body = msg.notification?.body ?? msg.data['body'] ?? '';
+        // app is open: Android does not show FCM notifications itself, so show one with our sound
+        showLocal(title.toString(), body.toString(), link: msg.data['link']?.toString());
         messengerKey.currentState?.showSnackBar(SnackBar(
           behavior: SnackBarBehavior.floating,
           content: Text(body.isEmpty ? title : '$title\n$body', maxLines: 3),

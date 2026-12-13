@@ -2,13 +2,13 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { BadgeCheck, ChevronLeft, ChevronRight, Crown, MessageCircle, ShieldCheck, Smartphone, Sparkles, Zap } from 'lucide-react';
 import api from '../lib/api';
-import { imgFallback, imgUrl } from '../lib/format';
 import BannerCarousel from '../components/BannerCarousel';
 import PlayBadge from '../components/PlayBadge';
 import { useApp } from '../context/AppContext';
 import { useAuth } from '../context/AuthContext';
 import AdCard, { AdCardSkeleton } from '../components/AdCard';
-import { CATEGORY_TONES, CategoryIcon, Spinner } from '../components/ui';
+import { Spinner } from '../components/ui';
+import { CatIcon } from '../components/CategoryBar';
 
 function StaticHero() {
   return (
@@ -81,16 +81,14 @@ export default function Home() {
           <h2 className="section-title">Explore categories</h2>
           <span className="text-sm text-slate-500">{categories.reduce((n, c) => n + (c.adCount || 0), 0).toLocaleString('en-IN')} live ads</span>
         </div>
-        <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">
+        {/* OLX style: 3D icon on a soft tile, name below */}
+        <div className="grid grid-cols-4 gap-x-2 gap-y-5 sm:grid-cols-6 lg:grid-cols-8">
           {categories.map((c, k) => (
-            <Link key={c._id} to={`/category/${c.slug}`} style={{ animationDelay: `${k * 40}ms` }} className="reveal card-hover group relative flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-2xl bg-slate-200 sm:aspect-square">
-              {c.image ? <img src={imgUrl(c.image)} onError={imgFallback} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-110" /> : <div className={`absolute inset-0 bg-gradient-to-br ${CATEGORY_TONES[c.icon] || 'from-slate-100 to-slate-200'}`} />}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
-              <span className="absolute left-2.5 top-2.5 flex h-9 w-9 items-center justify-center rounded-xl bg-white/90 text-brand-900 shadow-sm transition group-hover:scale-110"><CategoryIcon icon={c.icon} className="h-5 w-5" /></span>
-              <div className="relative p-3 text-white">
-                <div className="text-sm font-extrabold leading-tight sm:text-base">{c.name}</div>
-                <div className="text-[11px] font-medium text-white/80">{c.adCount || 0} ads</div>
-              </div>
+            <Link key={c._id} to={`/category/${c.slug}`} style={{ animationDelay: `${k * 35}ms` }} className="reveal group flex flex-col items-center text-center">
+              <span className="flex aspect-square w-full max-w-[140px] items-center justify-center rounded-2xl bg-slate-100/80 transition duration-300 group-hover:-translate-y-1 group-hover:bg-brand-50 group-hover:shadow-[0_14px_30px_-12px_rgba(11,27,63,0.35)]">
+                <CatIcon c={c} className="h-3/5 w-3/5 drop-shadow-sm transition duration-300 group-hover:scale-110" />
+              </span>
+              <span className="mt-2 line-clamp-2 max-w-[140px] text-xs font-medium leading-tight text-ink sm:text-sm">{c.name}</span>
             </Link>
           ))}
         </div>

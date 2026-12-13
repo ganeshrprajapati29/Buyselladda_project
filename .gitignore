@@ -1,6 +1,5 @@
-
-# deployment
-public/
-public.old/
-public.new/
+# deployment (only the root-level build output)
+/public/
+/public.old/
+/public.new/
 .admin-password

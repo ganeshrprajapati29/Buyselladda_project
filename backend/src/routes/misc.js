@@ -3,6 +3,7 @@ const mongoose = require('mongoose');
 const { Report, Notification, Banner, Setting, Ad, User, Page, Faq, Location, Ticket, SavedSearch } = require('../models');
 const { protect } = require('../middleware/auth');
 const { HttpError } = require('../utils/http');
+const { COORDS } = require('../utils/locationsData');
 
 router.post('/reports', protect, async (req, res) => {
   const { adId, userId, reason, comment } = req.body || {};
@@ -65,6 +66,57 @@ router.get('/locations', async (_req, res) => {
   const states = {};
   for (const r of rows) (states[r.state] ||= []).push(r.city);
   res.json({ states, popular: rows.filter((r) => r.isPopular).map((r) => ({ city: r.city, state: r.state })) });
+});
+
+// Current location -> nearest city (used by "Use current location" on web & app)
+const toRad = (d) => (d * Math.PI) / 180;
+const km = (a, b) => {
+  const h = Math.sin(toRad(b.lat - a.lat) / 2) ** 2 + Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(toRad(b.lng - a.lng) / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(h));
+};
+const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z]/g, '');
+const CITY_ALIASES = { bangalore: 'bengaluru', bombay: 'mumbai', calcutta: 'kolkata', madras: 'chennai', gurgaon: 'gurugram', newdelhi: 'delhi', poona: 'pune', mysore: 'mysuru' };
+router.get('/locations/reverse', async (req, res) => {
+  const lat = Number(req.query.lat), lng = Number(req.query.lng);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) throw new HttpError(400, 'Invalid coordinates');
+  let found = null;
+  // 1) Google Geocoding when admin has added a Maps key
+  const st = await Setting.get();
+  if (st.maps?.enabled && st.maps?.apiKey) {
+    try {
+      const r = await fetch(`https://maps.googleapis.com/maps/api/geocode/json?latlng=${lat},${lng}&result_type=locality|administrative_area_level_3&key=${encodeURIComponent(st.maps.apiKey)}`, { signal: AbortSignal.timeout(8000) });
+      const d = await r.json();
+      const comp = d.results?.[0]?.address_components || [];
+      const get = (t) => comp.find((c) => c.types.includes(t))?.long_name;
+      const city = get('locality') || get('administrative_area_level_3') || get('administrative_area_level_2');
+      if (city) found = { city, state: get('administrative_area_level_1') || '' };
+    } catch { /* fall back */ }
+  }
+  // 2) OpenStreetMap (free)
+  if (!found) {
+    try {
+      const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&zoom=10&accept-language=en&lat=${lat}&lon=${lng}`, { headers: { 'User-Agent': 'BuySellAdda/1.0 (classifieds)' }, signal: AbortSignal.timeout(8000) });
+      const a = (await r.json()).address || {};
+      const city = a.city || a.town || a.city_district || a.state_district || a.county || a.village;
+      if (city) found = { city: city.replace(/ (District|Tehsil)$/i, ''), state: a.state || '' };
+    } catch { /* fall back */ }
+  }
+  // Match it to a city we have in our list so filters work
+  const rows = await Location.find({ isActive: true }).select('city state').lean();
+  if (found) {
+    let n = norm(found.city);
+    n = CITY_ALIASES[n] || n;
+    const m = rows.find((r) => norm(r.city) === n) || rows.find((r) => n.length > 3 && (norm(r.city).includes(n) || n.includes(norm(r.city))));
+    if (m) return res.json({ location: { city: m.city, state: m.state }, exact: true });
+    return res.json({ location: found, exact: false });
+  }
+  // 3) Nearest known city by coordinates
+  const withPos = rows.filter((r) => COORDS[r.city]).map((r) => ({ ...r, lat: COORDS[r.city][0], lng: COORDS[r.city][1] }));
+  if (withPos.length) {
+    const best = withPos.reduce((b, r) => (km({ lat, lng }, r) < km({ lat, lng }, b) ? r : b));
+    if (km({ lat, lng }, best) < 150) return res.json({ location: { city: best.city, state: best.state }, exact: false });
+  }
+  throw new HttpError(502, 'Could not detect your city. Please choose it from the list.');
 });
 
 // ---------- Support tickets ----------

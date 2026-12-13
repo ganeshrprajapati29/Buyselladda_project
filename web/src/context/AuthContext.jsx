@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { playNotify } from '../lib/sound';
 import toast from 'react-hot-toast';
 import api, { getToken, setToken } from '../lib/api';
 import { connectSocket, disconnectSocket } from '../lib/socket';
@@ -49,10 +50,11 @@ export function AuthProvider({ children }) {
     const s = connectSocket();
     if (!s) return;
     const onMsg = ({ message }) => {
-      if (String(message.sender) !== String(user._id)) setUnreadChats((n) => n + 1);
+      if (String(message.sender) !== String(user._id)) { setUnreadChats((n) => n + 1); playNotify(); }
     };
     const onNotif = (n) => {
       setUnreadNotifs((x) => x + 1);
+      if (!String(n?.title || '').startsWith('New message')) playNotify();
       if (n?.title && !String(n.title).startsWith('New message')) toast(n.title, { icon: '🔔' });
     };
     const onBanned = () => {

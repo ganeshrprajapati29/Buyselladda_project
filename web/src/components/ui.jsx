@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { Bike, BookOpen, Briefcase, Car, Dog, House, LayoutGrid, Loader2, Shirt, Smartphone, Sofa, Truck, Tv, Wrench, X } from 'lucide-react';
 import { imgFallback, imgUrl } from '../lib/format';
 import { useApp } from '../context/AppContext';
@@ -38,8 +39,9 @@ export function Modal({ open, onClose, title, children, size = 'max-w-md' }) {
     };
   }, [open, onClose]);
   if (!open) return null;
-  return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 sm:items-center sm:p-4" onMouseDown={onClose}>
+  // Rendered on <body> so it is never clipped by the sticky (blurred) header
+  return createPortal(
+    <div className="fixed inset-0 z-[70] flex items-end justify-center bg-black/50 sm:items-center sm:p-4" onMouseDown={onClose}>
       <div className={`max-h-[92vh] w-full ${size} overflow-y-auto rounded-t-2xl bg-white shadow-2xl sm:rounded-2xl`} onMouseDown={(e) => e.stopPropagation()}>
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-100 bg-white px-5 py-4">
           <h3 className="text-lg font-bold text-slate-900">{title}</h3>
@@ -49,7 +51,8 @@ export function Modal({ open, onClose, title, children, size = 'max-w-md' }) {
         </div>
         <div className="p-5">{children}</div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 
@@ -80,17 +83,9 @@ export const CATEGORY_TONES = {
   dog: 'from-lime-50 to-lime-100 text-lime-700', wrench: 'from-teal-50 to-teal-100 text-teal-700',
 };
 
-export function Logo({ light = false, size = 'text-2xl', icon = 'h-9' }) {
+// Brand logo (same artwork everywhere). Admin can replace it from Appearance > Branding.
+export function Logo({ light = false, icon = 'h-11' }) {
   const custom = useApp()?.settings?.branding?.logo;
-  if (custom && !light) return <img src={imgUrl(custom)} alt="BuySellAdda" className={`${icon} w-auto max-w-[220px] object-contain`} />;
-  return (
-    <span className="flex select-none items-center gap-1.5">
-      <img src="/logo-icon.png" alt="" className={`${icon} w-auto`} />
-      <span className={`${size} font-black tracking-tight`}>
-        <span className={light ? 'text-white' : 'text-brand-900'}>Buy</span>
-        <span className="text-accent-500">Sell</span>
-        <span className={light ? 'text-green-400' : 'text-leaf-500'}>Adda</span>
-      </span>
-    </span>
-  );
+  const img = <img src={custom ? imgUrl(custom) : '/logo-full.png'} alt="BuySellAdda" className={`${icon} w-auto max-w-[240px] object-contain`} />;
+  return light ? <span className="inline-flex rounded-xl bg-white px-3 py-1.5 shadow-sm">{img}</span> : img;
 }

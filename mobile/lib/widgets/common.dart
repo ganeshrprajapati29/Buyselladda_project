@@ -79,18 +79,12 @@ class Logo extends StatelessWidget {
     return _default();
   }
 
-  Widget _default() => Row(mainAxisSize: MainAxisSize.min, children: [
-        Image.asset('assets/brand/logo_icon.png', height: size * 1.45),
-        const SizedBox(width: 6),
-        Text.rich(
-          TextSpan(children: [
-            TextSpan(text: 'Buy', style: TextStyle(color: light ? Colors.white : AppColors.brand)),
-            const TextSpan(text: 'Sell', style: TextStyle(color: AppColors.accent)),
-            TextSpan(text: 'Adda', style: TextStyle(color: light ? const Color(0xFF6EE7A0) : AppColors.green)),
-          ]),
-          style: TextStyle(fontSize: size, fontWeight: FontWeight.w900, letterSpacing: -0.5),
-        ),
-      ]);
+  // Same BuySellAdda logo artwork as the website
+  Widget _default() {
+    final img = Image.asset('assets/brand/logo_full.png', height: size * 1.9, fit: BoxFit.contain);
+    if (!light) return img;
+    return Container(padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4), decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10)), child: img);
+  }
 }
 
 /// Full logo with tagline (login, splash, account)
@@ -135,3 +129,16 @@ const kStatusColors = <String, Color>{
   'inactive': Color(0xFF94A3B8),
   'expired': Color(0xFFEA580C),
 };
+
+/// 3D category icon uploaded from admin (falls back to the line icon)
+class CategoryIconImage extends StatelessWidget {
+  final Map c;
+  const CategoryIconImage(this.c, {super.key});
+  @override
+  Widget build(BuildContext context) {
+    final url = (c['iconImage'] ?? '').toString();
+    final fallback = FittedBox(child: Icon(categoryIcon(c['icon']), color: AppColors.brand));
+    if (url.isEmpty) return fallback;
+    return CachedNetworkImage(imageUrl: img(url), fit: BoxFit.contain, errorWidget: (_, _, _) => fallback);
+  }
+}

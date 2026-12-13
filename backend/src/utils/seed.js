@@ -169,6 +169,7 @@ async function ensureContent() {
     ]);
   }
   await ensureCategoryImages();
+  await ensureCategoryIcons();
   // migration: ads created before "Boost to top" existed
   await Ad.updateMany({ bumpedAt: { $exists: false } }, [{ $set: { bumpedAt: '$createdAt' } }], { updatePipeline: true });
 }
@@ -190,6 +191,22 @@ async function ensureCategoryImages() {
     fs.mkdirSync(dest, { recursive: true });
     fs.copyFileSync(file, path.join(dest, `cat-${slug}.jpg`));
     cat.image = `/uploads/cat-${slug}.jpg`;
+    await cat.save();
+  }
+}
+
+// 3D icons (OLX style tiles) for the main categories, only when admin has not set one
+async function ensureCategoryIcons() {
+  const src = path.join(__dirname, '..', '..', 'seed', 'icons');
+  const dest = path.join(__dirname, '..', '..', 'uploads');
+  if (!fs.existsSync(src)) return;
+  const cats = await Category.find({ parent: null, $or: [{ iconImage: '' }, { iconImage: { $exists: false } }] });
+  for (const cat of cats) {
+    const file = path.join(src, `${cat.slug}.png`);
+    if (!fs.existsSync(file)) continue;
+    fs.mkdirSync(dest, { recursive: true });
+    fs.copyFileSync(file, path.join(dest, `caticon-${cat.slug}.png`));
+    cat.iconImage = `/uploads/caticon-${cat.slug}.png`;
     await cat.save();
   }
 }

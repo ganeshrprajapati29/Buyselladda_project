@@ -156,43 +156,42 @@ class _HomeScreenState extends State<HomeScreen> {
                 ]),
               ),
             ),
-            SliverToBoxAdapter(
-              child: SizedBox(
-                height: 118,
-                child: app.categories.isEmpty
-                    ? const Center(child: CircularProgressIndicator())
-                    : ListView.separated(
-                        scrollDirection: Axis.horizontal,
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
-                        itemCount: app.categories.length,
-                        separatorBuilder: (_, _) => const SizedBox(width: 10),
-                        itemBuilder: (_, i) {
+            // OLX style: 3D icon on a soft tile with the name below
+            SliverPadding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              sliver: app.categories.isEmpty
+                  ? const SliverToBoxAdapter(child: SizedBox(height: 100, child: Center(child: CircularProgressIndicator())))
+                  : SliverGrid(
+                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 4, mainAxisSpacing: 6, crossAxisSpacing: 8, childAspectRatio: 0.74),
+                      delegate: SliverChildBuilderDelegate(
+                        childCount: app.categories.length,
+                        (_, i) {
                           final c = app.categories[i];
-                          final image = (c['image'] ?? '').toString();
-                          return GestureDetector(
-                            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => ListingScreen(category: c['slug'], title: c['name']))),
-                            child: TweenAnimationBuilder<double>(
-                              tween: Tween(begin: 0, end: 1),
-                              duration: Duration(milliseconds: 350 + i * 60),
-                              curve: Curves.easeOut,
-                              builder: (_, v, child) => Opacity(opacity: v, child: Transform.translate(offset: Offset(0, 12 * (1 - v)), child: child)),
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(14),
-                                child: SizedBox(
-                                  width: 96,
-                                  child: Stack(fit: StackFit.expand, children: [
-                                    image.isNotEmpty ? NetImg(image) : Container(color: AppColors.brand.withValues(alpha: 0.08)),
-                                    const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x00000000), Color(0xCC000000)]))),
-                                    Positioned(top: 6, left: 6, child: Container(padding: const EdgeInsets.all(5), decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.92), borderRadius: BorderRadius.circular(8)), child: Icon(categoryIcon(c['icon']), size: 16, color: AppColors.brand))),
-                                    Positioned(left: 7, right: 6, bottom: 6, child: Text(c['name'], maxLines: 2, style: const TextStyle(color: Colors.white, fontSize: 11.5, fontWeight: FontWeight.w800, height: 1.15))),
-                                  ]),
+                          return TweenAnimationBuilder<double>(
+                            tween: Tween(begin: 0, end: 1),
+                            duration: Duration(milliseconds: 300 + i * 45),
+                            curve: Curves.easeOut,
+                            builder: (_, v, child) => Opacity(opacity: v, child: Transform.translate(offset: Offset(0, 10 * (1 - v)), child: child)),
+                            child: InkWell(
+                              borderRadius: BorderRadius.circular(16),
+                              onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => ListingScreen(category: c['slug'], title: c['name']))),
+                              child: Column(children: [
+                                AspectRatio(
+                                  aspectRatio: 1,
+                                  child: Container(
+                                    decoration: BoxDecoration(color: const Color(0xFFF1F4F8), borderRadius: BorderRadius.circular(16)),
+                                    padding: const EdgeInsets.all(14),
+                                    child: CategoryIconImage(c),
+                                  ),
                                 ),
-                              ),
+                                const SizedBox(height: 6),
+                                Text(c['name'], maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center, style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, height: 1.15)),
+                              ]),
                             ),
                           );
                         },
                       ),
-              ),
+                    ),
             ),
             if (featured.isNotEmpty) ...[
               const SliverToBoxAdapter(child: Padding(padding: EdgeInsets.fromLTRB(16, 18, 16, 10), child: Row(children: [Icon(Icons.auto_awesome, color: AppColors.accent), SizedBox(width: 6), Text('Featured listings', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800))]))),
@@ -251,7 +250,7 @@ class AllCategoriesScreen extends StatelessWidget {
             margin: const EdgeInsets.fromLTRB(12, 8, 12, 0),
             child: ExpansionTile(
               shape: const Border(),
-              leading: Icon(categoryIcon(c['icon']), color: AppColors.brand),
+              leading: SizedBox(width: 36, height: 36, child: CategoryIconImage(c)),
               title: Text(c['name'], style: const TextStyle(fontWeight: FontWeight.w700)),
               children: [
                 ListTile(

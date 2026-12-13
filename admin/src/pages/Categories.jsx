@@ -65,6 +65,7 @@ export default function Categories() {
   const row = (c, child) => (
     <div key={c._id} className={`flex items-center gap-3 px-4 py-3 ${child ? 'pl-12 bg-slate-50/60' : ''}`}>
       {!child && <button onClick={() => setOpen({ ...open, [c._id]: !open[c._id] })} className="text-slate-400">{open[c._id] ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}</button>}
+      {!child && (c.iconImage ? <img src={imgUrl(c.iconImage)} alt="" className="h-9 w-9 rounded-md bg-slate-100 object-contain p-1" /> : <div className="h-9 w-9 rounded-md bg-slate-100" />)}
       {!child && (c.image ? <img src={imgUrl(c.image)} alt="" className="h-9 w-12 rounded-md object-cover" /> : <div className="h-9 w-12 rounded-md bg-slate-100" />)}
       <div className="flex-1">
         <span className={child ? 'text-sm' : 'font-semibold'}>{c.name}</span>
@@ -113,6 +114,11 @@ export default function Categories() {
                 <div className="flex items-center gap-3">{edit.image && <img src={imgUrl(edit.image)} alt="" className="h-16 w-24 rounded-lg object-cover" />}
                   <label className="btn-light cursor-pointer">Upload photo<input type="file" accept="image/*" hidden onChange={async (e) => { const f = e.target.files?.[0]; if (!f) return; try { setEdit({ ...edit, image: await upload(f) }); } catch (err) { toast.error(err.message); } }} /></label>
                   {edit.image && <button type="button" onClick={() => setEdit({ ...edit, image: '' })} className="text-sm text-red-600">Remove</button>}
+                </div></div>}
+              {!edit.parent && <div className="sm:col-span-2"><label className="label">3D icon (transparent PNG, shown in category tiles & menu)</label>
+                <div className="flex items-center gap-3">{edit.iconImage ? <img src={imgUrl(edit.iconImage)} alt="" className="h-16 w-16 rounded-xl bg-slate-100 object-contain p-2" /> : <div className="h-16 w-16 rounded-xl bg-slate-100" />}
+                  <label className="btn-light cursor-pointer">Upload icon<input type="file" accept="image/png,image/webp,image/svg+xml,image/*" hidden onChange={async (e) => { const f = e.target.files?.[0]; if (!f) return; try { setEdit({ ...edit, iconImage: await upload(f) }); } catch (err) { toast.error(err.message); } }} /></label>
+                  {edit.iconImage && <button type="button" onClick={() => setEdit({ ...edit, iconImage: '' })} className="text-sm text-red-600">Remove</button>}
                 </div></div>}
               {!edit.parent && <div><label className="label">Free ads / 30 days (empty = global)</label><input type="number" min={0} value={edit.freeAdLimit ?? ''} onChange={(e) => setEdit({ ...edit, freeAdLimit: e.target.value })} className="input" /></div>}
               <label className="flex items-center gap-2 self-end pb-2 text-sm"><input type="checkbox" checked={edit.isActive} onChange={(e) => setEdit({ ...edit, isActive: e.target.checked })} />Visible on website</label>

@@ -2,16 +2,16 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { Bell, BookmarkCheck, ChevronDown, CreditCard, Crown, Heart, LayoutList, LifeBuoy, LogOut, MapPin, MessageCircle, Plus, Settings, User } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { useApp } from '../context/AppContext';
 import { Avatar, Logo } from './ui';
-import LocationPicker from './LocationPicker';
+import { useApp } from '../context/AppContext';
+import LocationPicker, { LocationBox } from './LocationPicker';
 import CategoryBar from './CategoryBar';
 import SearchBox from './SearchBox';
 import { FestivalStrip } from './Festival';
 
 export default function Header() {
-  const { user, logout, setLoginOpen, unreadChats, unreadNotifs, requireAuth } = useAuth();
   const { location } = useApp();
+  const { user, logout, setLoginOpen, unreadChats, unreadNotifs, requireAuth } = useAuth();
   const navigate = useNavigate();
   const [locOpen, setLocOpen] = useState(false);
   const [menu, setMenu] = useState(false);
@@ -40,21 +40,17 @@ export default function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-white">
       <FestivalStrip />
       <div className="container-x flex flex-wrap items-center gap-x-2 gap-y-3 py-3 sm:gap-x-3 md:flex-nowrap">
-        <Link to="/" className="shrink-0" aria-label="BuySellAdda home"><span className="hidden sm:block"><Logo /></span><span className="sm:hidden"><Logo size="text-lg" icon="h-6" /></span></Link>
+        <Link to="/" className="shrink-0" aria-label="BuySellAdda home"><span className="hidden sm:block"><Logo icon="h-12" /></span><span className="sm:hidden"><Logo icon="h-9" /></span></Link>
 
-        <button onClick={() => setLocOpen(true)} className="hidden h-12 w-56 shrink-0 items-center gap-2 rounded-xl border-2 border-slate-200 px-3 text-left text-sm transition hover:border-brand-500 lg:flex">
-          <MapPin className="h-4 w-4 text-brand-900" />
-          <span className="flex-1 truncate font-medium">{location ? `${location.city}${location.state ? ', ' + location.state : ''}` : 'All India'}</span>
-          <ChevronDown className="h-4 w-4 text-slate-500" />
-        </button>
+        <LocationBox className="hidden w-64 shrink-0 lg:block" />
 
         <SearchBox className="order-last w-full basis-full md:order-none md:basis-0 md:flex-1" />
 
         <div className="ml-auto flex items-center gap-0.5 sm:gap-1 md:ml-0">
-          <button onClick={() => setLocOpen(true)} className="hidden rounded-full p-2 hover:bg-slate-100 sm:block lg:hidden" aria-label="Location"><MapPin className="h-5 w-5" /></button>
+          <button onClick={() => setLocOpen(true)} className="flex max-w-[7.5rem] items-center gap-1 rounded-full p-1.5 text-sm font-medium hover:bg-slate-100 sm:max-w-[10rem] sm:p-2 lg:hidden" aria-label="Location"><MapPin className="h-5 w-5 shrink-0 text-brand-500" /><span className="truncate">{location?.city || 'India'}</span></button>
           {user ? (
             <>
               <NavLink to="/chat" className="relative rounded-full p-1.5 hover:bg-slate-100 sm:p-2" aria-label="Chats"><MessageCircle className="h-6 w-6" />{badge(unreadChats)}</NavLink>
