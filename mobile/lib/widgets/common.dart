@@ -2,6 +2,8 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 import '../core/format.dart';
 import '../core/theme.dart';
+import 'package:provider/provider.dart';
+import '../providers/app_provider.dart';
 
 class NetImg extends StatelessWidget {
   final String? url;
@@ -71,7 +73,13 @@ class Logo extends StatelessWidget {
   final bool light;
   const Logo({super.key, this.size = 24, this.light = false});
   @override
-  Widget build(BuildContext context) => Row(mainAxisSize: MainAxisSize.min, children: [
+  Widget build(BuildContext context) {
+    final custom = (context.watch<AppProvider>().settings['branding'] as Map?)?['logo']?.toString() ?? '';
+    if (custom.isNotEmpty && !light) return SizedBox(height: size * 1.5, child: NetImg(custom, fit: BoxFit.contain));
+    return _default();
+  }
+
+  Widget _default() => Row(mainAxisSize: MainAxisSize.min, children: [
         Image.asset('assets/brand/logo_icon.png', height: size * 1.45),
         const SizedBox(width: 6),
         Text.rich(

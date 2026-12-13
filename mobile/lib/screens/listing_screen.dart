@@ -7,6 +7,7 @@ import '../core/theme.dart';
 import '../providers/app_provider.dart';
 import '../providers/auth_provider.dart';
 import 'login_screen.dart';
+import '../widgets/banner_carousel.dart';
 import '../widgets/ad_card.dart';
 import '../widgets/common.dart';
 
@@ -216,13 +217,16 @@ class _ListingScreenState extends State<ListingScreen> {
                       ? const EmptyView(icon: Icons.search_off, title: "Oops... we didn't find anything", text: 'Try searching for something more general or change the filters')
                       : RefreshIndicator(
                           onRefresh: _load,
-                          child: GridView.builder(
-                            controller: _scroll,
-                            padding: const EdgeInsets.all(12),
-                            gridDelegate: adGridDelegate,
-                            itemCount: ads.length + (more ? 1 : 0),
-                            itemBuilder: (_, i) => i >= ads.length ? const Center(child: CircularProgressIndicator()) : AdCard(ad: ads[i]),
-                          ),
+                          child: CustomScrollView(controller: _scroll, slivers: [
+                            const SliverToBoxAdapter(child: BannerCarousel(placement: 'listing_top', aspect: 5, padding: EdgeInsets.fromLTRB(12, 12, 12, 0))),
+                            SliverPadding(
+                              padding: const EdgeInsets.all(12),
+                              sliver: SliverGrid(
+                                gridDelegate: adGridDelegate,
+                                delegate: SliverChildBuilderDelegate((_, i) => i >= ads.length ? const Center(child: CircularProgressIndicator()) : AdCard(ad: ads[i]), childCount: ads.length + (more ? 1 : 0)),
+                              ),
+                            ),
+                          ]),
                         ),
         ),
       ]),

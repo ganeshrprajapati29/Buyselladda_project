@@ -14,6 +14,8 @@ import 'chat_screen.dart';
 import 'login_screen.dart';
 import 'post_ad_screen.dart';
 import 'premium_screens.dart';
+import '../providers/app_provider.dart';
+import '../widgets/banner_carousel.dart';
 import 'profile_screen.dart';
 
 class AdDetailScreen extends StatefulWidget {
@@ -196,6 +198,28 @@ class _AdDetailScreenState extends State<AdDetailScreen> {
                   ]),
                 ),
               const SizedBox(height: 16),
+              Builder(builder: (context) {
+                final maps = context.watch<AppProvider>().settings['maps'] as Map?;
+                final key = (maps?['apiKey'] ?? '').toString();
+                if (maps?['enabled'] != true || key.isEmpty) return const SizedBox.shrink();
+                final q = Uri.encodeComponent('${locText(a['location'])}, India');
+                final url = 'https://maps.googleapis.com/maps/api/staticmap?center=$q&zoom=13&size=640x300&scale=2&markers=color:0x0057E0%7C$q&key=$key';
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 16),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    const Text('Posted in', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+                    const SizedBox(height: 8),
+                    GestureDetector(
+                      onTap: () => launchUrl(Uri.parse('https://www.google.com/maps/search/?api=1&query=$q'), mode: LaunchMode.externalApplication),
+                      child: ClipRRect(borderRadius: BorderRadius.circular(12), child: Stack(children: [
+                        AspectRatio(aspectRatio: 640 / 300, child: NetImg(url)),
+                        Positioned(right: 8, bottom: 8, child: Container(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6), decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20), boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 4)]), child: const Row(children: [Icon(Icons.map_outlined, size: 16, color: AppColors.brand), SizedBox(width: 4), Text('Open in Maps', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700))]))),
+                      ])),
+                    ),
+                  ]),
+                );
+              }),
+              const BannerCarousel(placement: 'ad_detail', aspect: 16 / 9, padding: EdgeInsets.only(bottom: 16)),
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(color: const Color(0xFFF0FDF4), borderRadius: BorderRadius.circular(10)),

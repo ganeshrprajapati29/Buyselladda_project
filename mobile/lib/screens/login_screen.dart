@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -16,7 +17,7 @@ class LoginScreen extends StatefulWidget {
   State<LoginScreen> createState() => _LoginScreenState();
 }
 
-enum _Mode { home, phone, otp, email, register }
+enum _Mode { home, phone, otp, email, register, forgot, reset }
 
 class _LoginScreenState extends State<LoginScreen> {
   _Mode mode = _Mode.home;
@@ -26,10 +27,26 @@ class _LoginScreenState extends State<LoginScreen> {
   final name = TextEditingController();
   final email = TextEditingController();
   final password = TextEditingController();
+  final fpId = TextEditingController();
+  final fpOtp = TextEditingController();
+  final fpPass = TextEditingController();
+  int wait = 0;
+  Timer? _timer;
+
+  void _startTimer() {
+    _timer?.cancel();
+    setState(() => wait = 30);
+    _timer = Timer.periodic(const Duration(seconds: 1), (t) {
+      if (!mounted) return t.cancel();
+      setState(() => wait = wait > 0 ? wait - 1 : 0);
+      if (wait == 0) t.cancel();
+    });
+  }
 
   @override
   void dispose() {
-    for (final c in [phone, otp, name, email, password]) {
+    _timer?.cancel();
+    for (final c in [phone, otp, name, email, password, fpId, fpOtp, fpPass]) {
       c.dispose();
     }
     super.dispose();
@@ -55,13 +72,30 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   void _sendOtp() => _run(() async {
-        final d = await api.post('/auth/otp/send', {'phone': phone.text});
+        final d = await api.post('/auth/otp/send', {'phone': phone.text, 'purpose': 'login'});
         setState(() => mode = _Mode.otp);
+        _startTimer();
         if (d['devOtp'] != null) {
           otp.text = d['devOtp'].toString();
           if (mounted) toast(context, 'Test mode OTP: ${d['devOtp']}');
         }
       });
+
+  void _forgot() => _run(() async {
+        final d = await api.post('/auth/password/forgot', {'identifier': fpId.text.trim()});
+        setState(() => mode = _Mode.reset);
+        _startTimer();
+        if (d['devOtp'] != null) {
+          fpOtp.text = d['devOtp'].toString();
+          if (mounted) toast(context, 'Test mode OTP: ${d['devOtp']}');
+        } else if (mounted) {
+          toast(context, d['message'] ?? 'Code sent');
+        }
+      });
+
+  void _reset() => _run(() async => _done(await api.post('/auth/password/reset', {'identifier': fpId.text.trim(), 'otp': fpOtp.text, 'newPassword': fpPass.text})));
+
+  Widget _resend(VoidCallback onTap) => TextButton(onPressed: busy || wait > 0 ? null : onTap, child: Text(wait > 0 ? 'Resend code in ${wait}s' : 'Resend code'));
 
   void _verify() => _run(() async => _done(await api.post('/auth/otp/verify', {'phone': phone.text, 'otp': otp.text})));
   void _emailLogin() => _run(() async => _done(await api.post('/auth/login', {'identifier': email.text.trim(), 'password': password.text})));
@@ -77,7 +111,7 @@ class _LoginScreenState extends State<LoginScreen> {
     return PopScope(
       canPop: mode == _Mode.home,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) setState(() => mode = mode == _Mode.otp ? _Mode.phone : mode == _Mode.register ? _Mode.email : _Mode.home);
+        if (!didPop) setState(() => mode = const {_Mode.otp: _Mode.phone, _Mode.register: _Mode.email, _Mode.forgot: _Mode.email, _Mode.reset: _Mode.forgot}[mode] ?? _Mode.home);
       },
       child: Scaffold(
         backgroundColor: Colors.white,
@@ -133,7 +167,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   const SizedBox(height: 20),
                   _btn('Verify & Login', otp.text.length == 6 ? _verify : null),
-                  TextButton(onPressed: busy ? null : _sendOtp, child: const Text('Resend code')),
+                  _resend(_sendOtp),
                 ]),
               _Mode.email => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                   const Text('Login with email', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900)),
@@ -141,10 +175,33 @@ class _LoginScreenState extends State<LoginScreen> {
                   TextField(controller: email, keyboardType: TextInputType.emailAddress, decoration: const InputDecoration(labelText: 'Email or phone')),
                   const SizedBox(height: 12),
                   TextField(controller: password, obscureText: true, decoration: const InputDecoration(labelText: 'Password')),
-                  const SizedBox(height: 20),
+                  Align(alignment: Alignment.centerRight, child: TextButton(onPressed: () => setState(() { fpId.text = email.text.trim(); mode = _Mode.forgot; }), child: const Text('Forgot password?'))),
                   _btn('Login', _emailLogin),
                   const SizedBox(height: 10),
                   TextButton(onPressed: () => setState(() => mode = _Mode.register), child: const Text('New here? Create an account')),
+                ]),
+              _Mode.forgot => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  const Icon(Icons.key_outlined, size: 44, color: AppColors.brand),
+                  const SizedBox(height: 10),
+                  const Text('Forgot password?', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900)),
+                  const SizedBox(height: 6),
+                  const Text('Enter your registered mobile number or email. We will send a code to reset your password.', style: TextStyle(color: AppColors.muted)),
+                  const SizedBox(height: 20),
+                  TextField(controller: fpId, autofocus: true, decoration: const InputDecoration(labelText: 'Mobile number or email')),
+                  const SizedBox(height: 20),
+                  _btn('Send code', _forgot),
+                ]),
+              _Mode.reset => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  const Text('Set a new password', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900)),
+                  const SizedBox(height: 6),
+                  Text('Enter the code sent to ${fpId.text}', style: const TextStyle(color: AppColors.muted)),
+                  const SizedBox(height: 20),
+                  TextField(controller: fpOtp, keyboardType: TextInputType.number, maxLength: 6, textAlign: TextAlign.center, style: const TextStyle(fontSize: 24, letterSpacing: 10, fontWeight: FontWeight.w700), inputFormatters: [FilteringTextInputFormatter.digitsOnly], decoration: const InputDecoration(counterText: '', hintText: '------')),
+                  const SizedBox(height: 12),
+                  TextField(controller: fpPass, obscureText: true, decoration: const InputDecoration(labelText: 'New password (min 6)')),
+                  const SizedBox(height: 20),
+                  _btn('Reset password & login', _reset),
+                  _resend(_forgot),
                 ]),
               _Mode.register => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                   const Text('Create your account', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900)),

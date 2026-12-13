@@ -9,7 +9,8 @@ import '../widgets/common.dart';
 import 'listing_screen.dart';
 import 'location_sheet.dart';
 import 'notifications_screen.dart';
-import 'premium_screens.dart';
+import '../widgets/banner_carousel.dart';
+import '../widgets/festival.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -20,7 +21,6 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final _scroll = ScrollController();
   List ads = [];
-  List banners = [];
   List featured = [];
   int page = 1, pages = 1;
   bool loading = true, more = false;
@@ -33,7 +33,6 @@ class _HomeScreenState extends State<HomeScreen> {
     _scroll.addListener(() {
       if (_scroll.position.pixels > _scroll.position.maxScrollExtent - 400) _loadMore();
     });
-    api.get('/banners').then((d) => mounted ? setState(() => banners = d['banners'] as List) : null).catchError((_) => null);
   }
 
   @override
@@ -94,9 +93,11 @@ class _HomeScreenState extends State<HomeScreen> {
       body: SafeArea(
         child: RefreshIndicator(
           onRefresh: () async {
+            BannerCarousel.clearCache();
             await Future.wait([_load(), app.loadCategories()]);
           },
           child: CustomScrollView(controller: _scroll, slivers: [
+            const SliverToBoxAdapter(child: FestivalStrip()),
             SliverToBoxAdapter(
               child: Container(
                 color: Colors.white,
@@ -144,46 +145,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ]),
               ),
             ),
-            if (banners.isEmpty)
-              SliverToBoxAdapter(
-                child: Container(
-                  margin: const EdgeInsets.fromLTRB(16, 14, 16, 0),
-                  padding: const EdgeInsets.all(18),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(16),
-                    gradient: const LinearGradient(colors: [AppColors.brandDark, AppColors.brand, Color(0xFF2F80ED)]),
-                  ),
-                  child: Row(children: [
-                    Expanded(
-                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        const Text('BUY • SELL • CONNECT', style: TextStyle(color: Colors.white70, fontSize: 11, fontWeight: FontWeight.w800, letterSpacing: 1.5)),
-                        const SizedBox(height: 6),
-                        const Text('Har Deal, Ek Nayi Shuruaat', style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w900)),
-                        const SizedBox(height: 4),
-                        const Text('Post your ad for free in 2 minutes', style: TextStyle(color: Colors.white70, fontSize: 13)),
-                      ]),
-                    ),
-                    Container(
-                      padding: const EdgeInsets.all(8),
-                      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14)),
-                      child: Image.asset('assets/brand/logo_icon.png', height: 56),
-                    ),
-                  ]),
-                ),
-              ),
-            if (banners.isNotEmpty)
-              SliverToBoxAdapter(
-                child: SizedBox(
-                  height: MediaQuery.of(context).size.width * 0.92 / 4 + 12,
-                  child: PageView(
-                    controller: PageController(viewportFraction: 0.92),
-                    children: [
-                      for (final b in banners)
-                        Padding(padding: const EdgeInsets.fromLTRB(4, 12, 4, 0), child: ClipRRect(borderRadius: BorderRadius.circular(12), child: NetImg(b['image']))),
-                    ],
-                  ),
-                ),
-              ),
+            const SliverToBoxAdapter(child: BannerCarousel(placement: 'home_hero')),
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 18, 16, 8),
@@ -196,31 +158,36 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             SliverToBoxAdapter(
               child: SizedBox(
-                height: 102,
+                height: 118,
                 child: app.categories.isEmpty
                     ? const Center(child: CircularProgressIndicator())
                     : ListView.separated(
                         scrollDirection: Axis.horizontal,
                         padding: const EdgeInsets.symmetric(horizontal: 12),
                         itemCount: app.categories.length,
-                        separatorBuilder: (_, _) => const SizedBox(width: 4),
+                        separatorBuilder: (_, _) => const SizedBox(width: 10),
                         itemBuilder: (_, i) {
                           final c = app.categories[i];
-                          return InkWell(
-                            borderRadius: BorderRadius.circular(12),
+                          final image = (c['image'] ?? '').toString();
+                          return GestureDetector(
                             onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => ListingScreen(category: c['slug'], title: c['name']))),
-                            child: SizedBox(
-                              width: 80,
-                              child: Column(children: [
-                                Container(
-                                  width: 58,
-                                  height: 58,
-                                  decoration: BoxDecoration(color: Colors.white, shape: BoxShape.circle, border: Border.all(color: AppColors.border)),
-                                  child: Icon(categoryIcon(c['icon']), color: AppColors.brand, size: 28),
+                            child: TweenAnimationBuilder<double>(
+                              tween: Tween(begin: 0, end: 1),
+                              duration: Duration(milliseconds: 350 + i * 60),
+                              curve: Curves.easeOut,
+                              builder: (_, v, child) => Opacity(opacity: v, child: Transform.translate(offset: Offset(0, 12 * (1 - v)), child: child)),
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(14),
+                                child: SizedBox(
+                                  width: 96,
+                                  child: Stack(fit: StackFit.expand, children: [
+                                    image.isNotEmpty ? NetImg(image) : Container(color: AppColors.brand.withValues(alpha: 0.08)),
+                                    const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x00000000), Color(0xCC000000)]))),
+                                    Positioned(top: 6, left: 6, child: Container(padding: const EdgeInsets.all(5), decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.92), borderRadius: BorderRadius.circular(8)), child: Icon(categoryIcon(c['icon']), size: 16, color: AppColors.brand))),
+                                    Positioned(left: 7, right: 6, bottom: 6, child: Text(c['name'], maxLines: 2, style: const TextStyle(color: Colors.white, fontSize: 11.5, fontWeight: FontWeight.w800, height: 1.15))),
+                                  ]),
                                 ),
-                                const SizedBox(height: 6),
-                                Text(c['name'], maxLines: 2, textAlign: TextAlign.center, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600)),
-                              ]),
+                              ),
                             ),
                           );
                         },
@@ -242,25 +209,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
             ],
-            SliverToBoxAdapter(
-              child: GestureDetector(
-                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PackagesScreen())),
-                child: Container(
-                  margin: const EdgeInsets.fromLTRB(16, 18, 16, 0),
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(gradient: const LinearGradient(colors: [AppColors.ink, AppColors.brand]), borderRadius: BorderRadius.circular(16)),
-                  child: const Row(children: [
-                    Icon(Icons.workspace_premium, color: Color(0xFFFCD34D), size: 36),
-                    SizedBox(width: 12),
-                    Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text('Sell up to 10x faster', style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w900)),
-                      Text('Feature or boost your ad to the top', style: TextStyle(color: Colors.white70, fontSize: 12)),
-                    ])),
-                    Icon(Icons.chevron_right, color: Colors.white),
-                  ]),
-                ),
-              ),
-            ),
+            const SliverToBoxAdapter(child: BannerCarousel(placement: 'home_middle', aspect: 5, padding: EdgeInsets.fromLTRB(16, 18, 16, 0))),
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 10),

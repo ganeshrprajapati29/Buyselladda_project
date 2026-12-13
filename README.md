@@ -72,9 +72,19 @@ The installer is made for servers that already run other sites. It:
 - adds one nginx file for `test.buyselladda.com` only, checks it with `nginx -t` and **reloads** nginx (never restarts it)
 - gets a free SSL certificate with certbot once DNS points to the server
 
+## Integrations (all set from Admin → Integrations, no code changes)
+| Service | What to enter | Status check |
+|---|---|---|
+| **OTP SMS – Fast2SMS** | API key, route (DLT or OTP), Sender ID and DLT template ID | Wallet balance check + "Send test OTP" |
+| **Push – Firebase** | 1) Service account JSON (server) 2) `google-services.json` for package `com.buyselladda.buyselladda` (app) 3) Web `firebaseConfig` + VAPID key (website) | Google token check + "Send test push" |
+| **Google Maps** | API key with Maps Embed, Static Maps and Geocoding APIs enabled | "Test key" |
+| **Email – Hostinger** | Any number of accounts (smtp.hostinger.com, port 465, email + password); choose which one sends OTP, invoices, support replies and campaigns | SMTP login check + "Send test email" |
+
+Banners & ads (home top/middle/bottom, search results, ad page, popup), festival animations, logo and the app splash screen are managed from **Admin → Banners & ads** and **Admin → Logo, splash & festival**. The app reads them on start, so no new APK is needed.
+
 ## Before going live
-- **OTP**: `OTP_DEV_MODE=true` shows the OTP inside the app, so anyone can log in to any number. This is fine for testing only. Connect an SMS provider in `backend/src/routes/auth.js` (`sendSms`) and set `OTP_DEV_MODE=false` in `backend/.env`.
-- **Payments**: "Sell faster" currently marks the package as paid immediately. Plug Razorpay/Paytm into `POST /api/ads/:id/boost` before charging real money.
+- **OTP**: until an SMS provider is connected in Admin → Integrations, `OTP_DEV_MODE=true` shows the OTP on screen (testing only). After connecting Fast2SMS set `OTP_DEV_MODE=false` in `backend/.env` and restart (`pm2 restart buyselladda-api`).
+- **Payments**: switch Admin → Settings → Payment gateway from Test mode to Razorpay and add your keys + webhook.
 - **Mobile**: the release keystore (`mobile/android/app/buyselladda-release.jks` + `mobile/android/key.properties`) is not in git. Keep a safe backup; Play Store updates must be signed with the same key. Build with `flutter build appbundle --dart-define=API_URL=https://test.buyselladda.com`.
 
 ## Credits

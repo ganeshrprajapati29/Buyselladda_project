@@ -21,12 +21,20 @@ class AppProvider extends ChangeNotifier {
   }
 
   Map<String, dynamic> settings = {};
+  bool settingsLoaded = false;
+  bool splashShown = false;
+
+  void markSplashShown() {
+    splashShown = true;
+    notifyListeners();
+  }
 
   Future<void> _loadSettings() async {
     try {
       settings = Map<String, dynamic>.from((await api.get('/settings/public'))['settings']);
-      notifyListeners();
     } catch (_) {}
+    settingsLoaded = true;
+    notifyListeners();
   }
 
   Future<void> _loadLocations() async {

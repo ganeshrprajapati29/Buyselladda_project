@@ -112,7 +112,7 @@ class AccountScreen extends StatelessWidget {
           ),
         ],
         const SizedBox(height: 30),
-        const Center(child: Text('BuySellAdda v1.1.0 · Har Deal, Ek Nayi Shuruaat', style: TextStyle(color: AppColors.muted, fontSize: 12))),
+        const Center(child: Text('BuySellAdda v1.2.0 · Har Deal, Ek Nayi Shuruaat', style: TextStyle(color: AppColors.muted, fontSize: 12))),
         const SizedBox(height: 90),
       ]),
     );

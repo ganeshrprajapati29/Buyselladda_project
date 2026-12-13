@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import '../core/api.dart';
 import '../core/socket.dart';
+import '../core/push.dart';
 
 class AuthProvider extends ChangeNotifier {
   Map<String, dynamic>? user;
@@ -43,6 +44,7 @@ class AuthProvider extends ChangeNotifier {
 
   void _afterLogin() {
     socket.connect();
+    push.register();
     refreshCounts();
     _sub?.cancel();
     _sub = socket.events.listen((e) {
@@ -93,6 +95,7 @@ class AuthProvider extends ChangeNotifier {
   }
 
   Future<void> logout() async {
+    await push.unregister();
     await api.saveToken(null);
     _clear();
   }
