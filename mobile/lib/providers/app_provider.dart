@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../core/api.dart';
+import '../core/locations.dart';
 
 class AppProvider extends ChangeNotifier {
   List<Map<String, dynamic>> categories = [];
@@ -16,7 +17,27 @@ class AppProvider extends ChangeNotifier {
         location = Map<String, String>.from(jsonDecode(s));
       } catch (_) {}
     }
-    await loadCategories();
+    await Future.wait([loadCategories(), _loadLocations(), _loadSettings()]);
+  }
+
+  Map<String, dynamic> settings = {};
+
+  Future<void> _loadSettings() async {
+    try {
+      settings = Map<String, dynamic>.from((await api.get('/settings/public'))['settings']);
+      notifyListeners();
+    } catch (_) {}
+  }
+
+  Future<void> _loadLocations() async {
+    try {
+      final d = await api.get('/locations');
+      final states = (d['states'] as Map).map((k, v) => MapEntry(k.toString(), List<String>.from(v as List)));
+      if (states.isNotEmpty) kStates = states;
+      final pop = (d['popular'] as List? ?? []).map((e) => e['city'].toString()).toList();
+      if (pop.isNotEmpty) kPopular = pop;
+      notifyListeners();
+    } catch (_) {}
   }
 
   Future<void> loadCategories() async {

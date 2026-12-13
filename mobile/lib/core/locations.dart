@@ -1,4 +1,5 @@
-const Map<String, List<String>> kStates = {
+// Replaced at startup with the admin-managed list from /api/locations
+Map<String, List<String>> kStates = {
   'Andhra Pradesh': ['Visakhapatnam', 'Vijayawada', 'Guntur', 'Nellore', 'Tirupati', 'Kurnool'],
   'Assam': ['Guwahati', 'Silchar', 'Dibrugarh', 'Jorhat'],
   'Bihar': ['Patna', 'Gaya', 'Bhagalpur', 'Muzaffarpur', 'Darbhanga'],
@@ -30,4 +31,4 @@ List<Map<String, String>> get kAllCities => [
         for (final c in e.value) {'city': c, 'state': e.key}
     ];
 
-const kPopular = ['Mumbai', 'Delhi', 'Bengaluru', 'Hyderabad', 'Chennai', 'Kolkata', 'Pune', 'Ahmedabad', 'Jaipur', 'Lucknow'];
+List<String> kPopular = ['Mumbai', 'Delhi', 'Bengaluru', 'Hyderabad', 'Chennai', 'Kolkata', 'Pune', 'Ahmedabad', 'Jaipur', 'Lucknow'];

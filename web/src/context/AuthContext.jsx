@@ -33,7 +33,7 @@ export function AuthProvider({ children }) {
     if (!getToken()) return;
     api.get('/auth/me')
       .then(({ data }) => setUser(data.user))
-      .catch(() => setToken(null))
+      .catch((e) => { if (e.response?.status === 401) setToken(null); })
       .finally(() => setLoading(false));
   }, []);
 

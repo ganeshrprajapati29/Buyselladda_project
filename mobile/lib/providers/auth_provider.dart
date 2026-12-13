@@ -21,9 +21,9 @@ class AuthProvider extends ChangeNotifier {
         final d = await api.get('/auth/me');
         user = Map<String, dynamic>.from(d['user']);
         _afterLogin();
-      } catch (_) {
-        await api.saveToken(null);
-      }
+      } on ApiException catch (e) {
+        if (e.status == 401 || e.status == 403) await api.saveToken(null);
+      } catch (_) {}
     }
     ready = true;
     notifyListeners();

@@ -5,7 +5,9 @@ import 'config.dart';
 class ApiException implements Exception {
   final String message;
   final int? status;
-  ApiException(this.message, [this.status]);
+  final String? code;
+  final Map? data;
+  ApiException(this.message, [this.status, this.code, this.data]);
   @override
   String toString() => message;
 }
@@ -60,7 +62,7 @@ class Api {
         await saveToken(null);
         onUnauthorized?.call();
       }
-      throw ApiException(msg, status);
+      throw ApiException(msg, status, data is Map ? data['code']?.toString() : null, data is Map ? data : null);
     }
   }
 

@@ -9,6 +9,7 @@ import '../providers/app_provider.dart';
 import '../providers/auth_provider.dart';
 import '../widgets/common.dart';
 import 'ad_detail_screen.dart';
+import 'premium_screens.dart';
 
 const _maxImages = 12;
 
@@ -222,6 +223,24 @@ class _PostAdFormScreenState extends State<PostAdFormScreen> {
       } else {
         Navigator.of(context).popUntil((r) => r.isFirst);
         Navigator.push(context, MaterialPageRoute(builder: (_) => _PostedScreen(ad: ad)));
+      }
+    } on ApiException catch (e) {
+      if (!mounted) return;
+      if (e.code == 'AD_LIMIT') {
+        final buy = await showDialog<bool>(
+          context: context,
+          builder: (c) => AlertDialog(
+            icon: const Icon(Icons.workspace_premium, color: AppColors.accent, size: 40),
+            title: const Text('Free ad limit reached'),
+            content: Text(e.message),
+            actions: [TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Later')), FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Buy extra ads'))],
+          ),
+        );
+        if (buy == true && mounted) {
+          await Navigator.push(context, MaterialPageRoute(builder: (_) => PackagesScreen(initialTab: 1, categoryId: cat!['_id'])));
+        }
+      } else {
+        toast(context, e.toString(), error: true);
       }
     } catch (e) {
       if (mounted) toast(context, e.toString(), error: true);

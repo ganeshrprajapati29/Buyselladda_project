@@ -7,7 +7,6 @@ const { HttpError } = require('../utils/http');
 const { OTP_DEV_MODE } = require('../config/env');
 
 const limiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 60, standardHeaders: true, legacyHeaders: false });
-router.use(limiter);
 
 const PHONE_RE = /^[6-9]\d{9}$/;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -21,7 +20,7 @@ function authResponse(res, user, status = 200) {
   res.status(status).json({ token: signToken(user), user: user.toPublic() });
 }
 
-router.post('/register', async (req, res) => {
+router.post('/register', limiter, async (req, res) => {
   const { name, email, phone, password } = req.body || {};
   if (!name || String(name).trim().length < 2) throw new HttpError(400, 'Please enter your name');
   if (!email && !phone) throw new HttpError(400, 'Email or phone number is required');
@@ -37,7 +36,7 @@ router.post('/register', async (req, res) => {
   authResponse(res, user, 201);
 });
 
-router.post('/login', async (req, res) => {
+router.post('/login', limiter, async (req, res) => {
   const { identifier, password } = req.body || {};
   if (!identifier || !password) throw new HttpError(400, 'Enter email/phone and password');
   const id = String(identifier).trim().toLowerCase();
@@ -52,7 +51,7 @@ router.post('/login', async (req, res) => {
 
 const { sendOtpSms } = require('../utils/sms');
 
-router.post('/otp/send', async (req, res) => {
+router.post('/otp/send', limiter, async (req, res) => {
   const phone = normalizePhone(req.body?.phone);
   if (!PHONE_RE.test(phone)) throw new HttpError(400, 'Please enter a valid 10 digit mobile number');
   const code = String(crypto.randomInt(100000, 1000000));
@@ -65,7 +64,7 @@ router.post('/otp/send', async (req, res) => {
   res.json({ message: 'OTP sent', ...(!sent && OTP_DEV_MODE ? { devOtp: code } : {}) });
 });
 
-router.post('/otp/verify', async (req, res) => {
+router.post('/otp/verify', limiter, async (req, res) => {
   const phone = normalizePhone(req.body?.phone);
   const code = String(req.body?.otp || '');
   const user = await User.findOne({ phone }).select('+otp.code +otp.expires');

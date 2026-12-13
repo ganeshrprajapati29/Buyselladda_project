@@ -9,6 +9,7 @@ import '../widgets/common.dart';
 import 'listing_screen.dart';
 import 'location_sheet.dart';
 import 'notifications_screen.dart';
+import 'premium_screens.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -20,6 +21,7 @@ class _HomeScreenState extends State<HomeScreen> {
   final _scroll = ScrollController();
   List ads = [];
   List banners = [];
+  List featured = [];
   int page = 1, pages = 1;
   bool loading = true, more = false;
   String? error;
@@ -50,7 +52,12 @@ class _HomeScreenState extends State<HomeScreen> {
       error = null;
     });
     try {
-      final d = await api.get('/ads', {'page': 1, 'limit': 20, if (_city != null) 'city': _city});
+      final r = await Future.wait([
+        api.get('/ads', {'page': 1, 'limit': 20, 'sort': 'latest', 'city': ?_city}),
+        api.get('/ads', {'featured': 'true', 'limit': 12, 'city': ?_city}),
+      ]);
+      final d = r[0];
+      featured = r[1]['ads'] as List;
       ads = d['ads'] as List;
       page = 1;
       pages = (d['pages'] as num).toInt();
@@ -64,7 +71,7 @@ class _HomeScreenState extends State<HomeScreen> {
     if (more || loading || page >= pages) return;
     setState(() => more = true);
     try {
-      final d = await api.get('/ads', {'page': page + 1, 'limit': 20, if (_city != null) 'city': _city});
+      final d = await api.get('/ads', {'page': page + 1, 'limit': 20, 'sort': 'latest', 'city': ?_city});
       ads = [...ads, ...d['ads'] as List];
       page++;
     } catch (_) {}
@@ -218,6 +225,40 @@ class _HomeScreenState extends State<HomeScreen> {
                           );
                         },
                       ),
+              ),
+            ),
+            if (featured.isNotEmpty) ...[
+              const SliverToBoxAdapter(child: Padding(padding: EdgeInsets.fromLTRB(16, 18, 16, 10), child: Row(children: [Icon(Icons.auto_awesome, color: AppColors.accent), SizedBox(width: 6), Text('Featured listings', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800))]))),
+              SliverToBoxAdapter(
+                child: SizedBox(
+                  height: 250,
+                  child: ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    itemCount: featured.length,
+                    separatorBuilder: (_, _) => const SizedBox(width: 10),
+                    itemBuilder: (_, i) => SizedBox(width: 165, child: AdCard(ad: featured[i])),
+                  ),
+                ),
+              ),
+            ],
+            SliverToBoxAdapter(
+              child: GestureDetector(
+                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PackagesScreen())),
+                child: Container(
+                  margin: const EdgeInsets.fromLTRB(16, 18, 16, 0),
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(gradient: const LinearGradient(colors: [AppColors.ink, AppColors.brand]), borderRadius: BorderRadius.circular(16)),
+                  child: const Row(children: [
+                    Icon(Icons.workspace_premium, color: Color(0xFFFCD34D), size: 36),
+                    SizedBox(width: 12),
+                    Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text('Sell up to 10x faster', style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w900)),
+                      Text('Feature or boost your ad to the top', style: TextStyle(color: Colors.white70, fontSize: 12)),
+                    ])),
+                    Icon(Icons.chevron_right, color: Colors.white),
+                  ]),
+                ),
               ),
             ),
             SliverToBoxAdapter(

@@ -23,7 +23,7 @@ export default function App() {
   const [loading, setLoading] = useState(!!getToken());
   const navigate = useNavigate();
 
-  const loadMe = () => api.get('/admin/me').then(({ data }) => setMe(data)).catch(() => { setToken(null); setMe(null); });
+  const loadMe = () => api.get('/admin/me').then(({ data }) => setMe(data)).catch((e) => { if ([401, 403].includes(e.response?.status)) setToken(null); setMe(null); });
 
   useEffect(() => {
     if (!getToken()) return;

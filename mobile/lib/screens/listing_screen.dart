@@ -1,9 +1,12 @@
+import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../core/api.dart';
 import '../core/theme.dart';
 import '../providers/app_provider.dart';
+import '../providers/auth_provider.dart';
+import 'login_screen.dart';
 import '../widgets/ad_card.dart';
 import '../widgets/common.dart';
 
@@ -11,18 +14,22 @@ class ListingScreen extends StatefulWidget {
   final String? category;
   final String? title;
   final bool autofocusSearch;
-  const ListingScreen({super.key, this.category, this.title, this.autofocusSearch = false});
+  final String? initialQuery;
+  final Map<String, String>? initialFilters;
+  const ListingScreen({super.key, this.category, this.title, this.autofocusSearch = false, this.initialQuery, this.initialFilters});
   @override
   State<ListingScreen> createState() => _ListingScreenState();
 }
 
-const _sorts = {'newest': 'Newest first', 'price_asc': 'Price: Low to High', 'price_desc': 'Price: High to Low', 'popular': 'Most viewed'};
+const _sorts = {'newest': 'Featured & newest', 'latest': 'Recently boosted', 'price_asc': 'Price: Low to High', 'price_desc': 'Price: High to Low', 'popular': 'Most viewed'};
 
 class _ListingScreenState extends State<ListingScreen> {
   final _q = TextEditingController();
   final _scroll = ScrollController();
   late String? category = widget.category;
-  Map<String, String> filters = {};
+  late Map<String, String> filters = {...?widget.initialFilters};
+  List suggestions = [];
+  Timer? _debounce;
   String sort = 'newest';
   List ads = [];
   int total = 0, page = 1, pages = 1;
@@ -31,6 +38,7 @@ class _ListingScreenState extends State<ListingScreen> {
   @override
   void initState() {
     super.initState();
+    if (widget.initialQuery != null) _q.text = widget.initialQuery!;
     _scroll.addListener(() {
       if (_scroll.position.pixels > _scroll.position.maxScrollExtent - 400) _loadMore();
     });
@@ -39,6 +47,7 @@ class _ListingScreenState extends State<ListingScreen> {
 
   @override
   void dispose() {
+    _debounce?.cancel();
     _q.dispose();
     _scroll.dispose();
     super.dispose();
@@ -57,8 +66,36 @@ class _ListingScreenState extends State<ListingScreen> {
     };
   }
 
+  void _onType(String v) {
+    _debounce?.cancel();
+    if (v.trim().length < 2) {
+      setState(() => suggestions = []);
+      return;
+    }
+    _debounce = Timer(const Duration(milliseconds: 250), () async {
+      try {
+        final d = await api.get('/ads/meta/suggest', {'q': v.trim()});
+        if (mounted) setState(() => suggestions = [...(d['suggestions'] as List)]);
+      } catch (_) {}
+    });
+  }
+
+  Future<void> _saveSearch() async {
+    final auth = context.read<AuthProvider>();
+    if (!auth.loggedIn) return LoginScreen.open(context);
+    final city = context.read<AppProvider>().location?['city'];
+    final params = {if (_q.text.trim().isNotEmpty) 'q': _q.text.trim(), 'category': ?category, 'city': ?city, ...filters};
+    try {
+      await api.post('/saved-searches', {'label': '${_q.text.trim().isNotEmpty ? _q.text.trim() : (widget.title ?? 'All ads')}${city != null ? ' in $city' : ''}', 'params': params});
+      if (mounted) toast(context, 'Search saved');
+    } catch (e) {
+      if (mounted) toast(context, e.toString(), error: true);
+    }
+  }
+
   Future<void> _load() async {
     setState(() {
+      suggestions = [];
       loading = true;
       searched = true;
     });
@@ -123,6 +160,7 @@ class _ListingScreenState extends State<ListingScreen> {
             autofocus: widget.autofocusSearch,
             textInputAction: TextInputAction.search,
             onSubmitted: (_) => _load(),
+            onChanged: _onType,
             decoration: InputDecoration(
               hintText: widget.title != null ? 'Search in ${widget.title}' : 'Find Cars, Mobiles and more...',
               contentPadding: const EdgeInsets.symmetric(horizontal: 12),
@@ -130,9 +168,18 @@ class _ListingScreenState extends State<ListingScreen> {
             ),
           ),
         ),
-        actions: const [SizedBox(width: 12)],
+        actions: [IconButton(tooltip: 'Save search', onPressed: _saveSearch, icon: const Icon(Icons.bookmark_add_outlined)), const SizedBox(width: 4)],
       ),
       body: Column(children: [
+        if (suggestions.isNotEmpty)
+          Container(
+            color: Colors.white,
+            child: Column(children: [
+              for (final s in suggestions)
+                ListTile(dense: true, leading: const Icon(Icons.search, size: 20), title: Text(s.toString()), onTap: () { _q.text = s.toString(); _load(); }),
+              const Divider(),
+            ]),
+          ),
         Container(
           color: Colors.white,
           padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
@@ -230,6 +277,12 @@ class _FilterSheetState extends State<_FilterSheet> {
               const SizedBox(width: 10),
               Expanded(child: TextField(controller: max, keyboardType: TextInputType.number, inputFormatters: [FilteringTextInputFormatter.digitsOnly], decoration: const InputDecoration(hintText: 'Max ₹'))),
             ]),
+            const SizedBox(height: 20),
+            const Text('Posted', style: TextStyle(fontWeight: FontWeight.w800)),
+            const SizedBox(height: 8),
+            _chips('postedWithin', ['1', '7', '30'], labels: ['24 hours', '7 days', '30 days']),
+            const SizedBox(height: 12),
+            SwitchListTile(contentPadding: EdgeInsets.zero, value: f['featured'] == 'true', onChanged: (v) => setState(() => v ? f['featured'] = 'true' : f.remove('featured')), title: const Text('Featured ads only')),
             if (!widget.isJobs) ...[
               const SizedBox(height: 20),
               const Text('Condition', style: TextStyle(fontWeight: FontWeight.w800)),

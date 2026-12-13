@@ -45,6 +45,18 @@ class AdCard extends StatelessWidget {
                     child: const Text('FEATURED', style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w800)),
                   ),
                 ),
+              if (ad['isUrgent'] == true)
+                Positioned(
+                  left: 8,
+                  top: featured ? 30 : 8,
+                  child: Container(padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2), decoration: BoxDecoration(color: const Color(0xFFDC2626), borderRadius: BorderRadius.circular(4)), child: const Text('URGENT', style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w800))),
+                ),
+              if (images.length > 1)
+                Positioned(
+                  left: 8,
+                  bottom: 8,
+                  child: Container(padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2), decoration: BoxDecoration(color: Colors.black54, borderRadius: BorderRadius.circular(4)), child: Row(children: [const Icon(Icons.photo_camera, size: 11, color: Colors.white), const SizedBox(width: 3), Text('${images.length}', style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w700))])),
+                ),
               if (ad['status'] == 'sold')
                 Container(color: Colors.black45, alignment: Alignment.center, child: const Text('SOLD', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 18))),
               Positioned(

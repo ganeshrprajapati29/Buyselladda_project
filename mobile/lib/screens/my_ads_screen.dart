@@ -4,9 +4,9 @@ import '../core/format.dart';
 import '../core/theme.dart';
 import '../widgets/ad_card.dart';
 import '../widgets/common.dart';
-import '../widgets/sheets.dart';
 import 'ad_detail_screen.dart';
 import 'post_ad_screen.dart';
+import 'premium_screens.dart';
 
 class MyAdsScreen extends StatelessWidget {
   const MyAdsScreen({super.key});
@@ -181,6 +181,10 @@ class _MyAdsListState extends State<_MyAdsList> with AutomaticKeepAliveClientMix
                 ],
               ),
             ]),
+            if (a['isFeatured'] == true && a['featuredUntil'] != null)
+              Padding(padding: const EdgeInsets.only(top: 6), child: Text('Featured till ${dateText(a['featuredUntil'])}', style: const TextStyle(color: AppColors.accent, fontSize: 12, fontWeight: FontWeight.w700))),
+            if (((a['boost'] as Map?)?['remaining'] ?? 0) > 0)
+              Padding(padding: const EdgeInsets.only(top: 4), child: Text('${a['boost']['remaining']} auto boosts left', style: const TextStyle(color: AppColors.brand, fontSize: 12, fontWeight: FontWeight.w700))),
             if (status == 'rejected' && (a['rejectReason'] ?? '').toString().isNotEmpty)
               Padding(padding: const EdgeInsets.only(top: 6), child: Text('Reason: ${a['rejectReason']}', style: const TextStyle(color: Colors.red, fontSize: 12))),
             const Divider(height: 20),
@@ -197,7 +201,8 @@ class _MyAdsListState extends State<_MyAdsList> with AutomaticKeepAliveClientMix
                 FilledButton(
                   style: FilledButton.styleFrom(backgroundColor: AppColors.accent, visualDensity: VisualDensity.compact),
                   onPressed: () async {
-                    if (await showBoostSheet(context, a['_id']) == true) _load();
+                    final ok = await Navigator.push(context, MaterialPageRoute(builder: (_) => SellFasterScreen(ad: a)));
+                    if (ok == true) _load();
                   },
                   child: const Text('Sell faster'),
                 ),

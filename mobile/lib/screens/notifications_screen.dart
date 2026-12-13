@@ -7,6 +7,9 @@ import '../providers/auth_provider.dart';
 import '../widgets/common.dart';
 import 'ad_detail_screen.dart';
 import 'chat_screen.dart';
+import 'premium_screens.dart';
+import 'support_screens.dart';
+import 'my_ads_screen.dart';
 
 class NotificationsScreen extends StatefulWidget {
   const NotificationsScreen({super.key});
@@ -41,6 +44,11 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     final chat = RegExp(r'^/chat/(\w+)').firstMatch(link);
     if (item != null) Navigator.push(context, MaterialPageRoute(builder: (_) => AdDetailScreen(id: item.group(1)!)));
     if (chat != null) Navigator.push(context, MaterialPageRoute(builder: (_) => ChatScreen(id: chat.group(1)!)));
+    final ticket = RegExp(r'^/support/(\w+)').firstMatch(link);
+    if (ticket != null) Navigator.push(context, MaterialPageRoute(builder: (_) => TicketScreen(id: ticket.group(1)!)));
+    if (link == '/orders') Navigator.push(context, MaterialPageRoute(builder: (_) => const OrdersScreen()));
+    if (link == '/packages') Navigator.push(context, MaterialPageRoute(builder: (_) => const PackagesScreen()));
+    if (link == '/my-ads') Navigator.push(context, MaterialPageRoute(builder: (_) => const Scaffold(body: MyAdsScreen())));
   }
 
   @override

@@ -13,6 +13,7 @@ import '../widgets/sheets.dart';
 import 'chat_screen.dart';
 import 'login_screen.dart';
 import 'post_ad_screen.dart';
+import 'premium_screens.dart';
 import 'profile_screen.dart';
 
 class AdDetailScreen extends StatefulWidget {
@@ -209,6 +210,22 @@ class _AdDetailScreenState extends State<AdDetailScreen> {
                 const Spacer(),
                 if (!isOwner)
                   TextButton.icon(
+                    onPressed: () async {
+                      if (!auth.loggedIn) return LoginScreen.open(context);
+                      final ok = await showDialog<bool>(context: context, builder: (c) => AlertDialog(title: Text('Block ${seller['name']}?'), content: const Text("They won't be able to chat with you."), actions: [TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')), TextButton(onPressed: () => Navigator.pop(c, true), child: const Text('Block', style: TextStyle(color: Colors.red)))]));
+                      if (ok != true) return;
+                      try {
+                        final d = await api.post('/users/${seller['_id']}/block');
+                        if (context.mounted) toast(context, d['blocked'] == true ? 'Seller blocked' : 'Seller unblocked');
+                      } catch (e) {
+                        if (context.mounted) toast(context, e.toString(), error: true);
+                      }
+                    },
+                    icon: const Icon(Icons.block, size: 16),
+                    label: const Text('BLOCK', style: TextStyle(fontSize: 12)),
+                  ),
+                if (!isOwner)
+                  TextButton.icon(
                     onPressed: () => auth.loggedIn ? showReportSheet(context, adId: a['_id']) : LoginScreen.open(context),
                     icon: const Icon(Icons.flag_outlined, size: 16),
                     label: const Text('REPORT THIS AD', style: TextStyle(fontSize: 12)),
@@ -254,7 +271,8 @@ class _AdDetailScreenState extends State<AdDetailScreen> {
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(backgroundColor: AppColors.accent),
                         onPressed: () async {
-                          if (await showBoostSheet(context, a['_id']) == true) _load();
+                          final ok = await Navigator.push(context, MaterialPageRoute(builder: (_) => SellFasterScreen(ad: a)));
+                          if (ok == true) _load();
                         },
                         child: const Text('Sell faster'),
                       ),
