@@ -4,6 +4,7 @@ import { BadgeCheck, ChevronLeft, ChevronRight, Crown, MessageCircle, ShieldChec
 import api from '../lib/api';
 import { imgFallback, imgUrl } from '../lib/format';
 import BannerCarousel from '../components/BannerCarousel';
+import PlayBadge from '../components/PlayBadge';
 import { useApp } from '../context/AppContext';
 import { useAuth } from '../context/AuthContext';
 import AdCard, { AdCardSkeleton } from '../components/AdCard';
@@ -152,7 +153,7 @@ export default function Home() {
           </div>
           <div className="flex items-center gap-4 rounded-2xl bg-white/10 p-4">
             <img src="/logo-icon.png" alt="" className="h-16 w-auto rounded-xl bg-white p-2" />
-            <div className="text-sm"><div className="font-bold">Available on Android</div><div className="text-green-50">Ask for the APK or install from Play Store</div></div>
+            <div className="text-sm"><div className="font-bold">Available on Android</div><div className="mb-2 text-green-50">Free download from Google Play</div><PlayBadge /></div>
           </div>
         </div>
       </section>

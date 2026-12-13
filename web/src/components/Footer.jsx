@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Mail, Phone } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { Logo } from './ui';
+import PlayBadge from './PlayBadge';
 
 const SOCIAL = {
   facebook: 'M14 8h3V4h-3c-2.8 0-5 2.2-5 5v2H7v4h2v9h4v-9h3l1-4h-4V9c0-.6.4-1 1-1z',
@@ -51,10 +52,7 @@ export default function Footer() {
                   : <span key={k} className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-slate-400 shadow-sm">{icon}</span>;
               })}
             </div>
-            <a href={settings?.appLinks?.android || '#'} target={settings?.appLinks?.android ? '_blank' : undefined} rel="noreferrer" className="mt-5 inline-flex items-center gap-3 rounded-xl bg-ink px-4 py-2.5 text-white transition hover:bg-black">
-              <svg viewBox="0 0 24 24" className="h-7 w-7"><path fill="#34A853" d="M3.6 2.2 13.4 12l-9.8 9.8c-.4-.2-.6-.6-.6-1.1V3.3c0-.5.2-.9.6-1.1z" /><path fill="#FBBC04" d="m17 15.6-3.6-3.6L17 8.4l4.1 2.3c1.2.7 1.2 1.9 0 2.6z" /><path fill="#EA4335" d="M17 15.6 13.4 12l-9.8 9.8c.4.2.9.2 1.4-.1z" /><path fill="#4285F4" d="M17 8.4 5 2.3c-.5-.3-1-.3-1.4-.1L13.4 12z" /></svg>
-              <span className="leading-tight"><span className="block text-[10px] uppercase text-slate-300">Get it on</span><span className="text-sm font-bold">Google Play</span></span>
-            </a>
+            <PlayBadge className="mt-5" />
             <div className="mt-5 space-y-1.5 text-sm text-slate-600">
               {settings?.supportEmail && <a href={`mailto:${settings.supportEmail}`} className="flex items-center gap-2 hover:text-brand-900"><Mail className="h-4 w-4" />{settings.supportEmail}</a>}
               {settings?.supportPhone && <a href={`tel:${settings.supportPhone}`} className="flex items-center gap-2 hover:text-brand-900"><Phone className="h-4 w-4" />{settings.supportPhone}</a>}

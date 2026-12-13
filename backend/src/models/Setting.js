@@ -10,7 +10,7 @@ const settingSchema = new mongoose.Schema(
     supportPhone: { type: String, default: '' },
     address: { type: String, default: '' },
     social: { facebook: { type: String, default: '' }, instagram: { type: String, default: '' }, twitter: { type: String, default: '' }, youtube: { type: String, default: '' } },
-    appLinks: { android: { type: String, default: '' }, ios: { type: String, default: '' } },
+    appLinks: { android: { type: String, default: 'https://play.google.com/store/apps/details?id=com.buyselladda.app&hl=en_IN' }, ios: { type: String, default: '' } },
 
     // Ad rules
     autoApproveAds: { type: Boolean, default: true },

@@ -94,6 +94,21 @@ async function ensureBaseData() {
   }
   await ensurePackages();
   await ensureContent();
+  const st = await Setting.get();
+  // OTP SMS from server .env (FAST2SMS_API_KEY etc.) when not yet configured in admin
+  if (process.env.FAST2SMS_API_KEY && (st.sms?.provider === 'none' || !st.sms?.fast2smsApiKey)) {
+    st.sms.provider = 'fast2sms';
+    st.sms.fast2smsApiKey = process.env.FAST2SMS_API_KEY.trim();
+    st.sms.fast2smsSenderId = (process.env.FAST2SMS_SENDER_ID || '').trim();
+    st.sms.fast2smsTemplateId = (process.env.FAST2SMS_TEMPLATE_ID || '').trim();
+    st.sms.fast2smsRoute = process.env.FAST2SMS_ROUTE === 'otp' ? 'otp' : 'dlt';
+    const { checkSms } = require('./sms');
+    const r = await checkSms(st).catch(() => ({ status: 'unchecked', message: '' }));
+    st.sms.status = r.status; st.sms.statusMessage = r.message;
+    await st.save();
+    console.log(`OTP SMS: Fast2SMS configured from .env (${r.status}${r.message ? ' - ' + r.message : ''})`);
+  }
+  if (!st.appLinks?.android) { st.appLinks = { ...(st.appLinks?.toObject?.() || {}), android: 'https://play.google.com/store/apps/details?id=com.buyselladda.app&hl=en_IN' }; await st.save(); }
 }
 
 const PACKAGES = [

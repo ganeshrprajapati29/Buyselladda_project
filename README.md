@@ -72,6 +72,12 @@ The installer is made for servers that already run other sites. It:
 - adds one nginx file for `test.buyselladda.com` only, checks it with `nginx -t` and **reloads** nginx (never restarts it)
 - gets a free SSL certificate with certbot once DNS points to the server
 
+## Turn on real OTP SMS (Fast2SMS)
+```bash
+cd /var/www/<app-folder> && bash deploy/setup-otp.sh '<FAST2SMS_API_KEY>' CITGDN 199510
+```
+The key is written only to `backend/.env` on the server (never to git) and the API is restarted.
+
 ## Integrations (all set from Admin → Integrations, no code changes)
 | Service | What to enter | Status check |
 |---|---|---|
