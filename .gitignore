@@ -3,3 +3,7 @@
 /public.old/
 /public.new/
 .admin-password
+
+# built app packages (shared directly, not stored in git)
+*.apk
+*.aab
