@@ -1,5 +1,8 @@
 const { Setting } = require('../models');
 
+// Removes spaces / quotes that often come along when copying the key
+const cleanKey = (k) => String(k || '').trim().replace(/^['"]+|['"]+$/g, '');
+
 /*
  * Sends the OTP SMS through the provider configured in Admin > Integrations > OTP / SMS.
  * Fast2SMS (DLT route) is a Node.js port of the original send_otp.php:
@@ -11,8 +14,9 @@ async function sendOtpSms(phone, code, settings) {
   const sms = s.sms || {};
   try {
     if (sms.provider === 'fast2sms') {
-      if (!sms.fast2smsApiKey) return { sent: false, error: 'Fast2SMS API key missing' };
-      const q = new URLSearchParams({ authorization: sms.fast2smsApiKey, flash: '0', numbers: phone });
+      const key = cleanKey(sms.fast2smsApiKey);
+      if (!key) return { sent: false, error: 'Fast2SMS API key missing' };
+      const q = new URLSearchParams({ authorization: key, flash: '0', numbers: phone });
       if (sms.fast2smsRoute === 'otp') {
         q.set('route', 'otp');
         q.set('variables_values', code);
@@ -22,7 +26,7 @@ async function sendOtpSms(phone, code, settings) {
         q.set('message', sms.fast2smsTemplateId);
         q.set('variables_values', `${code}|`);
       }
-      const res = await fetch(`https://www.fast2sms.com/dev/bulkV2?${q}`, { signal: AbortSignal.timeout(15000) });
+      const res = await fetch(`https://www.fast2sms.com/dev/bulkV2?${q}`, { headers: { authorization: key, 'cache-control': 'no-cache' }, signal: AbortSignal.timeout(15000) });
       const data = await res.json().catch(() => ({}));
       if (data.return === true) return { sent: true };
       const msg = Array.isArray(data.message) ? data.message.join(', ') : data.message || `HTTP ${res.status}`;
@@ -49,10 +53,12 @@ async function checkSms(s) {
   const sms = s.sms || {};
   if (sms.provider === 'none') return { status: 'not_configured', message: 'Test mode: OTP is shown on screen' };
   if (sms.provider === 'fast2sms') {
-    if (!sms.fast2smsApiKey) return { status: 'error', message: 'API key missing' };
+    const key = cleanKey(sms.fast2smsApiKey);
+    if (!key) return { status: 'error', message: 'API key missing' };
     if (sms.fast2smsRoute === 'dlt' && (!sms.fast2smsSenderId || !sms.fast2smsTemplateId)) return { status: 'error', message: 'Sender ID and DLT template ID are required for DLT route' };
     try {
-      const r = await fetch(`https://www.fast2sms.com/dev/wallet?authorization=${encodeURIComponent(sms.fast2smsApiKey)}`, { signal: AbortSignal.timeout(15000) });
+      // Fast2SMS wallet API expects the key in the "authorization" header
+      const r = await fetch('https://www.fast2sms.com/dev/wallet', { method: 'POST', headers: { authorization: key, 'cache-control': 'no-cache' }, signal: AbortSignal.timeout(15000) });
       const d = await r.json().catch(() => ({}));
       if (d.return === true) return { status: 'connected', message: `Connected. Wallet balance ₹${d.wallet}` };
       return { status: 'error', message: Array.isArray(d.message) ? d.message.join(', ') : d.message || `HTTP ${r.status}` };

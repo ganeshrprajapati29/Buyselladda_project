@@ -29,7 +29,7 @@ function errorHandler(err, _req, res, _next) {
 
   if (status >= 500) console.error(err);
   res.status(status).json({
-    message: status >= 500 && NODE_ENV === 'production' ? 'Internal server error' : message,
+    message: status === 500 && !err.status && NODE_ENV === 'production' ? 'Internal server error' : message,
     ...(err.code && typeof err.code === 'string' ? { code: err.code } : {}),
     ...(err.extra ? err.extra : {}),
   });
