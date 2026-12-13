@@ -26,7 +26,8 @@ async function sendOtpSms(phone, code, settings) {
         q.set('message', sms.fast2smsTemplateId);
         q.set('variables_values', `${code}|`);
       }
-      const res = await fetch(`https://www.fast2sms.com/dev/bulkV2?${q}`, { headers: { authorization: key, 'cache-control': 'no-cache' }, signal: AbortSignal.timeout(15000) });
+      // exactly the same request as send_otp.php (key in the query string, plain GET)
+      const res = await fetch(`https://www.fast2sms.com/dev/bulkV2?${q}`, { signal: AbortSignal.timeout(15000) });
       const data = await res.json().catch(() => ({}));
       if (data.return === true) return { sent: true };
       const msg = Array.isArray(data.message) ? data.message.join(', ') : data.message || `HTTP ${res.status}`;
@@ -57,9 +58,15 @@ async function checkSms(s) {
     if (!key) return { status: 'error', message: 'API key missing' };
     if (sms.fast2smsRoute === 'dlt' && (!sms.fast2smsSenderId || !sms.fast2smsTemplateId)) return { status: 'error', message: 'Sender ID and DLT template ID are required for DLT route' };
     try {
-      // Fast2SMS wallet API expects the key in the "authorization" header
-      const r = await fetch('https://www.fast2sms.com/dev/wallet', { method: 'POST', headers: { authorization: key, 'cache-control': 'no-cache' }, signal: AbortSignal.timeout(15000) });
-      const d = await r.json().catch(() => ({}));
+      // Wallet balance check (no SMS is sent). Same style as the PHP code: key in the query string
+      let r = await fetch(`https://www.fast2sms.com/dev/wallet?authorization=${encodeURIComponent(key)}`, { signal: AbortSignal.timeout(15000) });
+      let d = await r.json().catch(() => ({}));
+      if (d.return !== true) {
+        // some accounts only accept the key in the "authorization" header
+        r = await fetch('https://www.fast2sms.com/dev/wallet', { method: 'POST', headers: { authorization: key }, signal: AbortSignal.timeout(15000) });
+        const d2 = await r.json().catch(() => ({}));
+        if (d2.return === true) d = d2;
+      }
       if (d.return === true) return { status: 'connected', message: `Connected. Wallet balance ₹${d.wallet}` };
       return { status: 'error', message: Array.isArray(d.message) ? d.message.join(', ') : d.message || `HTTP ${r.status}` };
     } catch (e) {
