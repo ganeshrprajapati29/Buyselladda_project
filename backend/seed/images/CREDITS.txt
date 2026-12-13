@@ -104,3 +104,308 @@ catservices-1.jpg: "Electrician repairing a fun.jpg" by Kwamitsey, CC BY 4.0, ht
 catservices-2.jpg: "Electrician repairing a fun 4.jpg" by Kwamitsey, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Electrician_repairing_a_fun_4.jpg
 catfashion-1.jpg: "Interior sports clothing store Cala Millor.jpg" by Steffen Mokosch, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Interior_sports_clothing_store_Cala_Millor.jpg
 catfashion-2.jpg: "Clothing store interior Son Moro Cala Millor.jpg" by Steffen Mokosch, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Clothing_store_interior_Son_Moro_Cala_Millor.jpg
+
+acrepair-2.jpg: "379th ECES HVAC technicians combat rising temperatures (8502255).jpg" by U.S. Air Force AFCENT by Airman 1st Class Derrick Bole, Public domain, https://commons.wikimedia.org/wiki/File:379th_ECES_HVAC_technicians_combat_rising_temperatures_(8502255).jpg
+acrepair-3.jpg: "Fajar Al Eman AC Cooling Experts kuwait (1).jpg" by Fajaralemanco, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Fajar_Al_Eman_AC_Cooling_Experts_kuwait_(1).jpg
+almirah-1.jpg: "Heiligengrabe, Kloster Stift zum Heiligengrabe, Abtei, Appartement im Dormitorium -- 2017 -- 7254-60.jpg" by Dietmar Rabich, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Heiligengrabe,_Kloster_Stift_zum_Heiligengrabe,_Abtei,_Appartement_im_Dormitorium_--_2017_--_7254-60.jpg
+alto-3.jpg: "Maruti-suzuki-alto-lx.jpg" by Microrao, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Maruti-suzuki-alto-lx.jpg
+alto-4.jpg: "Maruti Suzuki - Alto 800 LXi.JPG" by Biswarup Ganguly, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Maruti_Suzuki_-_Alto_800_LXi.JPG
+apache-1.jpg: "TVS Apache RTR 125 LC 2027.jpg" by 802xr, CC BY 4.0, https://commons.wikimedia.org/wiki/File:TVS_Apache_RTR_125_LC_2027.jpg
+apache-2.jpg: "TVS Apache RTR 160 4V (53416).jpg" by Gannu03, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:TVS_Apache_RTR_160_4V_(53416).jpg
+apache-3.jpg: "TVS Apache RTR 160 4V.jpg" by Ganesh Mohan T, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:TVS_Apache_RTR_160_4V.jpg
+apache-4.jpg: "TVS Apache RTR 180 1st gen (2008-2012).jpg" by Anand7954, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:TVS_Apache_RTR_180_1st_gen_(2008-2012).jpg
+aptbuilding-1.jpg: "Mumbai posh building society.jpg" by Yourusernamewillbepublic2, CC0, https://commons.wikimedia.org/wiki/File:Mumbai_posh_building_society.jpg
+aptbuilding-2.jpg: "An old Apartment building in Andheri East.jpg" by iMahesh, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:An_old_Apartment_building_in_Andheri_East.jpg
+aptbuilding-3.jpg: "Buildings in mumbai.jpg" by Jishnu12684, CC0, https://commons.wikimedia.org/wiki/File:Buildings_in_mumbai.jpg
+aptbuilding-4.jpg: "Galaxy Apartment, Salman Khan House.jpg" by Kushared, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Galaxy_Apartment,_Salman_Khan_House.jpg
+badminton-1.jpg: "Rachetă de badminton şi fluturaş.jpg" by Vladimir Maftei, http://www.enciclopedie.info/, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Rachet%C4%83_de_badminton_%C5%9Fi_flutura%C5%9F.jpg
+beagle-1.jpg: "Beagle in Viroinval (DSC04556).jpg" by Trougnouf (Benoit Brummer), CC BY 4.0, https://commons.wikimedia.org/wiki/File:Beagle_in_Viroinval_(DSC04556).jpg
+beagle-2.jpg: "Beagle sleeping in Hautmont (DSC07212).jpg" by Trougnouf (Benoit Brummer), CC BY 4.0, https://commons.wikimedia.org/wiki/File:Beagle_sleeping_in_Hautmont_(DSC07212).jpg
+beagle-4.jpg: "Beagle at the dog park.jpg" by Slyronit, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Beagle_at_the_dog_park.jpg
+bed2-1.jpg: "Moss Lee Grange Bed & Breakfast - Deluxe Double En-Suite Bedroom.jpg" by Mossleegrange, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Moss_Lee_Grange_Bed_%26_Breakfast_-_Deluxe_Double_En-Suite_Bedroom.jpg
+bed2-2.jpg: "Moss Lee Grange Bed & Breakfast - Deluxe Double En-Suite Bedroom 1.jpg" by Mossleegrange, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Moss_Lee_Grange_Bed_%26_Breakfast_-_Deluxe_Double_En-Suite_Bedroom_1.jpg
+bed2-3.jpg: "GD 廣東 Guangdong 河源市 HeYuan 越王大道 YueWang Avenue Double Tree by Hilton Hotel bedroom April 2026 N13P 01.jpg" by LANENWM Meso Amermbalin, CC0, https://commons.wikimedia.org/wiki/File:GD_%E5%BB%A3%E6%9D%B1_Guangdong_%E6%B2%B3%E6%BA%90%E5%B8%82_HeYuan_%E8%B6%8A%E7%8E%8B%E5%A4%A7%E9%81%93_YueWang_Avenue_Double_Tree_by_Hilton_Hotel_bedroom_April_2026_N13P_01.jpg
+bed2-4.jpg: "Bedroom with marine puzzles on wall.jpg" by aismallard, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Bedroom_with_marine_puzzles_on_wall.jpg
+bedroom-1.jpg: "Bedroom, Interior of apartment in Brisbane, 2025, 02.jpg" by Chris Olszewski, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Bedroom,_Interior_of_apartment_in_Brisbane,_2025,_02.jpg
+bedroom-2.jpg: "Bedroom, Interior of apartment in Brisbane, 2025, 01.jpg" by Chris Olszewski, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Bedroom,_Interior_of_apartment_in_Brisbane,_2025,_01.jpg
+bedroom-3.jpg: "Bedroom of 1940s-style apartment at Nordiska museet.jpg" by JIP, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Bedroom_of_1940s-style_apartment_at_Nordiska_museet.jpg
+bedroom-4.jpg: "2007-02-26 apartment bedroom (on display) in Zuoying District, Kaohsiung.jpg" by Joe Lewis, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:2007-02-26_apartment_bedroom_(on_display)_in_Zuoying_District,_Kaohsiung.jpg
+biketyre-1.jpg: "Dunlop TT100 tyre.JPG" by meriden.triumph, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Dunlop_TT100_tyre.JPG
+biketyre-2.jpg: "Tires for motorcycle racing (3).jpg" by Cjp24, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Tires_for_motorcycle_racing_(3).jpg
+biketyre-3.jpg: "Tires for Superbike motorcycles.jpg" by Cjp24, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Tires_for_Superbike_motorcycles.jpg
+biketyre-4.jpg: "Tires for motorcycle racing.jpg" by Cjp24, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Tires_for_motorcycle_racing.jpg
+bolero-1.jpg: "Mahindra Bolero ZLX.jpg" by RaNK001, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Mahindra_Bolero_ZLX.jpg
+bolero-2.jpg: "Mahindra Bolero Pik-Up.jpg" by Oleg Yunakov, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Mahindra_Bolero_Pik-Up.jpg
+bolero-3.jpg: "Mahindra Bolero Camper Front.JPG" by Ominae, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Mahindra_Bolero_Camper_Front.JPG
+bolero-4.jpg: "Mahindra Bolero GLX Rear.JPG" by Ominae, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Mahindra_Bolero_GLX_Rear.JPG
+bookshelf-1.jpg: "Part of a bookshelf containing books by Aristotle (1).jpg" by Roman Eisele, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Part_of_a_bookshelf_containing_books_by_Aristotle_(1).jpg
+bookshelf-2.jpg: "Bookshelf Prunksaal OeNB Vienna AT matl00786ch.jpg" by Matl, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Bookshelf_Prunksaal_OeNB_Vienna_AT_matl00786ch.jpg
+bookshelf-3.jpg: "Part of a bookshelf containing books by ancient philosophers (1.1).jpg" by Roman Eisele, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Part_of_a_bookshelf_containing_books_by_ancient_philosophers_(1.1).jpg
+bookshelf-4.jpg: "Bookshelf of Sanko Library 1.jpg" by Eugene Ormandy, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Bookshelf_of_Sanko_Library_1.jpg
+brezza-1.jpg: "2016 Suzuki Vitara Brezza ZDi+ 1.3 YFB1S (20160821).jpg" by オーバードライブ83, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2016_Suzuki_Vitara_Brezza_ZDi%2B_1.3_YFB1S_(20160821).jpg
+brezza-2.jpg: "Maruti Suzuki's Vitara Brezza ZDi Plus compact SUV (Ank Kumar, Infosys Limited) 01.jpg" by Ank Kumar, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Maruti_Suzuki%27s_Vitara_Brezza_ZDi_Plus_compact_SUV_(Ank_Kumar,_Infosys_Limited)_01.jpg
+brezza-3.jpg: "Maruti Suzuki's Vitara Brezza ZDi Plus compact SUV (Ank Kumar, Infosys Limited) 02.jpg" by Ank Kumar, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Maruti_Suzuki%27s_Vitara_Brezza_ZDi_Plus_compact_SUV_(Ank_Kumar,_Infosys_Limited)_02.jpg
+brezza-4.jpg: "Maruti Vitara Brezza.jpg" by NISHANT NANU 2, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Maruti_Vitara_Brezza.jpg
+budgie-2.jpg: "Melopsittacus undulatus - Vogelpark Steinen 02.jpg" by H. Zell, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Melopsittacus_undulatus_-_Vogelpark_Steinen_02.jpg
+budgie-3.jpg: "Melopsittacus undulatus mex180102p6.jpg" by Carlos Valenzuela, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Melopsittacus_undulatus_mex180102p6.jpg
+budgie-4.jpg: "Melopsittacus undulatus mex180102.jpg" by Carlos Valenzuela, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Melopsittacus_undulatus_mex180102.jpg
+bus-2.jpg: "Force Traveller, Leh-Manali Highway.jpg" by Yann Forget, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Force_Traveller,_Leh-Manali_Highway.jpg
+bus-3.jpg: "Force Traveller Luxury.jpg" by वंपायर;Cropped, minor redrawings, and levels adjusted by uploader Mr.choppers, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Force_Traveller_Luxury.jpg
+bus-4.jpg: "Force Motors - Traveller 26 - Agra 2014-05-14 4222.JPG" by Biswarup Ganguly, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Force_Motors_-_Traveller_26_-_Agra_2014-05-14_4222.JPG
+carrom-1.jpg: "Carrom Board.JPG" by Vineetmbbs, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Carrom_Board.JPG
+carrom-3.jpg: "Carrom board.jpg" by Matthew Mayer, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Carrom_board.jpg
+carrom-4.jpg: "Carrom yellow.jpg" by Doug Coldwell, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Carrom_yellow.jpg
+charger-3.jpg: "Micro USB phone charger.jpg" by Reinraum, Public domain, https://commons.wikimedia.org/wiki/File:Micro_USB_phone_charger.jpg
+charger-4.jpg: "Three USB Phone Chargers.jpg" by Jonatan Svensson Glad, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Three_USB_Phone_Chargers.jpg
+ciaz-1.jpg: "2021 Maruti Suzuki Ciaz Alpha Smart Hybrid.jpg" by Cars 4 You, CC BY 3.0, https://commons.wikimedia.org/wiki/File:2021_Maruti_Suzuki_Ciaz_Alpha_Smart_Hybrid.jpg
+ciaz-2.jpg: "Maruti Ciaz 2017.jpg" by Alishahessle, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Maruti_Ciaz_2017.jpg
+ciaz-3.jpg: "Suzuki Alivio.jpg" by Rutger van der Maar, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Suzuki_Alivio.jpg
+ciaz-4.jpg: "2016-2017 Suzuki Ciaz GLX 1.4 VC41S (20210922).jpg" by オーバードライブ83, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2016-2017_Suzuki_Ciaz_GLX_1.4_VC41S_(20210922).jpg
+clock-2.jpg: "Matthew Norman carriage clock.jpg" by Petar Milošević, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Matthew_Norman_carriage_clock.jpg
+clock-4.jpg: "Wall clock quartz.jpg" by Sridhar Rao, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Wall_clock_quartz.jpg
+coins-1.jpg: "Coin collection.jpg" by Anemonemma, Generalissima, 3df, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Coin_collection.jpg
+crib-1.jpg: "Baby bed 2010.jpg" by קרלוס הגדול, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Baby_bed_2010.jpg
+crib-4.jpg: "Baby Crib (49935766018).jpg" by Ajay Suresh from New York, NY, USA, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Baby_Crib_(49935766018).jpg
+dell-4.jpg: "Dell Laptop.jpg" by Allan Kibe, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Dell_Laptop.jpg
+diningset-1.jpg: "Wright dining table - HNT.jpg" by Eric Polk, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Wright_dining_table_-_HNT.jpg
+diningset-3.jpg: "View of the "Lost Dining Table and Chairs" in Eltham Palace - geograph.org.uk - 5797282.jpg" by Robert Lamb, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:View_of_the_%22Lost_Dining_Table_and_Chairs%22_in_Eltham_Palace_-_geograph.org.uk_-_5797282.jpg
+diningset-4.jpg: "Vihorlat Museum in Humenné - History and art history permanent exhibition - Kitchen and dining hall furniture exhibit room - Dining table, chairs, candlesticks on the wall, cupboard and painting (September 2026).jpg" by ZemplinTemplar, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Vihorlat_Museum_in_Humenn%C3%A9_-_History_and_art_history_permanent_exhibition_-_Kitchen_and_dining_hall_furniture_exhibit_room_-_Dining_table,_chairs,_candlesticks_on_the_wall,_cupboard_and_painting_(September_2026).jpg
+dogfood-1.jpg: "Large Dog food bowl.jpg" by Ohiopetwatch, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Large_Dog_food_bowl.jpg
+dogfood-2.jpg: "Dog Food (208810939).jpg" by chrismetcalfTV, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Dog_Food_(208810939).jpg
+dominar-1.jpg: "Dominar 400.jpg" by Ganesh Mohan T, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Dominar_400.jpg
+dominar-2.jpg: "DOMINAR 400 naked cruiser img1.jpg" by Cppfront, CC0, https://commons.wikimedia.org/wiki/File:DOMINAR_400_naked_cruiser_img1.jpg
+dominar-3.jpg: "DOMINAR 400 naked cruiser img3.jpg" by Cppfront, CC0, https://commons.wikimedia.org/wiki/File:DOMINAR_400_naked_cruiser_img3.jpg
+dominar-4.jpg: "DOMINAR 400 naked cruiser img2.jpg" by Cppfront, CC0, https://commons.wikimedia.org/wiki/File:DOMINAR_400_naked_cruiser_img2.jpg
+drone-1.jpg: "2015 Dron DJI Phantom 3 Advanced.JPG" by Jacek Halicki, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2015_Dron_DJI_Phantom_3_Advanced.JPG
+drone-2.jpg: "Quadcopter Drone in flight.jpg" by Project Kei, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Quadcopter_Drone_in_flight.jpg
+dslr-1.jpg: "Canon EOS 7D DSLR body back.jpg" by Lucasbosch, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Canon_EOS_7D_DSLR_body_back.jpg
+dslr-2.jpg: "Canon EOS 7D DSLR body front.jpg" by Lucasbosch, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Canon_EOS_7D_DSLR_body_front.jpg
+dslr-3.jpg: "Canon EOS 7D DSLR body front cap.jpg" by Lucasbosch, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Canon_EOS_7D_DSLR_body_front_cap.jpg
+dslr-4.jpg: "EOS 650D.jpg" by FuFu Wolf, CC BY 2.0, https://commons.wikimedia.org/wiki/File:EOS_650D.jpg
+dumbbells-1.jpg: "Colorful pile of dumbbells at the gym 2.jpg" by Ser Amantio di Nicolao, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Colorful_pile_of_dumbbells_at_the_gym_2.jpg
+dumbbells-2.jpg: "Gym Dumbbells For Working Out (193383405).jpeg" by Sterling, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Gym_Dumbbells_For_Working_Out_(193383405).jpeg
+dumbbells-3.jpg: "Colorful pile of dumbbells at the gym.jpg" by Ser Amantio di Nicolao, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Colorful_pile_of_dumbbells_at_the_gym.jpg
+dzire-1.jpg: "Maruti Suzuki Dzire VXi VVT - Subcompact Car - Kolkata 2018-01-17 7574.JPG" by Biswarup Ganguly, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Maruti_Suzuki_Dzire_VXi_VVT_-_Subcompact_Car_-_Kolkata_2018-01-17_7574.JPG
+dzire-2.jpg: "Maruti Suzuki Swift Dzire (cropped).jpg" by Aman Gupta, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Maruti_Suzuki_Swift_Dzire_(cropped).jpg
+dzire-3.jpg: "Maruti Suzuki Dzire VXi VVT.JPG" by Biswarup Ganguly, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Maruti_Suzuki_Dzire_VXi_VVT.JPG
+dzire-4.jpg: "Maruti Suzuki Dzire VXi VVT (rear).JPG" by Biswarup Ganguly, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Maruti_Suzuki_Dzire_VXi_VVT_(rear).JPG
+earbuds-1.jpg: "Bose QuietComfort 25 Acoustic Noise Cancelling Headphones with Carry Case.jpg" by Florian Fuchs, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Bose_QuietComfort_25_Acoustic_Noise_Cancelling_Headphones_with_Carry_Case.jpg
+earbuds-2.jpg: "ActiveSound wireless earbuds by Hykker (POJM200483).jpg" by Warszawska róg Szerokiej w Tomaszowie Mazowieckim, w województwie łódzkim, PL, EU, Public domain, https://commons.wikimedia.org/wiki/File:ActiveSound_wireless_earbuds_by_Hykker_(POJM200483).jpg
+earbuds-4.jpg: "Yamaha TW-E3A Earbuds Customize, Japan; April 2021 (01).jpg" by MIKI Yoshihito. (#mikiyoshihito), CC BY 2.0, https://commons.wikimedia.org/wiki/File:Yamaha_TW-E3A_Earbuds_Customize,_Japan;_April_2021_(01).jpg
+ecosport-1.jpg: "2018 Ford Ecosport ST-Line TDCi 1.5.jpg" by Vauxford, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2018_Ford_Ecosport_ST-Line_TDCi_1.5.jpg
+ecosport-2.jpg: "Ford EcoSport dashboard.jpg" by Mike-fiesta, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Ford_EcoSport_dashboard.jpg
+ecosport-3.jpg: "Ford EcoSport Sollers.jpg" by Mike-fiesta, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Ford_EcoSport_Sollers.jpg
+ecosport-4.jpg: "Ford EcoSport interior 2.jpg" by Mike-fiesta, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Ford_EcoSport_interior_2.jpg
+electrician-3.jpg: "Electrician Working.jpg" by photo taken by flickr user editor B, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Electrician_Working.jpg
+ertiga-1.jpg: "Maruti Suzuki Ertiga(2).jpg" by Akashpbrahmavar, CC0, https://commons.wikimedia.org/wiki/File:Maruti_Suzuki_Ertiga(2).jpg
+ertiga-2.jpg: "Maruti Suzuki Ertiga(1).jpg" by Akashpbrahmavar, CC0, https://commons.wikimedia.org/wiki/File:Maruti_Suzuki_Ertiga(1).jpg
+ertiga-3.jpg: "Maruti Suzuki Ertiga(3).jpg" by Akashpbrahmavar, CC0, https://commons.wikimedia.org/wiki/File:Maruti_Suzuki_Ertiga(3).jpg
+ertiga-4.jpg: "2022 Maruti Suzuki Ertiga LXi.jpg" by Ramakrishna Mission Vidyapith, Public domain, https://commons.wikimedia.org/wiki/File:2022_Maruti_Suzuki_Ertiga_LXi.jpg
+exbike-2.jpg: "Hicc - exercise bike.jpg" by Mrs Lee, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Hicc_-_exercise_bike.jpg
+farmland-1.jpg: "Agricultural land in India.jpg" by MeriPyaariPrakriti, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Agricultural_land_in_India.jpg
+farmland-2.jpg: "Plowing the land in India - modern and traditional.jpg" by Phil Bus, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Plowing_the_land_in_India_-_modern_and_traditional.jpg
+farmland-3.jpg: "Indian farmer standing with two bullocks in an agricultural field in a village in Raichur, Karnataka.jpg" by Nanditha Gogate, WELL Labs, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Indian_farmer_standing_with_two_bullocks_in_an_agricultural_field_in_a_village_in_Raichur,_Karnataka.jpg
+football-4.jpg: "Just a soccer ball (34782492153).jpg" by bluesbby from Mountain View, USA, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Just_a_soccer_ball_(34782492153).jpg
+fridge2-1.jpg: "Freezer door open on refrigerator in home kitchen in New Orleans, March 2025.jpg" by Infrogmation of New Orleans, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Freezer_door_open_on_refrigerator_in_home_kitchen_in_New_Orleans,_March_2025.jpg
+galaxytab-1.jpg: "Samsung Galaxy Tab S8 Ultra.jpg" by Dylan240, CC0, https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_Tab_S8_Ultra.jpg
+galaxytab-2.jpg: "Samsung Galaxy Tab GT-P1000-7431.jpg" by Raimond Spekking, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_Tab_GT-P1000-7431.jpg
+galaxytab-3.jpg: "Samsung Galaxy Tab GT-P1000-7430.jpg" by Raimond Spekking, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_Tab_GT-P1000-7430.jpg
+galaxytab-4.jpg: "Samsung Galaxy Tab GT-P1000-7433.jpg" by Raimond Spekking, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_Tab_GT-P1000-7433.jpg
+golden-1.jpg: "Dülmen, Hausdülmen, Golden Retriever -- 2022 -- 5945.jpg" by Dietmar Rabich, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Hausd%C3%BClmen,_Golden_Retriever_--_2022_--_5945.jpg
+golden-2.jpg: "Golden retriever gnawing at the farmer's market.jpg" by Grendelkhan, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Golden_retriever_gnawing_at_the_farmer%27s_market.jpg
+golden-3.jpg: "A Golden Retriever-9 (Barras).JPG" by Barras, CC BY 3.0, https://commons.wikimedia.org/wiki/File:A_Golden_Retriever-9_(Barras).JPG
+gsd-2.jpg: "20110425 German Shepherd Dog 8505.jpg" by Jakub Hałun, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:20110425_German_Shepherd_Dog_8505.jpg
+gsd-3.jpg: "German-Shepherd-dog-rainbow-shake.jpg" by Kreuzschnabel, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:German-Shepherd-dog-rainbow-shake.jpg
+gsd-4.jpg: "German shepherd enjoying the sun.jpg" by PROPOLI87, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:German_shepherd_enjoying_the_sun.jpg
+handbag-3.jpg: "Handbags (ST660 5 03) - Kostuum Accessoire - MoMu Antwerp.jpg" by Unknown, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Handbags_(ST660_5_03)_-_Kostuum_Accessoire_-_MoMu_Antwerp.jpg
+handbag-4.jpg: "Handbags (ST660 5 01) - Kostuum Accessoire - MoMu Antwerp.jpg" by Unknown, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Handbags_(ST660_5_01)_-_Kostuum_Accessoire_-_MoMu_Antwerp.jpg
+hdd-1.jpg: "Seagate ST33232A hard disk inner view.jpg" by Eric Gaba (Sting - fr:Sting) This image was created with CombineZP by 11 ( It was created out of 11 single images.)., CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Seagate_ST33232A_hard_disk_inner_view.jpg
+hdd-2.jpg: "2019 Rozebrane dyski twarde.jpg" by Jacek Halicki, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2019_Rozebrane_dyski_twarde.jpg
+hdd-3.jpg: "35-Desktop-Hard-Drive.jpg" by Evan-Amos, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:35-Desktop-Hard-Drive.jpg
+hostel-1.jpg: "Twin room in a German youth hostel with single beds and wardrobe B.jpg" by Profpcde, CC0, https://commons.wikimedia.org/wiki/File:Twin_room_in_a_German_youth_hostel_with_single_beds_and_wardrobe_B.jpg
+hostel-2.jpg: "Twin room in a German youth hostel with single beds and wardrobe A.jpg" by Profpcde, CC0, https://commons.wikimedia.org/wiki/File:Twin_room_in_a_German_youth_hostel_with_single_beds_and_wardrobe_A.jpg
+hostel-3.jpg: "Hostel 6-bed dorm room, Kuching, Malaysia.jpg" by Sgroey, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Hostel_6-bed_dorm_room,_Kuching,_Malaysia.jpg
+hostel-4.jpg: "IITB Hostel room in hostel 1.JPG" by Prateek Karandikar, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:IITB_Hostel_room_in_hostel_1.JPG
+i20-1.jpg: "Hyundai i20 1.4 Plus 2020 (49848492457).jpg" by RL GNZLZ from Chile, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Hyundai_i20_1.4_Plus_2020_(49848492457).jpg
+i20-2.jpg: "2020 Hyundai i20 1.2 MPI (BC3).jpg" by Rutger van der Maar, CC BY 2.0, https://commons.wikimedia.org/wiki/File:2020_Hyundai_i20_1.2_MPI_(BC3).jpg
+i20-3.jpg: "Hyundai i20 Active.jpg" by Rutger van der Maar, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Hyundai_i20_Active.jpg
+i20-4.jpg: "Hyundai i20 (BC3) IMG 3552.jpg" by Alexander Migl, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Hyundai_i20_(BC3)_IMG_3552.jpg
+jawa-1.jpg: "Jawa 42 Bobber (India) 2025.jpg" by Gpkp, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Jawa_42_Bobber_(India)_2025.jpg
+jawa-2.jpg: "Jawa 42 bike - Classic Legends.jpg" by Sir Tragedy, CC0, https://commons.wikimedia.org/wiki/File:Jawa_42_bike_-_Classic_Legends.jpg
+jupiter-1.jpg: "TVS Jupiter Scooter.jpg" by SnapMeUp, CC BY 4.0, https://commons.wikimedia.org/wiki/File:TVS_Jupiter_Scooter.jpg
+jupiter-2.jpg: "Scooter 1.jpg" by Gausanchennai, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Scooter_1.jpg
+jupiter-3.jpg: "Scooter 3.jpg" by Gausanchennai, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Scooter_3.jpg
+kidcycle-4.jpg: "Moscow 2025-08-10 bicycle race, riders-children 03.jpg" by Retired electrician, CC0, https://commons.wikimedia.org/wiki/File:Moscow_2025-08-10_bicycle_race,_riders-children_03.jpg
+kitchenint-1.jpg: "Modular Kitchen Design - Picker Online.jpg" by Pixabay, CC0, https://commons.wikimedia.org/wiki/File:Modular_Kitchen_Design_-_Picker_Online.jpg
+kitchenint-2.jpg: "Modular Kitchen.jpg" by Riverview Homes, Inc., CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Modular_Kitchen.jpg
+kwid-1.jpg: "Renault Kwid 2017 in Montevideo (front).jpg" by NaBUru38, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Renault_Kwid_2017_in_Montevideo_(front).jpg
+kwid-2.jpg: "Renault KWID RXT(O).jpg" by Aswïn KP, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Renault_KWID_RXT(O).jpg
+kwid-3.jpg: "Renault Kwid (53343921268).jpg" by Jason Lawrence from New York, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Renault_Kwid_(53343921268).jpg
+kwid-4.jpg: "Renault Kwid (53343921273).jpg" by Jason Lawrence from New York, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Renault_Kwid_(53343921273).jpg
+lehenga-1.jpg: "A-store-person-showcases-a-lehenga.jpg" by Siddharth Srivastava, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:A-store-person-showcases-a-lehenga.jpg
+lehenga-3.jpg: "Hasseen2.jpg" by Chemical Engineer, Public domain, https://commons.wikimedia.org/wiki/File:Hasseen2.jpg
+lehenga-4.jpg: "Navratri garba at Ambaji temple.jpg" by anurag agnihotri, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Navratri_garba_at_Ambaji_temple.jpg
+lenovotab-2.jpg: "Lenovo tablet (2021).jpg" by Gpkp, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Lenovo_tablet_(2021).jpg
+lenovotab-3.jpg: "Lenovo D330 fedora.jpg" by Dsant, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Lenovo_D330_fedora.jpg
+lens-1.jpg: "Lens Nikkor 50mm.jpg" by André Karwath aka Aka, CC BY-SA 2.5, https://commons.wikimedia.org/wiki/File:Lens_Nikkor_50mm.jpg
+lens-2.jpg: "Photographic lenses and tubes 2025.jpg" by Carlos Valenzuela Montuy, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Photographic_lenses_and_tubes_2025.jpg
+lens-4.jpg: "Industar I 96 U. USSR lens. img 01.jpg" by Dmitry Makeev, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Industar_I_96_U._USSR_lens._img_01.jpg
+livingroom-1.jpg: "Living room in apartment of Condomínio do Edifício Zaher, Le Blond, Rio de Janeiro, Brazil.jpg" by Wilfredo Rodríguez (Wilfredor), CC0, https://commons.wikimedia.org/wiki/File:Living_room_in_apartment_of_Condom%C3%ADnio_do_Edif%C3%ADcio_Zaher,_Le_Blond,_Rio_de_Janeiro,_Brazil.jpg
+livingroom-2.jpg: "The living room that needs houseplants.jpg" by Lo, CC0, https://commons.wikimedia.org/wiki/File:The_living_room_that_needs_houseplants.jpg
+livingroom-3.jpg: "Modern living room with stylish furniture and a view of the outdoors in a cozy apartment setting.jpg" by Shixart1985, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Modern_living_room_with_stylish_furniture_and_a_view_of_the_outdoors_in_a_cozy_apartment_setting.jpg
+livingroom-4.jpg: "New Orleans French Quarter Apartment Living Room 2.jpg" by Corey Taratuta, CC BY 2.0, https://commons.wikimedia.org/wiki/File:New_Orleans_French_Quarter_Apartment_Living_Room_2.jpg
+microwave-1.jpg: "Microwave Oven.jpg" by Srini297, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Microwave_Oven.jpg
+microwave-2.jpg: "Panasonic MICROWAVE OVEN NN-GM333W.jpg" by Dinkun Chen, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Panasonic_MICROWAVE_OVEN_NN-GM333W.jpg
+microwave-3.jpg: "Panasonic MICROWAVE OVEN NN-GM333W (2).jpg" by Dinkun Chen, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Panasonic_MICROWAVE_OVEN_NN-GM333W_(2).jpg
+microwave-4.jpg: "Microwave oven flashon.jpg" by Wrightmt, Public domain, https://commons.wikimedia.org/wiki/File:Microwave_oven_flashon.jpg
+moto-1.jpg: "Motorola Moto g84 5g and Motorola Moto g54 Power Edition smartphones in Gliwice, Silesian Voivodeship, Poland, May 2024.jpg" by MichalPL, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Motorola_Moto_g84_5g_and_Motorola_Moto_g54_Power_Edition_smartphones_in_Gliwice,_Silesian_Voivodeship,_Poland,_May_2024.jpg
+moto-2.jpg: "Unboxed Motorola Moto G35 5G.jpg" by Savantup, CC0, https://commons.wikimedia.org/wiki/File:Unboxed_Motorola_Moto_G35_5G.jpg
+mouse-3.jpg: "2023 Mysz komputerowa Logitech G903 Lightspeed.jpg" by Jacek Halicki, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2023_Mysz_komputerowa_Logitech_G903_Lightspeed.jpg
+mouse-4.jpg: "Computer mouse 1 2015-02-28.JPG" by FASTILY, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Computer_mouse_1_2015-02-28.JPG
+movers-1.jpg: "Umzugslift.jpg" by Johann H. Addicks - addicks@gmx.net, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Umzugslift.jpg
+mtb-1.jpg: "Cube, Cyclingworld Europe 2024, Meerbusch (P1180003).jpg" by Matti Blume, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Cube,_Cyclingworld_Europe_2024,_Meerbusch_(P1180003).jpg
+mtb-2.jpg: "OutDoor 2018, Friedrichshafen (1X7A0551).jpg" by Matti Blume, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:OutDoor_2018,_Friedrichshafen_(1X7A0551).jpg
+mtb-3.jpg: "Stevens, Cyclingworld Europe 2024, Meerbusch (P1170852).jpg" by Matti Blume, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Stevens,_Cyclingworld_Europe_2024,_Meerbusch_(P1170852).jpg
+mtb-4.jpg: "Mountain bike downhill 06.jpg" by Stickansol, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Mountain_bike_downhill_06.jpg
+novels-1.jpg: "Stanisław Lem books.jpg" by ing. David Rimeš, Public domain, https://commons.wikimedia.org/wiki/File:Stanis%C5%82aw_Lem_books.jpg
+novels-2.jpg: "New-Adult-Romane-in-einer-Buchhandlung.jpg" by WikiIngeborg, CC BY 4.0, https://commons.wikimedia.org/wiki/File:New-Adult-Romane-in-einer-Buchhandlung.jpg
+ntorq-1.jpg: "TVS Ntorq 125cc red.jpg" by M.parvage, CC BY 4.0, https://commons.wikimedia.org/wiki/File:TVS_Ntorq_125cc_red.jpg
+ntorq-2.jpg: "TVS Ntorq Red Colour.jpg" by M.parvage, CC BY 4.0, https://commons.wikimedia.org/wiki/File:TVS_Ntorq_Red_Colour.jpg
+ntorq-3.jpg: "TVS Ntorq 125 blue.jpg" by M.parvage, CC BY 4.0, https://commons.wikimedia.org/wiki/File:TVS_Ntorq_125_blue.jpg
+ntorq-4.jpg: "TVS Ntorq 125cc bikes.jpg" by M.parvage, CC BY 4.0, https://commons.wikimedia.org/wiki/File:TVS_Ntorq_125cc_bikes.jpg
+office-1.jpg: "Displate Warsaw Office Interior 2026.jpg" by Maja Borzymowska, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Displate_Warsaw_Office_Interior_2026.jpg
+olas1-1.jpg: "OLA S1 Pro Gen 1 Electric Scooter.jpg" by SnapMeUp, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:OLA_S1_Pro_Gen_1_Electric_Scooter.jpg
+oneplus-1.jpg: "OnePlus 7 Pro.jpg" by Dsr07, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:OnePlus_7_Pro.jpg
+oneplus-2.jpg: "Smartphone OnePlus 3, Unterseite.jpg" by Blubb342582, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Smartphone_OnePlus_3,_Unterseite.jpg
+oneplus-3.jpg: "Smartphone OnePlus 3, Seitenansicht.jpg" by Blubb342582, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Smartphone_OnePlus_3,_Seitenansicht.jpg
+oneplus-4.jpg: "Smartphone OnePlus 3, Vorderseite, Display an, Querformat.jpg" by Blubb342582, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Smartphone_OnePlus_3,_Vorderseite,_Display_an,_Querformat.jpg
+oppo-1.jpg: "Oppo R7 Plus smartphone (26420357270).jpg" by Maurizio Pesce from Milan, Italia, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Oppo_R7_Plus_smartphone_(26420357270).jpg
+painting-1.jpg: "Fort Kochi - Wall Painters on ropes.jpg" by Ingo Mehling, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Fort_Kochi_-_Wall_Painters_on_ropes.jpg
+painting-4.jpg: "Wall painting.jpg" by Gorkaazk, Public domain, https://commons.wikimedia.org/wiki/File:Wall_painting.jpg
+pestcontrol-3.jpg: "Man spraying mosquito breeding places.jpg" by Cecil Dzwowa, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Man_spraying_mosquito_breeding_places.jpg
+pestcontrol-4.jpg: "A day in the life- Pest Management Journeyman.jpeg" by Airman 1st Class Savannah Waters, Public domain, https://commons.wikimedia.org/wiki/File:A_day_in_the_life-_Pest_Management_Journeyman.jpeg
+petcage-1.jpg: "Aratinga canicularis - two pets in small cage-4a.jpg" by Chris Murray, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Aratinga_canicularis_-_two_pets_in_small_cage-4a.jpg
+petcage-3.jpg: "Bird cage - 01.jpg" by Oleg Yunakov, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Bird_cage_-_01.jpg
+phonecase-4.jpg: "Smartphone with case cover on table.jpg" by Santeri Viinamäki, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Smartphone_with_case_cover_on_table.jpg
+pickup-1.jpg: "Mahindra Bolero Double Cab Rear.JPG" by Ominae, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Mahindra_Bolero_Double_Cab_Rear.JPG
+pickup-2.jpg: "Mahindra Bolero Camper double-cab truck in Pakxe Laos.jpg" by Ilya Plekhanov, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Mahindra_Bolero_Camper_double-cab_truck_in_Pakxe_Laos.jpg
+pickup-3.jpg: "Mahindra Bolero Double Cab Front.JPG" by Ominae, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Mahindra_Bolero_Double_Cab_Front.JPG
+plants-1.jpg: "Garden centre interior with indoor plants, GroenRijk.jpg" by Mitsjol, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Garden_centre_interior_with_indoor_plants,_GroenRijk.jpg
+plants-2.jpg: "Garlic in pot.jpg" by Ericamack1986, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Garlic_in_pot.jpg
+plants-3.jpg: "Pottaplöntuhús Reykjum.JPG" by Grasastelpa, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Pottapl%C3%B6ntuh%C3%BAs_Reykjum.JPG
+plants-4.jpg: "Aeschynanthus lobbianus (49374593748).jpg" by geoff mckay from Palmerston North, New Zealand, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Aeschynanthus_lobbianus_(49374593748).jpg
+platina-1.jpg: "Bajaj Platina 110 cc.jpg" by Rameshpayan27, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Bajaj_Platina_110_cc.jpg
+plumber-4.jpg: "Soldier repairs a leaky sink at the Manatuto Maternity Clinic.jpg" by U.S. Navy photo by Steelworker 3rd Class Calvin Johnson, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Soldier_repairs_a_leaky_sink_at_the_Manatuto_Maternity_Clinic.jpg
+polo-1.jpg: "Volkswagen Polo VI (2021) IMG 5322.jpg" by Alexander Migl, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Volkswagen_Polo_VI_(2021)_IMG_5322.jpg
+polo-2.jpg: "Volkswagen Polo VI GTI (2021) 1X7A0343.jpg" by Alexander Migl, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Volkswagen_Polo_VI_GTI_(2021)_1X7A0343.jpg
+polo-3.jpg: "Volkswagen Polo VI GTI (2021) 1X7A0344.jpg" by Alexander Migl, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Volkswagen_Polo_VI_GTI_(2021)_1X7A0344.jpg
+polo-4.jpg: "Volkswagen Polo VI GTI DSC 7036.jpg" by Alexander-93, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Volkswagen_Polo_VI_GTI_DSC_7036.jpg
+printer-3.jpg: "Lexmark Printer IMG 0001.jpg" by Roger DeWitt, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Lexmark_Printer_IMG_0001.jpg
+pug-1.jpg: "Pug - 1 year Old.jpg" by Augustus Binu : flickr, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Pug_-_1_year_Old.jpg
+pug-3.jpg: "Pug fawn.jpg" by Canarian, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Pug_fawn.jpg
+pug-4.jpg: "Pug dog.JPG" by Dubyahill, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Pug_dog.JPG
+punch-1.jpg: "Tata Punch Camo spotted at Visakhapatnam.jpg" by Adityamadhav83, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Tata_Punch_Camo_spotted_at_Visakhapatnam.jpg
+punch-2.jpg: "4th International Auto Show, Bangalore (2025) 107.jpg" by Gpkp, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:4th_International_Auto_Show,_Bangalore_(2025)_107.jpg
+punch-3.jpg: "Tata punch.ev.jpg" by VideshiBhaktNRI, CC0, https://commons.wikimedia.org/wiki/File:Tata_punch.ev.jpg
+r15-1.jpg: "Yamaha YZF-R15.jpg" by Rikita, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Yamaha_YZF-R15.jpg
+r15-2.jpg: "2014 Yamaha YZF-R15.JPG" by Rainmaker47, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2014_Yamaha_YZF-R15.JPG
+r15-3.jpg: "Yamaha R15.jpg" by Ganesh Mohan T, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Yamaha_R15.jpg
+rabbit-1.jpg: "Heimtier 004 2023 08 26.jpg" by Friedrich Haag, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Heimtier_004_2023_08_26.jpg
+rabbit-2.jpg: "Conejo común (Oryctolagus cuniculus), Tierpark Hellabrunn, Múnich, Alemania, 2012-06-17, DD 01.JPG" by Diego Delso, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Conejo_com%C3%BAn_(Oryctolagus_cuniculus),_Tierpark_Hellabrunn,_M%C3%BAnich,_Alemania,_2012-06-17,_DD_01.JPG
+rabbit-3.jpg: "Conejo común (Oryctolagus cuniculus), Tierpark Hellabrunn, Múnich, Alemania, 2012-06-17, DD 02.JPG" by Diego Delso, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Conejo_com%C3%BAn_(Oryctolagus_cuniculus),_Tierpark_Hellabrunn,_M%C3%BAnich,_Alemania,_2012-06-17,_DD_02.JPG
+rabbit-4.jpg: "Peking Rabbits Pet shop-20131231-RM-110142.jpg" by Ermell, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Peking_Rabbits_Pet_shop-20131231-RM-110142.jpg
+realme-1.jpg: "Realme Q2 Pro Color Back.jpg" by X-SHLIED, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Realme_Q2_Pro_Color_Back.jpg
+realme-2.jpg: "Realme X50 Pro 5G.jpg" by RealmeIT, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Realme_X50_Pro_5G.jpg
+realme-3.jpg: "Smartphone realme X50 Pro 5G.jpg" by RealmeIT, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Smartphone_realme_X50_Pro_5G.jpg
+realme-4.jpg: "Realme X50 Pro 5G smartphone.jpg" by RealmeIT, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Realme_X50_Pro_5G_smartphone.jpg
+salon-2.jpg: "Beauty salons 05.jpg" by Mostafameraji, CC0, https://commons.wikimedia.org/wiki/File:Beauty_salons_05.jpg
+salon-3.jpg: "A beauty salon in Iran, Mashhad, Free Photo Wikipedia.jpg" by Mostafameraji, CC0, https://commons.wikimedia.org/wiki/File:A_beauty_salon_in_Iran,_Mashhad,_Free_Photo_Wikipedia.jpg
+samsunga-3.jpg: "Samsung Galaxy S20.jpg" by Danish971, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_S20.jpg
+samsunga-4.jpg: "Samsung Galaxy S25+.jpg" by Jakub CA, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_S25%2B.jpg
+scorpio-1.jpg: "Mahindra Scorpio.jpg" by rjstyles, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Mahindra_Scorpio.jpg
+scorpio-2.jpg: "Mahindra Goa (Scorpio).jpg" by Rutger van der Maar, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Mahindra_Goa_(Scorpio).jpg
+scorpio-3.jpg: "Mahindra Scorpio Pik-Up 001.jpg" by JustAnotherCarDesigner, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Mahindra_Scorpio_Pik-Up_001.jpg
+scorpio-4.jpg: "2024 Mahindra Scorpio Z8L rear.jpg" by LuvsMG481, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2024_Mahindra_Scorpio_Z8L_rear.jpg
+seltos-2.jpg: "Kia Seltos IMG 9152.jpg" by Alexander-93, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Kia_Seltos_IMG_9152.jpg
+seltos-3.jpg: "Алматы, Kia Seltos на Ауэзова-Тимирязева.jpg" by Nikolai Bulykin, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B,_Kia_Seltos_%D0%BD%D0%B0_%D0%90%D1%83%D1%8D%D0%B7%D0%BE%D0%B2%D0%B0-%D0%A2%D0%B8%D0%BC%D0%B8%D1%80%D1%8F%D0%B7%D0%B5%D0%B2%D0%B0.jpg
+shine-1.jpg: "Honda Shine.JPG" by Perumalnadar, CC0, https://commons.wikimedia.org/wiki/File:Honda_Shine.JPG
+shirt-1.jpg: "Men Shopping for Clothing Accessories.jpg" by epSos .de, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Men_Shopping_for_Clothing_Accessories.jpg
+shirt-2.jpg: "Button down dress shirts for men.jpg" by Modern Fellows, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Button_down_dress_shirts_for_men.jpg
+shirt-3.jpg: "Men's T-shirts at Fox in Dizengoff Center, October 2025.jpg" by SparksRain, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Men%27s_T-shirts_at_Fox_in_Dizengoff_Center,_October_2025.jpg
+shirt-4.jpg: "Men's T-shirts at Fox in Tel Aviv Port, March 2025.jpg" by SparksRain, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Men%27s_T-shirts_at_Fox_in_Tel_Aviv_Port,_March_2025.jpg
+shoes-2.jpg: "Genuine leather shoes in shop window.jpg" by Anna.Massini, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Genuine_leather_shoes_in_shop_window.jpg
+shoes-3.jpg: "Red leather oxford shoes by Eugene Pik (2021) 05.jpg" by Eugenepik, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Red_leather_oxford_shoes_by_Eugene_Pik_(2021)_05.jpg
+shoes-4.jpg: "Red leather oxford shoes by Eugene Pik (2021) 02.jpg" by Eugenepik, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Red_leather_oxford_shoes_by_Eugene_Pik_(2021)_02.jpg
+shop-1.jpg: "Shoppers Stop store in DB Mall, Bhopal, India (91844).jpg" by Suyash.dwivedi, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Shoppers_Stop_store_in_DB_Mall,_Bhopal,_India_(91844).jpg
+shop-2.jpg: "Shoppers Stop store in DB Mall, Bhopal, India (67701).jpg" by Suyash.dwivedi, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Shoppers_Stop_store_in_DB_Mall,_Bhopal,_India_(67701).jpg
+shop-3.jpg: "Shoppers Stop store in DB Mall, Bhopal, India (64066).jpg" by Suyash.dwivedi, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Shoppers_Stop_store_in_DB_Mall,_Bhopal,_India_(64066).jpg
+shop-4.jpg: "Bata She Store - Grand Hotel.jpg" by BataLTD, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Bata_She_Store_-_Grand_Hotel.jpg
+sofa2-1.jpg: "Cozy living room with a gray sofa.jpg" by Shixart1985, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Cozy_living_room_with_a_gray_sofa.jpg
+sofa2-2.jpg: "Couch-furniture-living-room-sofa (24300293356).jpg" by www.Pixel.la Free Stock Photos, CC0, https://commons.wikimedia.org/wiki/File:Couch-furniture-living-room-sofa_(24300293356).jpg
+sofa2-4.jpg: "Living room with 1960s objects.jpg" by Kotivalo, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Living_room_with_1960s_objects.jpg
+soundbar-1.jpg: "Philips HTS3020.jpg" by Vogler, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Philips_HTS3020.jpg
+soundbar-2.jpg: "Sony DAV-SA30.jpg" by Vogler, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Sony_DAV-SA30.jpg
+splitac-1.jpg: "Panasonic AIR CONDITIONER INDOOR UNIT CS-C10KJ2 (2).jpg" by Dinkun Chen, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Panasonic_AIR_CONDITIONER_INDOOR_UNIT_CS-C10KJ2_(2).jpg
+splitac-2.jpg: "Mitsubishi Heavy Industries aircon indoor unit FDKN208C.jpg" by Solomon203, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Mitsubishi_Heavy_Industries_aircon_indoor_unit_FDKN208C.jpg
+splitac-3.jpg: "Sanyo SAP-KRV-93EH.jpg" by Piisamson, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Sanyo_SAP-KRV-93EH.jpg
+switch-1.jpg: "Nintendo-Switch-Console-Docked-wJoyConRB.jpg" by Evan-Amos, Public domain, https://commons.wikimedia.org/wiki/File:Nintendo-Switch-Console-Docked-wJoyConRB.jpg
+switch-2.jpg: "Nintendo Switch 2 in Docking Console.jpg" by Crisco 1492, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Nintendo_Switch_2_in_Docking_Console.jpg
+switch-3.jpg: "Nintendo switch lite blue.jpg" by GerdeeX, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Nintendo_switch_lite_blue.jpg
+switch-4.jpg: "Keagan Akers - Photo of Mildly Damaged Nintendo Switch Lite (Gray).jpg" by Stupididiot72, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Keagan_Akers_-_Photo_of_Mildly_Damaged_Nintendo_Switch_Lite_(Gray).jpg
+tabla-1.jpg: "Instrument perkusyjny TABLA firmy Meinl.jpg" by http://muzyczny.pl, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Instrument_perkusyjny_TABLA_firmy_Meinl.jpg
+tabla-2.jpg: "Tabla set Music Instrument.jpg" by Adbh266, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Tabla_set_Music_Instrument.jpg
+tataace-1.jpg: "Tata Ace mini-truck, Bangladesh. (42117788220).jpg" by Shadman Samee from Dhaka, Bangladesh, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Tata_Ace_mini-truck,_Bangladesh._(42117788220).jpg
+tataace-2.jpg: "Tata Ace mini-truck, Bangladesh. (43926311271).jpg" by Shadman Samee from Dhaka, Bangladesh, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Tata_Ace_mini-truck,_Bangladesh._(43926311271).jpg
+tataace-3.jpg: "Tata Ace mini-truck, Bangladesh. (43208174404).jpg" by Shadman Samee from Dhaka, Bangladesh, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Tata_Ace_mini-truck,_Bangladesh._(43208174404).jpg
+tataace-4.jpg: "Tata Ace mini-truck, Bangladesh. (28989899787).jpg" by Shadman Samee from Dhaka, Bangladesh, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Tata_Ace_mini-truck,_Bangladesh._(28989899787).jpg
+taxi-1.jpg: "Mumbai, India, Mumbai taxi (taxicab) on the road.jpg" by Vyacheslav Argenberg, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Mumbai,_India,_Mumbai_taxi_(taxicab)_on_the_road.jpg
+taxi-4.jpg: "Taxi driver in Kolkata, Yellow taxi, India.jpg" by Vyacheslav Argenberg, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Taxi_driver_in_Kolkata,_Yellow_taxi,_India.jpg
+textbooks-1.jpg: "Stack of Prolog programming textbooks and Derrida and Joyce.jpg" by Bergholt, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Stack_of_Prolog_programming_textbooks_and_Derrida_and_Joyce.jpg
+textbooks-2.jpg: "College Textbooks.jpg" by Inayaysad, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:College_Textbooks.jpg
+textbooks-4.jpg: "Abandoned Art School 24 (6342359807).jpg" by Tiffany Bailey from New Orleans, USA, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Abandoned_Art_School_24_(6342359807).jpg
+tiago-1.jpg: "Tata Tiago (117).JPG" by El monty, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Tata_Tiago_(117).JPG
+tiago-2.jpg: "Tata Tiago (116).JPG" by El monty, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Tata_Tiago_(116).JPG
+tiago-3.jpg: "Tata Tiago (115).JPG" by El monty, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Tata_Tiago_(115).JPG
+tiago-4.jpg: "2022 Tata Tiago XZA+ front 20230512.jpg" by Dairokkan9, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2022_Tata_Tiago_XZA%2B_front_20230512.jpg
+tuition-1.jpg: "Jagseer S Sidhu teaching school students about Wikipedia.jpg" by Jagseer S Sidhu, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Jagseer_S_Sidhu_teaching_school_students_about_Wikipedia.jpg
+venue-1.jpg: "2020 Hyundai Venue Ultimate 2019-12-13 2.jpg" by SsmIntrigue, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2020_Hyundai_Venue_Ultimate_2019-12-13_2.jpg
+venue-2.jpg: "Hyundai Venue 1.6 GLS 2021.jpg" by Ethan Llamas, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Hyundai_Venue_1.6_GLS_2021.jpg
+venue-3.jpg: "Hyundai Venue Washington DC Metro Area, USA (1).jpg" by OWS Photography, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Hyundai_Venue_Washington_DC_Metro_Area,_USA_(1).jpg
+verna-1.jpg: "HYUNDAI VERNA (HYUNDAI ACCENT) (RB,RC) China (9).jpg" by Dinkun Chen, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:HYUNDAI_VERNA_(HYUNDAI_ACCENT)_(RB,RC)_China_(9).jpg
+verna-2.jpg: "HYUNDAI VERNA (HYUNDAI ACCENT) (RB,RC) China (10).jpg" by Dinkun Chen, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:HYUNDAI_VERNA_(HYUNDAI_ACCENT)_(RB,RC)_China_(10).jpg
+verna-3.jpg: "HYUNDAI VERNA (HYUNDAI ACCENT) (RB,RC) China.jpg" by Dinkun Chen, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:HYUNDAI_VERNA_(HYUNDAI_ACCENT)_(RB,RC)_China.jpg
+verna-4.jpg: "HYUNDAI VERNA (HYUNDAI ACCENT) (RB,RC) China (2).jpg" by Dinkun Chen, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:HYUNDAI_VERNA_(HYUNDAI_ACCENT)_(RB,RC)_China_(2).jpg
+violin-2.jpg: "Violin by Daniel Jason Karjadi.jpg" by Daniel Jason Karjadi ; cropped by Eugenio Hansen, OFS, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Violin_by_Daniel_Jason_Karjadi.jpg
+violin-3.jpg: "Čelo and Violin with bow on the small table (2019-06-30 13.00.34 by Marko Milivojevic @PIXNIO 2590929).jpg" by Marko Milivojevic (milim84), CC0, https://commons.wikimedia.org/wiki/File:%C4%8Celo_and_Violin_with_bow_on_the_small_table_(2019-06-30_13.00.34_by_Marko_Milivojevic_@PIXNIO_2590929).jpg
+violin-4.jpg: "Violin case.jpg" by Unknown, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Violin_case.jpg
+vivo-2.jpg: "Vivo V29e.jpg" by Vis M, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Vivo_V29e.jpg
+vivo-4.jpg: "Vivo V23e 5G (09-11-2022).jpg" by PaulGorduiz106, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Vivo_V23e_5G_(09-11-2022).jpg
+wagonr-1.jpg: "Maruti Suzuki Wagon R Paro Taxi Rear.JPG" by Ominae, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Maruti_Suzuki_Wagon_R_Paro_Taxi_Rear.JPG
+wagonr-2.jpg: "Maruti Suzuki Wagon R Paro Taxi Front.JPG" by Ominae, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Maruti_Suzuki_Wagon_R_Paro_Taxi_Front.JPG
+wagonr-3.jpg: "2013 facelift Maruti Suzuki Wagon R (Mathura).jpg" by Aleksandr Zykov from Russia, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:2013_facelift_Maruti_Suzuki_Wagon_R_(Mathura).jpg
+wagonr-4.jpg: "Maruti Wagon R Rear.JPG" by Ominae, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Maruti_Wagon_R_Rear.JPG
+washer2-2.jpg: "Industrial washing machines.jpg" by Muselsom, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Industrial_washing_machines.jpg
+washer2-4.jpg: "A Washing machine IMG 3785.jpg" by ברוך שם, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:A_Washing_machine_IMG_3785.jpg
+xbox-2.jpg: "Microsoft-Xbox-One-Console-Set-wKinect.jpg" by Evan-Amos, Public domain, https://commons.wikimedia.org/wiki/File:Microsoft-Xbox-One-Console-Set-wKinect.jpg
+xuv700-1.jpg: "A black Mahindra XUV700 SUV in Ashiana Brahmananda, Jamshedpur, India (Ank Kumar, Infosys Limited) 02.jpg" by Ank Kumar, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:A_black_Mahindra_XUV700_SUV_in_Ashiana_Brahmananda,_Jamshedpur,_India_(Ank_Kumar,_Infosys_Limited)_02.jpg
+xuv700-2.jpg: "2023 Mahindra XUV700 AX7L front.jpg" by LuvsMG481, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2023_Mahindra_XUV700_AX7L_front.jpg
+xuv700-3.jpg: "2023 Mahindra XUV700 AX7L rear.jpg" by LuvsMG481, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2023_Mahindra_XUV700_AX7L_rear.jpg
+helmet-1.jpg: "VEGA skydiving helmet, full face (03).jpg" by Wlodek k1, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:VEGA_skydiving_helmet,_full_face_(03).jpg
+helmet-2.jpg: "VEGA skydiving helmet, full face (01).jpg" by Wlodek k1, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:VEGA_skydiving_helmet,_full_face_(01).jpg
+desktop-1.jpg: "Desktop workspace in transition 2008.jpg" by Dennis Hamilton, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Desktop_workspace_in_transition_2008.jpg
+desktop-2.jpg: "My view 090909,09 09 (3902571235).jpg" by Håkan Dahlström from Malmö, Sweden, CC BY 2.0, https://commons.wikimedia.org/wiki/File:My_view_090909,09_09_(3902571235).jpg
+monitor-1.jpg: "Brown and beige, Computer desk, Rostov-on-Don, Russia.jpg" by Vyacheslav Argenberg, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Brown_and_beige,_Computer_desk,_Rostov-on-Don,_Russia.jpg
+monitor-4.jpg: "My Desk with New Monitor (2366167297).jpg" by Ben Babcock from Thunder Bay, Canada, CC BY 2.0, https://commons.wikimedia.org/wiki/File:My_Desk_with_New_Monitor_(2366167297).jpg
+studytable-2.jpg: "GX-273 - Wicker chairs and lamps flank a dark desk with office chair set in warmly lit cozy room with wooden door and curtains.jpg" by Palm Beach Police Department, Public domain, https://commons.wikimedia.org/wiki/File:GX-273_-_Wicker_chairs_and_lamps_flank_a_dark_desk_with_office_chair_set_in_warmly_lit_cozy_room_with_wooden_door_and_curtains.jpg
+powerbank-1.jpg: "Power bank.JPG" by Ilya Plekhanov, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Power_bank.JPG
+kidsclothes-1.jpg: "Baby Clothes Clothes my parents sent.jpg" by nadimre, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Baby_Clothes_Clothes_my_parents_sent.jpg
+indhouse-2.jpg: "Aritar Dak Bungalow at Aritarin East Sikkim 03.jpg" by Anjan Kumar Kundu, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Aritar_Dak_Bungalow_at_Aritarin_East_Sikkim_03.jpg
+indhouse-3.jpg: "Aritar Dak Bungalow at Aritarin East Sikkim 02.jpg" by Anjan Kumar Kundu, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Aritar_Dak_Bungalow_at_Aritarin_East_Sikkim_02.jpg
+indhouse-4.jpg: "Aritar Dak Bungalow at Aritarin East Sikkim 01.jpg" by Anjan Kumar Kundu, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Aritar_Dak_Bungalow_at_Aritarin_East_Sikkim_01.jpg
+trucktyre-2.jpg: "Tyres On Sale In A Tyre Shop.jpg" by Collins Musonda, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Tyres_On_Sale_In_A_Tyre_Shop.jpg
+mixer-2.jpg: "Blender (AM 2023.43.1-1).jpg" by Auckland War Memorial Museum, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Blender_(AM_2023.43.1-1).jpg
+mixer-4.jpg: "Blender (AM 2023.43.1-3).jpg" by Auckland War Memorial Museum, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Blender_(AM_2023.43.1-3).jpg
+officechair-2.jpg: "Torn swivel chair.jpg" by Almanta, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Torn_swivel_chair.jpg
+officechair-3.jpg: "Seats (swivel chair) - 2014-08-07 06.31.49 (by GeschnittenBrot).jpg" by GeschnittenBrot, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Seats_(swivel_chair)_-_2014-08-07_06.31.49_(by_GeschnittenBrot).jpg
+kurta-2.jpg: "Rajput Sherwani 2014-04-23 04-27.JPG" by User:Pk041, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Rajput_Sherwani_2014-04-23_04-27.JPG
+kurta-3.jpg: "Rajput Sherwani style 2014-04-23 03-01.JPG" by User:Pk041, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Rajput_Sherwani_style_2014-04-23_03-01.JPG

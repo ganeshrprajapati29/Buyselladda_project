@@ -10,6 +10,8 @@ const { User, Category, Ad, Banner, Conversation, Message, Report, Package, Orde
 const { ensureBaseData } = require('../src/utils/seed');
 const { fetchPhotos } = require('./photos');
 const { UPLOAD_DIR } = require('../src/middleware/upload');
+const bcrypt = require('bcryptjs');
+const { generate } = require('./catalog');
 
 const IMG_DIR = path.join(__dirname, 'images');
 const DAY = 864e5;
@@ -100,6 +102,55 @@ async function updateCredits(newCredits) {
   await Page.findOneAndUpdate({ slug: 'photo-credits' }, { slug: 'photo-credits', title: 'Photo credits', content, showInFooter: false, isPublished: true }, { upsert: true });
 }
 
+// ---------- bulk OLX-style listings (seed/catalog.js) ----------
+async function upsertBulkSellers(list) {
+  const password = await bcrypt.hash('Demo@123', 10);
+  const existing = await User.find({ email: { $in: list.map((s) => s.email) } }).select('email');
+  const have = new Set(existing.map((u) => u.email));
+  const takenPhones = new Set((await User.find({ phone: { $in: list.map((s) => s.phone) } }).select('phone email')).filter((u) => !u.email?.endsWith('@demo.buyselladda.com')).map((u) => u.phone));
+  const fresh = list.filter((s) => !have.has(s.email)).map((s) => ({
+    name: s.name, email: s.email, ...(takenPhones.has(s.phone) ? {} : { phone: s.phone }), password, isVerified: true,
+    accountType: s.accountType, businessName: s.businessName, about: s.about, location: { city: s.city, state: s.state },
+    createdAt: new Date(Date.now() - (60 + (s.name.length * 13) % 600) * DAY),
+  }));
+  if (fresh.length) await User.insertMany(fresh, { ordered: false }).catch((e) => console.warn('some demo sellers skipped:', e.message));
+  return User.find({ email: { $in: list.map((s) => s.email) } });
+}
+
+async function insertBulkAds(list, sellers, cats) {
+  const byEmail = Object.fromEntries(sellers.map((u) => [u.email, u]));
+  const root = Object.fromEntries(cats.filter((c) => !c.parent).map((c) => [c.slug, c]));
+  const subOf = (catId, name) => cats.find((c) => String(c.parent) === String(catId) && c.name === name);
+  const photoCache = {};
+  // similar photo when a model has none of its own
+  const SIMILAR = { hunter: 'enfield', access: 'activa', fz: 'pulsar', ather: 'olas1', fishtank: 'aquarium', engine: 'truck', lawyer: 'office', purifier: 'kitchenint' };
+  const photos = (key) => (photoCache[key] ??= copyImages(key).length ? copyImages(key) : SIMILAR[key] ? copyImages(SIMILAR[key]) : []);
+  const docs = [];
+  let covers = 0;
+  for (const a of list) {
+    const cat = root[a.cat];
+    const seller = byEmail[a.seller];
+    if (!cat || !seller) continue;
+    const sub = a.sub ? subOf(cat._id, a.sub) : null;
+    const pool = a.keys.flatMap((k) => photos(k));
+    let images = [];
+    if (pool.length) for (let i = 0; i < Math.min(a.photos, pool.length); i++) images.push(pool[(a.shift + i) % pool.length]);
+    if (!images.length) images = [svgCover(`seed-bulk-cover-${covers++}.svg`, a.title, a.cat)];
+    const createdAt = new Date(Date.now() - a.ageHours * 3600e3);
+    docs.push({
+      title: a.title, description: a.d, price: a.price, condition: a.cond || '', images, attributes: a.a,
+      category: cat._id, subcategory: sub?._id || null,
+      location: { city: a.city, state: a.state, locality: a.locality },
+      seller: seller._id, status: 'active', negotiable: a.cat !== 'jobs', isUrgent: a.urgent,
+      isFeatured: a.featured, featuredUntil: a.featured ? new Date(Date.now() + 10 * DAY) : null,
+      views: a.views, favoritesCount: a.favs, chatCount: Math.floor(a.favs / 3),
+      createdAt, updatedAt: createdAt, bumpedAt: createdAt, expiresAt: new Date(createdAt.getTime() + 60 * DAY),
+    });
+  }
+  for (let i = 0; i < docs.length; i += 500) await Ad.insertMany(docs.slice(i, i + 500), { timestamps: false });
+  return docs.length;
+}
+
 async function run() {
   await ensureBaseData();
   fs.mkdirSync(UPLOAD_DIR, { recursive: true });
@@ -115,7 +166,9 @@ async function run() {
     await u.save();
     users.push(u);
   }
-  const ids = users.map((u) => u._id);
+  const bulk = generate();
+  const bulkUsers = await upsertBulkSellers(bulk.sellers);
+  const ids = [...users, ...bulkUsers].map((u) => u._id);
 
   // Remove previous demo content of demo accounts only
   const oldAds = await Ad.find({ seller: { $in: ids } }).select('_id');
@@ -157,6 +210,8 @@ async function run() {
     n++;
   }
 
+  const bulkCount = await insertBulkAds(bulk.ads, bulkUsers, cats);
+
   // A few conversations so chats and the admin dashboard are not empty
   const say = async (ad, buyer, lines) => {
     const conv = await Conversation.create({ ad: ad._id, buyer: buyer._id, seller: ad.seller });
@@ -197,7 +252,7 @@ async function run() {
   ].filter((b) => b.image);
   if (banners.length) await Banner.insertMany(banners);
 
-  console.log(`Demo data ready: ${users.length} sellers, ${created.length} ads, chats, orders, banners.`);
+  console.log(`Demo data ready: ${users.length + bulkUsers.length} sellers, ${created.length + bulkCount} ads, chats, orders, banners.`);
   console.log(`Demo login: ${SELLERS[0].email} / Demo@123  (other sellers use the same password)`);
   console.log(`Admin login: ${env.ADMIN_EMAIL}`);
 }
