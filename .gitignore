@@ -7,3 +7,4 @@
 # built app packages (shared directly, not stored in git)
 *.apk
 *.aab
+/mobile/android/build/
