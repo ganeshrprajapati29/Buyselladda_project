@@ -14,6 +14,7 @@ ENV_FILE="$APP_DIR/backend/.env"
 BACKUP_ROOT=/root/bsa-nginx-backup
 say() { printf '\n\033[1;34m==> %s\033[0m\n' "$*"; }
 die() { printf '\n\033[1;31mERROR: %s\033[0m\n' "$*"; exit 1; }
+. "$APP_DIR/deploy/nginx-apply.sh"
 [ "$(id -u)" -eq 0 ] || die "Run as root"
 [ -f "$ENV_FILE" ] || die "$ENV_FILE not found - run deploy/deploy.sh first"
 
@@ -25,7 +26,7 @@ fi
 
 # ---------- rollback ----------
 if [ "${1:-}" = "rollback" ]; then
-  LAST=$(ls -1d "$BACKUP_ROOT"/* 2>/dev/null | tail -1)
+  LAST=""; for d in $(ls -1d "$BACKUP_ROOT"/* 2>/dev/null); do [ -s "$d/list.txt" ] && LAST="$d"; done
   [ -n "$LAST" ] || die "No backup found in $BACKUP_ROOT"
   say "Restoring nginx files from $LAST"
   rm -f "$CONF" ${LINK:+"$LINK"}
@@ -34,7 +35,7 @@ if [ "${1:-}" = "rollback" ]; then
     [ -n "$enabled_link" ] && ln -sf "$orig" "$enabled_link"
     [ -f "$orig.bsa-disabled" ] && rm -f "$orig.bsa-disabled"
   done < "$LAST/list.txt"
-  nginx -t && systemctl reload nginx
+  nginx_apply
   echo "Old site restored."
   exit 0
 fi
@@ -63,7 +64,7 @@ for f in $FILES; do
     echo "$real|" >> "$BK/list.txt"; mv "$real" "$real.bsa-disabled"
   fi
 done
-[ -s "$BK/list.txt" ] || echo "  (none found - nothing to disable)"
+[ -s "$BK/list.txt" ] || { echo "  (none found - nothing to disable)"; rm -rf "$BK"; }
 
 # ---------- new config ----------
 say "Writing $CONF"
@@ -73,7 +74,7 @@ sed -e "s#server_name __DOMAIN__;#server_name $MAIN $WWW;#" -e "s#__DOMAIN__#$MA
 if ! nginx -t; then
   echo "nginx test failed - restoring the old setup"; bash "$0" rollback; exit 1
 fi
-systemctl reload nginx
+nginx_apply || die "nginx could not be started (details above). Nothing else was changed; old files are in $BACKUP_ROOT"
 
 # ---------- backend: allow the new origins ----------
 say "Updating backend/.env (CLIENT_URLS, PUBLIC_URL)"

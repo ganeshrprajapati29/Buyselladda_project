@@ -13,6 +13,7 @@ DOMAIN="${DOMAIN:-test.buyselladda.com}"
 PORT="${PORT:-5055}"
 APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ENV_FILE="$APP_DIR/backend/.env"
+. "$APP_DIR/deploy/nginx-apply.sh"
 CERT_EMAIL="${CERT_EMAIL:-}"
 
 say() { printf '\n\033[1;34m==> %s\033[0m\n' "$*"; }
@@ -135,7 +136,7 @@ if ! nginx -t; then
   rm -f "$CONF" ${LINK:+"$LINK"}
   die "nginx config test failed - Buyselladda config removed, nothing else was changed"
 fi
-systemctl reload nginx
+nginx_apply || die "nginx could not be started (details above)"
 
 # ---------- HTTPS ----------
 SERVER_IP=$(curl -fs4 https://api.ipify.org || hostname -I | awk '{print $1}')
