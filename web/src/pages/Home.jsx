@@ -56,11 +56,13 @@ export default function Home() {
   const [pages, setPages] = useState(1);
   const [loading, setLoading] = useState(true);
   const [more, setMore] = useState(false);
+  const [scope, setScope] = useState('all');
+  const locParams = location?.city ? { city: location.city, ...(location.state ? { state: location.state } : {}), nearby: 1 } : {};
 
   const load = useCallback(async (p) => {
     const params = { page: p, limit: 20, sort: 'latest' };
-    if (location?.city) params.city = location.city;
-    const { data } = await api.get('/ads', { params });
+    const { data } = await api.get('/ads', { params: { ...params, ...locParams } });
+    if (p === 1) setScope(data.scope || 'all');
     setAds((prev) => (p === 1 ? data.ads : [...prev, ...data.ads]));
     setPages(data.pages);
     setPage(p);
@@ -69,7 +71,7 @@ export default function Home() {
   useEffect(() => {
     setLoading(true);
     load(1).catch(() => {}).finally(() => setLoading(false));
-    api.get('/ads', { params: { featured: 'true', limit: 12, ...(location?.city ? { city: location.city } : {}) } }).then(({ data }) => setFeatured(data.ads)).catch(() => {});
+    api.get('/ads', { params: { featured: 'true', limit: 12, ...locParams } }).then(({ data }) => setFeatured(data.ads)).catch(() => {});
   }, [load, location]);
 
   return (
@@ -124,7 +126,10 @@ export default function Home() {
       {recent.length > 0 && <Rail title="Recently viewed" ads={recent} />}
 
       <section className="mt-10">
-        <h2 className="section-title mb-4">Fresh recommendations{location?.city ? <span className="font-medium text-slate-500"> in {location.city}</span> : ''}</h2>
+        <h2 className="section-title mb-1">Fresh recommendations{location?.city && scope !== 'all' ? <span className="font-medium text-slate-500"> in {scope === 'city' ? location.city : location.state}</span> : ''}</h2>
+        {location?.city && scope !== 'city' && !loading
+          ? <p className="mb-4 text-sm text-slate-500">No ads in {location.city} yet, showing ads from {scope === 'state' ? location.state : 'all over India'}.</p>
+          : <div className="mb-3" />}
         <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
           {loading ? Array.from({ length: 8 }).map((_, i) => <AdCardSkeleton key={i} />) : ads.map((ad) => <AdCard key={ad._id} ad={ad} />)}
         </div>

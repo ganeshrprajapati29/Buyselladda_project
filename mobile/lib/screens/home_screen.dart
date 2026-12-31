@@ -25,7 +25,9 @@ class _HomeScreenState extends State<HomeScreen> {
   int page = 1, pages = 1;
   bool loading = true, more = false;
   String? error;
-  String? _city;
+  String? _city, _state;
+  String _scope = 'all';
+  Map<String, dynamic> get _loc => _city == null ? {} : {'city': _city, 'state': ?_state, 'nearby': '1'};
 
   @override
   void initState() {
@@ -38,9 +40,11 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final city = context.watch<AppProvider>().location?['city'];
+    final loc = context.watch<AppProvider>().location;
+    final city = loc?['city'];
     if (city != _city || (loading && ads.isEmpty && error == null)) {
       _city = city;
+      _state = loc?['state'];
       _load();
     }
   }
@@ -52,12 +56,13 @@ class _HomeScreenState extends State<HomeScreen> {
     });
     try {
       final r = await Future.wait([
-        api.get('/ads', {'page': 1, 'limit': 20, 'sort': 'latest', 'city': ?_city}),
-        api.get('/ads', {'featured': 'true', 'limit': 12, 'city': ?_city}),
+        api.get('/ads', {'page': 1, 'limit': 20, 'sort': 'latest', ..._loc}),
+        api.get('/ads', {'featured': 'true', 'limit': 12, ..._loc}),
       ]);
       final d = r[0];
       featured = r[1]['ads'] as List;
       ads = d['ads'] as List;
+      _scope = (d['scope'] as String?) ?? 'all';
       page = 1;
       pages = (d['pages'] as num).toInt();
     } catch (e) {
@@ -70,7 +75,7 @@ class _HomeScreenState extends State<HomeScreen> {
     if (more || loading || page >= pages) return;
     setState(() => more = true);
     try {
-      final d = await api.get('/ads', {'page': page + 1, 'limit': 20, 'sort': 'latest', 'city': ?_city});
+      final d = await api.get('/ads', {'page': page + 1, 'limit': 20, 'sort': 'latest', ..._loc});
       ads = [...ads, ...d['ads'] as List];
       page++;
     } catch (_) {}
@@ -212,7 +217,14 @@ class _HomeScreenState extends State<HomeScreen> {
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 10),
-                child: Text(_city == null ? 'Fresh recommendations' : 'Fresh recommendations in $_city', style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(_city == null || _scope == 'all' ? 'Fresh recommendations' : 'Fresh recommendations in ${_scope == 'city' ? _city : _state}', style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+                  if (_city != null && _scope != 'city' && !loading)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: Text('No ads in $_city yet, showing ads from ${_scope == 'state' ? _state : 'all over India'}', style: TextStyle(fontSize: 13, color: Colors.grey.shade600)),
+                    ),
+                ]),
               ),
             ),
             if (loading)

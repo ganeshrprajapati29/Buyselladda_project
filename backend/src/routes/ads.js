@@ -65,15 +65,28 @@ const SORTS = {
 
 router.get('/', optionalAuth, async (req, res) => {
   const { page, limit, skip } = pagination(req.query, 20);
-  const filter = await buildFilter(req.query);
+  let filter = await buildFilter(req.query);
   if (!filter) return res.json({ ads: [], total: 0, page, pages: 0 });
+  // nearby=1 (home feeds): no ads in the chosen city -> show the state, then all of India, like OLX
+  let scope = req.query.city ? 'city' : req.query.state ? 'state' : 'all';
+  if (req.query.nearby === '1' && scope !== 'all' && !(await Ad.exists(filter))) {
+    const { city, ...rest } = req.query;
+    if (scope === 'city' && req.query.state) {
+      const f = await buildFilter(rest);
+      if (await Ad.exists(f)) { filter = f; scope = 'state'; }
+    }
+    if (scope !== 'state' || !(await Ad.exists(filter))) {
+      const { state, ...all } = rest;
+      filter = await buildFilter(all); scope = 'all';
+    }
+  }
   const sort = SORTS[req.query.sort] || SORTS.newest;
   const [ads, total] = await Promise.all([
     Ad.find(filter).sort(sort).skip(skip).limit(limit)
       .populate('category', 'name slug').populate('seller', 'name avatar isVerified').lean(),
     Ad.countDocuments(filter),
   ]);
-  res.json({ ads, total, page, pages: Math.ceil(total / limit) });
+  res.json({ ads, total, page, pages: Math.ceil(total / limit), scope });
 });
 
 // Search autocomplete: matching titles + categories
